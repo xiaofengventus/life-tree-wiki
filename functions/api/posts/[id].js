@@ -15,6 +15,7 @@ import { formatPublicId, parsePublicId } from "../../../server/publicIds.js";
 import { enforceRateLimit } from "../../../server/rateLimit.js";
 import { htmlToPlainText, sanitizePostHtml } from "../../../server/sanitize.js";
 import { renderLaupPost } from "../../../server/laup.js";
+import { normalizeRuntimeOutputs, runtimeMediaHashes } from "../../../server/postRuntime.js";
 import { cleanText, validateLicense, validateTags } from "../../../server/validation.js";
 import {
   managedMediaHashesFromHtml,
@@ -160,6 +161,12 @@ export const onRequestPut = withApi(async ({ request, params, env }) => {
   }
   const citations = sanitizeCitations(body.citations);
   validateCitationMarkers(contentHtml, citations);
+  // 运行输出：带了就整份替换（空 = 清掉）；没带就沿用这篇原来的。
+  let runtimeJson = contentFormat === "laup" ? (existing.content_runtime || null) : null;
+  if (contentFormat === "laup" && Object.hasOwn(body, "contentRuntime")) {
+    runtimeJson = normalizeRuntimeOutputs(body.contentRuntime).json;
+  }
+  const runtimeHashes = runtimeMediaHashes(runtimeJson);
   const citationsJson = JSON.stringify(citations);
   if (!isPrivateSave && !contentText) {
     throw new ApiError(400, "文章正文不能为空", "EMPTY_CONTENT");
@@ -223,18 +230,20 @@ export const onRequestPut = withApi(async ({ request, params, env }) => {
     ...managedMediaHashesFromHtml(contentHtml),
     ...(coverHash ? [coverHash] : []),
     ...cardImageHashes,
+    ...runtimeHashes,
   ])];
   await validateManagedMedia(env.DB, mediaHashes);
   const statements = [
     env.DB.prepare(
       `UPDATE posts SET title = ?, author = ?, cover_media_hash = ?, content_html = ?, content_text = ?,
-        content_laup = ?, content_kernel = ?,
+        content_laup = ?, content_kernel = ?, content_runtime = ?,
         tags_json = ?, type = ?, classification_card_json = ?, citations_json = ?,
         license = ?, revision_count = ?,
         change_note = ?, visibility = ?, version = ?, updated_at = ?
        WHERE id = ? AND version = ? AND deleted_at IS NULL`,
     ).bind(
-      title, author, coverHash, contentHtml, contentText, contentSource, contentKernel, tagsJson, postType,
+      title, author, coverHash, contentHtml, contentText, contentSource, contentKernel, runtimeJson,
+      tagsJson, postType,
       classificationCardJson, citationsJson,
       license, nextRevision, changeNote, visibility, nextVersion,
       now, id, expectedVersion,
@@ -245,12 +254,13 @@ export const onRequestPut = withApi(async ({ request, params, env }) => {
       env.DB.prepare(
         `INSERT INTO post_revisions
           (post_id, revision_number, title, content_html, content_laup, content_kernel,
+           content_runtime,
            classification_card_json,
            citations_json, change_note, created_at, created_by)
-         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
           WHERE EXISTS (SELECT 1 FROM posts WHERE id = ? AND version = ?)`,
       ).bind(
-        id, nextRevision, title, contentHtml, contentSource, contentKernel, classificationCardJson,
+        id, nextRevision, title, contentHtml, contentSource, contentKernel, runtimeJson, classificationCardJson,
         citationsJson, changeNote, now, user.id, id, nextVersion,
       ),
     );

@@ -74,6 +74,17 @@ export function postSummary(row) {
   };
 }
 
+/** 运行输出是结构化 JSON（见 server/postRuntime.js）；坏数据一律当作没有。 */
+export function parseRuntimeOutputs(value) {
+  if (!value) return null;
+  try {
+    const data = JSON.parse(value);
+    return Array.isArray(data?.codeOutputs) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 export function postDetail(row, revisionRows = []) {
   // content_laup 有值 = 这篇是 Laup 正文（源码是真相）；没有 = 富文本正文。
   const contentType = row.content_laup ? "laup" : "html";
@@ -87,6 +98,8 @@ export function postDetail(row, revisionRows = []) {
     contentSource: contentType === "laup" ? row.content_laup : "",
     // 内核版本：显式落库优先；NULL 的存量文章由调用方按内容判定
     contentKernel: contentType === "laup" ? (row.content_kernel || "") : "",
+    // 发布时一起存下的运行输出（按代码格顺序）；阅读页把它拼回 Notebook 视图
+    contentRuntime: contentType === "laup" ? parseRuntimeOutputs(row.content_runtime) : null,
     citations: parseCitations(row.citations_json),
     history: revisionRows.map((revision) => ({
       revisionCount: revision.revision_number,

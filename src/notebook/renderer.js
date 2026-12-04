@@ -18,6 +18,7 @@ import { parseCodeSampleText } from '@/utils/codeSample.js'
 import {
   collectVars, interpolateVars, readVarBlock, readVarStatement,
 } from '../../shared/notebookVars.js'
+import { runtimeBlocksHtml } from './runtime/blocks.js'
 import { computeLifeTreeLayout } from '@/utils/lifeTreeLayout.js'
 // v2 内核：阅读面与服务端发布共用同一套渲染器；内核按文档写法判定，不做跨版本翻译
 import { detectLaupKernel } from '../../shared/laupKernel.js'
@@ -552,6 +553,24 @@ export function runCellSource(cell, scope, refPool = [], citedSet = null, isRefD
 // 返回拼接好的一段 HTML；空文档返回 ''（调用方回退到服务端入库 HTML）。
 const EDITOR_ONLY_RE = /<div class="(?:laup-warn|code-decl-hint|code-pane-warn|code-pane-merged)">[\s\S]*?<\/div>/g
 
+// 发布时随文章存下的运行输出：按代码格顺序拼回每格后面（服务端只存结构化块，
+// 不是 HTML；这里用与编辑器同一个模板还原，样式才对得上）。
+// 没有输出就直接用 typesetCells 的产物，一点开销都不多。
+function mergeRuntimeOutputs(result, runtime) {
+  const outputs = Array.isArray(runtime?.codeOutputs) ? runtime.codeOutputs : []
+  if (!outputs.length) return result.html
+  let codeIndex = 0
+  const pieces = result.cells.map((item) => {
+    let html = item.html || ''
+    if (item.cell?.type === 'code') {
+      html += runtimeBlocksHtml(outputs[codeIndex] || [])
+      codeIndex += 1
+    }
+    return html
+  }).filter(Boolean)
+  return `<article class="laup2">\n${pieces.join('\n')}\n</article>`
+}
+
 export function renderNotebookDoc(source, options = {}) {
   // 内核优先用文章落库的 content_kernel；存量文章没有该字段时才按内容判定。
   // 两套内核独立，互不翻译 —— v2 文档里的 v1 写法会以自己的诊断形式暴露出来。
@@ -561,7 +580,8 @@ export function renderNotebookDoc(source, options = {}) {
     : detectLaupKernel(text)
   if (kernel === 'v2') {
     const raw = text.replace(/^[ \t]*import(?:\s+["'][^"']+["']|\s+[A-Za-z][\w-]*)[ \t]*$/gm, '')
-    return raw.trim() ? typesetCells(raw).html : ''
+    if (!raw.trim()) return ''
+    return mergeRuntimeOutputs(typesetCells(raw), options.runtime)
   }
 
   const cells = parseLaupDoc(text)

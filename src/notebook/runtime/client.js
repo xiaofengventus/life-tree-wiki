@@ -82,10 +82,14 @@ export class JupyterClient {
     try {
       response = await fetch(url, options)
     } catch {
+      const pageIsHttps = typeof location !== 'undefined' && location.protocol === 'https:'
+      const mixed = pageIsHttps && this.baseUrl.startsWith('http:')
       throw new RuntimeError(
-        `连不上本机 Jupyter（${url}）。`,
-        `先在浏览器里打开 ${this.baseUrl} ：如果提示「您的连接不是私密连接」，点「高级 → 继续前往」信任一次证书；` +
-        '若打不开，说明本地服务还没启动，请双击 tools/local-runtime 里的启动器。',
+        mixed ? '线上 https 页面不能连 http 内核（混合内容被浏览器拦掉）。' : `连不上本机 Jupyter（${url}）。`,
+        mixed
+          ? '请用启动器打印的 https:// 连接串；如果启动器这次退回 http，装一下 cryptography 再重启即可启用 TLS。'
+          : `先在浏览器里打开 ${this.baseUrl} ：如果提示「您的连接不是私密连接」，点「高级 → 继续前往」信任一次证书；` +
+            '若打不开，说明本地服务还没启动，请双击 tools/local-runtime 里的启动器。',
       )
     }
     if (response.status === 401 || response.status === 403) {

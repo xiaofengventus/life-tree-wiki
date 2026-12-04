@@ -13,6 +13,7 @@
 
 import { createPost, updatePost } from '@/services/posts'
 import { prepareImageBlob, uploadPreparedImage } from '@/utils/mediaImages'
+import { blocksFromRuntimeHtml } from './runtime/blocks.js'
 
 // 比 mediaImages.js 的 DATA_IMAGE_PATTERN 宽：GIF/SVG 附件也收（GIF 会被压成静态 WebP）
 const DATA_URL_RE = /^data:image\/(?:png|jpe?g|gif|webp|svg\+xml);base64,/i
@@ -60,6 +61,29 @@ export async function publishNotebook(cells, scope, meta, user, onStep = () => {
   }
   onStep(urls.length, urls.length, 'upload')
 
+  // ①.5 运行输出：代码格的执行结果随文章一起存（结构化块，不是 HTML）
+  //   文本 / 报错原样带走；图片必须先传媒体库，服务端只认 /media/<hash>
+  const codeOutputs = []
+  for (const cell of cells) {
+    if (cell.type !== 'code') continue
+    codeOutputs.push(blocksFromRuntimeHtml(cell.rtHtml))
+  }
+  const runtimeImages = codeOutputs.flat().filter((block) => block.type === 'image')
+  const uploaded = new Map()
+  for (let i = 0; i < runtimeImages.length; i++) {
+    const block = runtimeImages[i]
+    if (!DATA_URL_RE.test(block.src)) continue
+    onStep(i, runtimeImages.length, 'upload')
+    let url = uploaded.get(block.src)
+    if (!url) {
+      const prepared = await prepareImageBlob(dataUrlToBlob(block.src), { allowSvg: true })
+      url = (await uploadPreparedImage(prepared)).url
+      uploaded.set(block.src, url)
+    }
+    block.src = url
+  }
+  onStep(runtimeImages.length, runtimeImages.length, 'upload')
+
   // ② 导出 Laup 源码（附件 data URL → /media/<hash>）
   onStep(0, 1, 'submit')
   // 原生代码格在文档里写成 `%%语言`，语言取项目设置
@@ -82,6 +106,8 @@ export async function publishNotebook(cells, scope, meta, user, onStep = () => {
     contentFormat: 'laup',
     // 内核版本显式落库：阅读端/服务端不必再猜是 v1 还是 v2
     contentKernel: 'v2',
+    // 运行输出（按代码格顺序）；没跑过代码就是 null
+    contentRuntime: codeOutputs.some((blocks) => blocks.length) ? { codeOutputs } : null,
     tags: meta.tags,
     type: meta.type,
     license: meta.license,

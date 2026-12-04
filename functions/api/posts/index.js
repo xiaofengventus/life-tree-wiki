@@ -11,6 +11,7 @@ import {
 import { enforceRateLimit } from "../../../server/rateLimit.js";
 import { htmlToPlainText, sanitizePostHtml } from "../../../server/sanitize.js";
 import { renderLaupPost } from "../../../server/laup.js";
+import { normalizeRuntimeOutputs } from "../../../server/postRuntime.js";
 import { cleanText, validateLicense, validateTags } from "../../../server/validation.js";
 import {
   managedMediaHashesFromHtml,
@@ -179,6 +180,10 @@ export const onRequestPost = withApi(async ({ request, env }) => {
   }
   const citations = sanitizeCitations(body.citations);
   validateCitationMarkers(contentHtml, citations);
+  // 运行输出（代码格的本机执行结果）：只对 Laup 正文有意义，且只收结构化数据
+  const runtime = contentFormat === "laup"
+    ? normalizeRuntimeOutputs(body.contentRuntime)
+    : { json: null, hashes: [] };
   const citationsJson = JSON.stringify(citations);
   if (!isPrivate && !contentText) {
     throw new ApiError(400, "文章正文不能为空", "EMPTY_CONTENT");
@@ -217,6 +222,7 @@ export const onRequestPost = withApi(async ({ request, env }) => {
     ...managedMediaHashesFromHtml(contentHtml),
     ...(coverHash ? [coverHash] : []),
     ...cardImageHashes,
+    ...runtime.hashes,
   ])];
   await validateManagedMedia(env.DB, mediaHashes);
 
@@ -227,14 +233,14 @@ export const onRequestPost = withApi(async ({ request, env }) => {
     env.DB.prepare(
       `INSERT INTO posts
         (id, creator_id, title, author, cover_media_hash, content_html, content_text,
-         content_laup, content_kernel,
+         content_laup, content_kernel, content_runtime,
          tags_json, type, classification_card_json, citations_json,
          license, revision_count, change_note, visibility,
          version, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
     ).bind(
       id, user.id, title, author, coverHash, contentHtml, contentText, contentSource, contentKernel,
-      tagsJson, postType, classificationCardJson, citationsJson,
+      runtime.json, tagsJson, postType, classificationCardJson, citationsJson,
       license, isPrivate ? 0 : 1, changeNote, visibility, now, now,
     ),
     ...mediaReferenceStatements(env.DB, "POST", id, mediaHashes, now),
@@ -244,11 +250,12 @@ export const onRequestPost = withApi(async ({ request, env }) => {
       env.DB.prepare(
         `INSERT INTO post_revisions
           (post_id, revision_number, title, content_html, content_laup, content_kernel,
+           content_runtime,
            classification_card_json,
            citations_json, change_note, created_at, created_by)
-         VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).bind(
-        id, title, contentHtml, contentSource, contentKernel, classificationCardJson, citationsJson,
+        id, title, contentHtml, contentSource, contentKernel, runtime.json, classificationCardJson, citationsJson,
         changeNote, now, user.id,
       ),
       env.DB.prepare(

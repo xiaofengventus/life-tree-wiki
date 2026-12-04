@@ -14,6 +14,7 @@ import { parseLaupDoc } from './renderer.js'
 import { MEASURE_CSS, PREVIEW_CSS, SHEET_CSS, SHEET_HEIGHT_PX } from './printStyle.js'
 import { renderMathIn } from './mathRender.js'
 import { buildHtmlDocument, downloadHtml, safeFileName } from './htmlExport.js'
+import { runtimeBlocksHtml } from './runtime/blocks.js'
 import NavBar from '@/components/navBar.vue'
 import MenuBar from './components/MenuBar.vue'
 import CellCard from './components/CellCard.vue'
@@ -373,11 +374,30 @@ function exportHtml() {
   }
 }
 
+// 编辑已发布文章：把发布时存的运行输出还原到对应代码格（顺序 = 代码格顺序）。
+// 这是发布那一刻的快照，作者重新运行会覆盖它。
+function restorePublishedOutputs(runtime) {
+  const outputs = Array.isArray(runtime?.codeOutputs) ? runtime.codeOutputs : []
+  if (!outputs.length) return
+  let codeIndex = 0
+  for (const c of store.cells) {
+    if (c.type !== 'code') continue
+    const html = runtimeBlocksHtml(outputs[codeIndex] || [])
+    codeIndex += 1
+    if (html) c.rtHtml = html
+  }
+  store.renderCodeCells()
+  store.persist(true)
+}
+
 // ── 草稿箱（与 laup_editor 同一套 IndexedDB 服务 + 自动保存 composable）──
 // 快照/载荷都只含可序列化字段：格源码 + 附件 dataURL + 作用域 + 运行计数。
 function draftBody() {
   return {
-    cells: store.cells.map((c) => ({ type: c.type, source: c.source, attachments: c.attachments || {} })),
+    // rtHtml = 本机内核的运行结果（含 base64 图片），随草稿一起存
+    cells: store.cells.map((c) => ({
+      type: c.type, source: c.source, attachments: c.attachments || {}, rtHtml: c.rtHtml || '',
+    })),
     scope: store.scope,
     execCounter: store.execCounter,
     // 渲染位置（下方/原地/折叠）跟草稿一起走：换台机器继续编辑时观感一致
@@ -467,6 +487,7 @@ onMounted(async () => {
         } else {
           const { cells, codeLang } = importNotebookV2(post.contentSource)
           store.applyDraft({ cells, scope: {}, execCounter: 0, projectName: post.title || '', codeLang })
+          restorePublishedOutputs(post.contentRuntime)
           store.toast = `正在编辑文章「${post.title}」`
         }
         store.editPost = {

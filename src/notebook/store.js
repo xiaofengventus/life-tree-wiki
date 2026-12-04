@@ -120,9 +120,9 @@ const useNotebookStore = defineStore('notebook', {
     prepareCells(cells) {
       return cells.map((cell) => {
         const next = normalizeV2Cell(cell)
-        // 内核输出不跨会话：刷新 / 重开之后内核已经不在，留着会让人以为是新结果
-        if (next.rtHtml || next.rtRunning) return { ...next, rtHtml: '', rtRunning: false }
-        return next
+        // 运行结果是文档的一部分（对齐 .ipynb）：刷新 / 重开 / 导入快照都保留。
+        // 只有「正在运行」这个状态不保留 —— 内核已经换了，转圈没有意义。
+        return { ...next, rtHtml: String(next.rtHtml || ''), rtRunning: false }
       })
     },
 
@@ -158,7 +158,10 @@ const useNotebookStore = defineStore('notebook', {
     // 从草稿箱恢复（payload 由 buildDraft 写入，见 NotebookView 的 useDraftAutosave）
     applyDraft(payload = {}) {
       const raw = Array.isArray(payload.cells) && payload.cells.length
-        ? payload.cells.map((c) => ({ ...emptyCell(c.type), type: c.type, source: c.source || '', attachments: c.attachments || {} }))
+        ? payload.cells.map((c) => ({
+          ...emptyCell(c.type), type: c.type, source: c.source || '',
+          attachments: c.attachments || {}, rtHtml: c.rtHtml || '',
+        }))
         : [emptyCell('laup')]
       const cells = this.prepareCells(raw)
       this.cells = cells
@@ -189,21 +192,31 @@ const useNotebookStore = defineStore('notebook', {
           }))
           this.savedAt = new Date().toLocaleTimeString()
         } catch (e) {
-          // 配额爆了（多半是图片附件 base64 太大）：降级为只存正文不存附件，
-          // 保证文字不丢；提交/导出走内存里的完整数据，不受影响。不用 alert（移动端又挡又吵）。
+          // 配额爆了（多半是图片附件 / 输出的 base64 太大）：一级降级只存正文不存附件，
+          // 再不行连运行输出也去掉。文字永远优先保住；提交/导出走内存里的完整数据。
+          // 不用 alert（移动端又挡又吵）。
+          const slim = {
+            cells: this.cells.map((c) => ({ ...c, attachments: {} })),
+            execCounter: this.execCounter,
+            renderMode: this.renderMode,
+            projectName: this.projectName,
+            codeLang: this.codeLang,
+          }
           try {
-            const slim = {
-              cells: this.cells.map((c) => ({ ...c, attachments: {} })),
-              execCounter: this.execCounter,
-              renderMode: this.renderMode,
-              projectName: this.projectName,
-              codeLang: this.codeLang,
-            }
             localStorage.setItem(key, JSON.stringify(slim))
             this.savedAt = new Date().toLocaleTimeString()
-            this.toast = '图片附件超出本机存储，草稿只保存了文字（提交不受影响）'
+            this.toast = '图片附件超出本机存储，草稿只保存了文字与运行输出（提交不受影响）'
           } catch {
-            this.toast = '本机保存失败：' + (e?.message || e)
+            try {
+              localStorage.setItem(key, JSON.stringify({
+                ...slim,
+                cells: slim.cells.map((c) => ({ ...c, rtHtml: '' })),
+              }))
+              this.savedAt = new Date().toLocaleTimeString()
+              this.toast = '本机存储不够，草稿只保存了正文（运行输出未保存）'
+            } catch {
+              this.toast = '本机保存失败：' + (e?.message || e)
+            }
           }
         }
       }
@@ -290,13 +303,14 @@ const useNotebookStore = defineStore('notebook', {
         if (result.executionCount) c.execCount = result.executionCount
         c.rtRunning = false
         this.refreshCodeCell(c)
-        this.persist()
+        // 立刻落盘：输出算文档内容，别等 400ms 防抖（关页/刷新就丢了）
+        this.persist(true)
       }).catch((error) => {
         if (rtRuns.get(c) !== seq) return
         c.rtRunning = false
         c.rtHtml = `<div class="rt-out"><pre class="error-out rt-error">执行失败：${escapeHtml(error?.message || error)}</pre></div>`
         this.refreshCodeCell(c)
-        this.persist()
+        this.persist(true)
       })
     },
 
@@ -485,13 +499,9 @@ const useNotebookStore = defineStore('notebook', {
     // ---------- 导入导出 ----------
     exportLanb(filename = 'notebook.lanb') {
       const blob = new Blob([JSON.stringify({
-        // 内核输出属于「这台机器这一刻」，不进快照（换台机器打开会看见不存在的输出）
-        cells: this.cells.map((c) => ({
-          ...c,
-          rtHtml: '',
-          rtRunning: false,
-          outputHtml: String(c.outputHtml || '').split(RUNTIME_MARK)[0],
-        })),
+        // 运行输出一起进快照（含代码生成的图片，base64 内联）：
+        // 换台机器打开也能看到当时的运行结果
+        cells: this.cells.map((c) => ({ ...c, rtRunning: false })),
         execCounter: this.execCounter, renderMode: this.renderMode,
         projectName: this.projectName, codeLang: this.codeLang,
       }, null, 2)], { type: 'application/json' })

@@ -34,9 +34,16 @@ function readableError(error) {
   if (error instanceof RuntimeError) return { message: error.message, hint: error.hint || '' }
   const message = String(error?.message || error || '未知错误')
   if (/Failed to fetch|NetworkError|Load failed/i.test(message)) {
+    // 线上页面连 127.0.0.1 还多一道闸：浏览器的「本地网络访问」权限
+    const publicPage = typeof location !== 'undefined'
+      && location.protocol === 'https:'
+      && !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)
     return {
       message: '连不上本机 Jupyter。',
-      hint: '确认启动器窗口还开着，并在浏览器里信任过一次证书。',
+      hint: publicPage
+        ? '线上页面访问本机服务需要浏览器授权：地址栏左侧「站点设置」里允许「本地网络访问」后重试；' +
+          '若仍失败，确认启动器窗口开着、证书已受信任（用新版启动器会自动安装本地根证书）。'
+        : '确认启动器窗口还开着，并在浏览器里信任过一次证书。',
     }
   }
   return { message, hint: '' }

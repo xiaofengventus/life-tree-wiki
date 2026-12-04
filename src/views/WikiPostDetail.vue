@@ -118,6 +118,8 @@ const notebookHtml = computed(() => {
   return renderNotebookDoc(post.value.contentSource, {
     // 落库的内核版本优先；存量文章为空时 renderer 自己按内容判定
     kernel: post.value.contentKernel || undefined,
+    // 发布时一起存的运行输出（按代码格顺序），拼回每格后面
+    runtime: post.value.contentRuntime || undefined,
   });
 });
 
