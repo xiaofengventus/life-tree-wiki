@@ -2,6 +2,18 @@
 
 Vue 3 + Vite 前端，部署到 Cloudflare Pages；动态 API 使用 Pages Functions，数据库使用 D1。文章和进化树草稿采用 IndexedDB 本地优先缓存。
 
+#  目前我们需要的帮助
+## 旧代码整理
+## python代码输出样式的渲染
+## css安全（我们开发了比较自由的渲染语法）
+## 工程完善
+## 欢迎大家写 库包 \include<>
+## 进化树虚拟机 来处理200万节点的进化树（sqlite3)
+
+# 目前进入了稳定版本（应该不会大修了）
+
+
+
 ## 安全模型
 
 - 登录态只使用 `HttpOnly; Secure; SameSite=Lax` Session Cookie，前端不保存 token。
