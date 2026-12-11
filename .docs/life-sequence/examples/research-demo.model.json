@@ -1,0 +1,64 @@
+{
+  "format": "life-sequence.model",
+  "formatVersion": "0.2-draft",
+  "status": "design-example-not-app-supported",
+  "revision": "demo-r1",
+  "nodes": [
+    {"uid":"u-R","kind":"branch","ChineseName":null,"LatinName":null},
+    {"uid":"u-P","kind":"taxon","ChineseName":"示例甲群","LatinName":null},
+    {"uid":"u-Q","kind":"taxon","ChineseName":"示例乙群","LatinName":null},
+    {"uid":"u-A","kind":"taxon","ChineseName":"甲","LatinName":null},
+    {"uid":"u-B","kind":"taxon","ChineseName":"乙","LatinName":null},
+    {"uid":"u-C","kind":"taxon","ChineseName":"丙","LatinName":null}
+  ],
+  "defaultTopology": {
+    "uid":"default",
+    "rootUid":"u-R",
+    "edges":[
+      {"uid":"e-R-P","parentUid":"u-R","childUid":"u-P","order":0},
+      {"uid":"e-R-Q","parentUid":"u-R","childUid":"u-Q","order":1},
+      {"uid":"e-P-A","parentUid":"u-P","childUid":"u-A","order":0},
+      {"uid":"e-P-B","parentUid":"u-P","childUid":"u-B","order":1},
+      {"uid":"e-Q-C","parentUid":"u-Q","childUid":"u-C","order":0}
+    ]
+  },
+  "imports": [],
+  "hypotheses": [
+    {
+      "uid":"h-demo",
+      "title":"格式演示：乙从甲群改挂乙群",
+      "accordingTo":{"note":"虚构结构示例，不代表任何实际研究"},
+      "baseRevision":"demo-r1",
+      "scopeRootUid":"u-R",
+      "replaceChildren":[
+        {"parentUid":"u-P","expected":["u-A","u-B"],"next":["u-A"]},
+        {"parentUid":"u-Q","expected":["u-C"],"next":["u-C","u-B"]}
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "uid":"g-demo",
+      "name":"示例传统分组",
+      "declaredType":"paraphyletic",
+      "topologyContext":"default",
+      "include":[{"kind":"subtree","nodeUid":"u-P"}],
+      "exclude":[{"kind":"subtree","nodeUid":"u-B"}],
+      "references":[],
+      "note":"声明与成员规则的格式示例；不是自动分类结论"
+    }
+  ],
+  "views": [
+    {
+      "uid":"v-default",
+      "topologyContext":"default",
+      "layout":{"kind":"logical-right","algorithmVersion":"ls-layout/1","unit":"document-unit","siblingGap":24},
+      "branchDefaults":{"shape":"rounded-elbow","color":"#667766","width":2,"dash":[]},
+      "nodeOverrides":{"u-A":{"collapsed":true}},
+      "edgeOverrides":{
+        "e-P-A":{"shape":"cubic-bezier","routing":"relative-handles","handles":[{"along":0.35,"normal":0},{"along":0.65,"normal":0.18}]}
+      },
+      "groupStyles":{"g-demo":{"shape":"segmented-band","color":"#C8B68E"}}
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+# 合弓纲 Synapsida
+
+> 来源：`电子书/思维导图/合弓纲 Synapsida.xmind`（217 KB，原件 3 份重复）
+
+- 合弓纲 Synapsida
+  - 盘龙目 Pelycosauria
+    - ?†属 Protoclepsydrops
+    - †属 Echinerpeton
+    - †卡色龙亚目 Caseasauria
+      - ?†属 Phreatophasma
+      - †卡色龙科 Caseidae
+      - †始蜥龙科 Eothyrididae
+    - 真盘龙亚目 Eupelycosauria
+      - †蜥代龙科 Varanopidae
+      - 演化支 Metopophora Spindler et al., 2018[1]
+        - †蛇齿龙科 Ophiacodontidae
+        - 演化支 Haptodontiformes Spindler et al., 2018[1]
+          - †伊安忒齿龙属 Ianthodon
+          - †属 Milosaurus[2]
+          - 楔齿龙形态类 Sphenacomorpha Ivakhnenko 2003
+            - †基龙科 Edaphosauridae
+            - 楔齿龙类 Sphenacodontia
+              - †哈普托兽属 Haptodus
+              - 演化支 Pantherapsida Spindler, 2016[3]
+                - †科 Palaeohatteriidae
+                - ?†属 Cutleria
+                - ?†四角兽属 Tetraceratops
+                - 楔齿龙超科 Sphenacodontoidea
+                  - †楔齿龙科 Sphenacodontidae
+                  - 兽孔目 Therapsida
+                    - †巴莫鳄亚目 Biarmosuchia
+                      - ?†四角兽属 Tetraceratops
+                      - †爬幼犬兽属 Herpetoskylax
+                      - †属 Lycaenodon
+                      - †属 Microurania
+                      - †属 Rubidgina
+                      - †属 Ustia
+                      - †属 Wantulignathus
+                      - †科 Alrausuchidae
+                      - †科 Ictidorhinidae
+                      - †纳夫塔鳄科 Niaftasuchidae
+                      - †巴莫鳄科 Biarmosuchidae
+                      - †演化支 Burnetiamorpha
+                        - †属 Lemurosaurus
+                        - †属 Lende
+                        - †属 Lobalopex
+                        - †属 Lophorhinus
+                        - †伯纳特兽科 Burnetiidae
+                      - †始巨鳄科 Eotitanosuchidae
+                      - †科 Hipposauridae
+                      - †渐衰鳄科 Phthinosuchidae
+                      - †尼卡龙兽科 Nikkasauridae
+                    - 真兽孔类 Eutherapsida
+                      - †恐头兽亚目 Dinocephalia
+                        - ?†埃嘉龙兽属 Eccasaurus
+                        - ?†属 Pelosuchus
+                        - ?†塔彭龙属 Tappenosaurus
+                        - †冠鳄兽科 Estemmenosuchidae
+                        - ?†科 Phreatosuchidae
+                        - ?†渐衰鳄科 Phthinosuchidae
+                        - ?†棍齿兽科 Rhopalodontidae
+                        - †安蒂欧兽下目 Anteosauria
+                          - †安蒂欧兽科 Anteosauridae
+                            - †安蒂欧兽亚科 Anteosaurinae
+                            - †合齿兽亚科 Syodontinae
+                          - †沟足兽科 Brithopodidae
+                          - †多特罗龙兽科 Deuterosauridae
+                        - †貘头兽下目 Tapinocephalia
+                          - †伟鳄兽科 Titanosuchidae
+                          - †貘头兽科 Tapinocephalidae
+                          - †戟头兽科 Styracocephalidae
+                          - ?†科 Mastersoniidae
+                          - ?†科 Dimacrodontidae
+                          - ?†科 Driveriidae
+                      - 新兽孔类 Neotherapsida
+                        - †异齿亚目 Anomodontia
+                          - †双列齿兽属 Biseridens
+                          - †演化支 Anomocephaloidea
+                            - †异头兽属 Anomocephalus
+                            - †属 Tiarajudens
+                          - †文努科维亚兽下目 Venyukovioidea
+                            - †文努科维亚兽科 Venjukoviidae
+                            - †奥蒂塞尔兽科 Otsheridae
+                          - †演化支 Chainosauria
+                            - †属 Patranomodon
+                            - †奔龙兽下目 Dromasauria
+                              - †鼩肢兽属 Galechirus
+                              - †鼩形兽属 Galeops
+                              - †鼩足兽属 Galepus
+                            - †二齿兽下目 Dicynodontia
+                              - †属 Colobodectes
+                              - †地位未定 incertae sedis
+                                - †属 Counillonia
+                                - †属 Moghreberia
+                              - †始二齿兽超科 Eodicynodontoidea
+                                - †始二齿兽科 Eodicynodontidae
+                              - †金氏兽超科 Kingorioidea
+                                - †金氏兽科 Kingoriidae
+                                - †内齿兽类 Endothiodontia
+                                  - †内齿兽科 Endothiodontidae
+                                - †双齿兽类 Diictodontia
+                                  - †科 Pylaecephalidae
+                                    - †罗伯特兽科 Robertiidae
+                                    - †双齿兽科 Diictodontidae
+                                  - †总科 Emydopoidea
+                                    - †小头兽科 Cistecephalidae
+                                    - †科 Emydopidae
+                              - †锯齿兽类 Pristerodontia
+                                - †恐异齿兽属 Dinanomodon
+                                - †属 Odontocyclops
+                                - †属 Propelanomodon
+                                - †科 Aulacocephalodontidae
+                                - †二齿兽科 Dicynodontidae
+                                - †水龙兽科 Lystrosauridae
+                                - †无齿兽科 Oudenodontidae
+                                - †锯齿兽科 Pristerodontidae
+                              - †肯氏兽类 Kannemeyeriiformes
+                                - †安戈尼龙兽属 Angonisaurus
+                                - †恐齿龙兽属 Dinodontosaurus
+                                - †长王兽属 Dolichuranus
+                                - †副肯氏兽属 Parakannemeyeria
+                                - †猛龙兽属 Rabidosaurus
+                                - †属 Rechnisaurus
+                                - †属 Repelinosaurus
+                                - †拉迪欧兽属 Rhadiodromus
+                                - †中国肯氏兽属 Sinokannemeyeria
+                                - †属 Uralokannemeyeria
+                                - †瓦迪亚龙兽属 Wadiasaurus
+                                - †西域肯氏兽属 Xiyukannemeyeria
+                                - †肯氏兽科 Kannemeyeriidae
+                                - †山西兽科 Shansiodontidae
+                                - †史达勒克兽科 Stahleckeriidae
+                        - 兽齿类 Theriodontia
+                          - †丽齿兽亚目 Gorgonopsia
+                            - †丽齿兽科 Gorgonopsidae
+                              - †丽齿兽亚科 Gorgonopsinae
+                              - †狼蜥兽亚科 Inostranceviinae
+                              - †亚科 Rubidgeinae
+                          - 真兽齿类 Eutheriodontia
+                            - †兽头亚目 Therocephalia
+                              - †卡拉帕丁兽属 Crapartinella
+                              - †属 Gorynychus
+                              - †属 Theriodesmus
+                              - †狼鳄兽科 Lycosuchidae
+                            - †演化支 Scylacosauria
+                              - †科 Scylacosauridae
+                              - †科 Trochosuchidae
+                              - †真兽头下目 Eutherocephalia
+                                - †科 Akidnognathidae
+                                - †霍夫梅里兽科 Hofmeyriidae
+                                - †纳尼克提兽科 Nanictidopidae
+                                - †科 Scylacosuchidae
+                                - †科 Whaitsiidae
+                                - †包氏兽超科 Baurioidea
+                                  - †属 Scaloposaurus
+                                  - †属 Homodontosaurus
+                                  - †属 Malasaurus
+                                  - †属 Scalopodon
+                                  - †属 Dongusaurus
+                                  - †属 Icticephalus
+                                  - †属 Ictidodon
+                                  - †属 Ictidodraco
+                                  - †属 Ictidognathus
+                                  - †属 Macroscelesaurus
+                                  - †属 Nanictocephalus
+                                  - †属 Nanictosuchus
+                                  - †属 Polycynodon
+                                  - †属 Rhigosaurus
+                                  - †属 Scalopocephalus
+                                  - †属 Scalopolacerta
+                                  - †属 Silphictidoides
+                                  - †属 Silpholestes
+                                  - †伊克昭兽属 Yikezhaogia
+                                  - †鼬鳄兽科 Ictidosuchidae
+                                  - †包氏兽科 Bauriidae
+                                  - †科 Ictidosuchopsidae
+                                  - †科 Lycideopidae
+                                  - †科 Regisauridae
+                                  - †埃里斯蜥兽科 Ericiolacertidae
+                        - 犬齿兽亚目 Cynodontia
+                          - †地位未定 incertae sedis
+                            - †属 Eoraetia
+                            - †属 Hahnia
+                          - †科 Madysauridae
+                          - †德维纳兽科 Dviniidae
+                          - †凹颌兽科 Charassognathidae
+                          - †原犬鳄龙科 Procynosuchidae
+                          - 外犬齿兽类 Epicynodontia
+                            - †属 Vetusodon
+                            - †属 Bolotridon
+                            - †属 Platycraniellus
+                            - †鼩龙兽科 Galesauridae
+                            - †三尖叉齿兽科 Thrinaxodontidae
+                            - 真犬齿兽下目 Eucynodontia
+                              - †犬颌兽小目 Cynognathia
+                                - †犬颌兽科 Cynognathidae
+                                - †演化支 Gomphodontia
+                                  - †冕齿兽科 Diademodontidae
+                                  - †科 Trirachodontidae
+                                  - †横齿兽科 Traversodontidae
+                              - †新颌兽小目 Probainognathia
+                                - †属 Candelariodon
+                                - †科 Ecteniniidae
+                                - †科 Lumkuiidae
+                                - 奇尼瓜齿兽总科 Chiniquodontoidea
+                                  - †奇尼瓜齿兽科 Chiniquodontidae
+                                  - ?†三棱齿兽科 Tritheledontidae
+                                  - †科 Probainognathidae
+                                  - 原带齿兽类 Prozostrodontia
+                                    - †属 Prozostrodon
+                                    - †科 Therioherpetidae
+                                    - †科 Dromatheriidae
+                                    - 哺乳形类 Mammaliamorpha /哺乳动物纲 MAMMALIA Linnaeus, 1758
+                                      - †巴西齿兽科 Brasilodontidae
+                                      - †三瘤齿兽科 Tritylodontidae
+                                      - 哺乳型类 Mammaliaformes
+                                        - †巨颅兽属 Hadrocodium
+                                        - †中国尖齿兽科 Sinoconodontidae
+                                        - †摩尔根兽目 Morganucodonta
+                                        - †柱齿兽目Docodonta
+                                        - 翔兽目 VOLATICOTHERIA Meng, Hu, Wang, 
+Wang et Li, 2006
+                                        - 真三尖齿兽目 Order EUTRICONODONTA Kermack, Mussett et Rigney, 1973
+                                        - †冈瓦那兽目 Gondwanatheria
+                                        - †蜀兽目 Shuotherida/阴兽亚纲 Yinotheria/阴兽阵（Legion Yinotheria）
+                                        - 哺乳纲 Mammalia（冠群）
+                                          - 澳洲楔齿兽亚纲Australosphenida
+                                            - †澳洲磨楔兽目 Ausktribosphenida
+                                            - 单孔目 Monotremata
+                                          - 兽形类 Theriiformes/阳兽阵（Legion Yangotheria）
+                                            - †异兽亚纲 Allotheria
+                                              - ?†贼兽目 Haramiyida（并）
+                                              - †多瘤齿兽目 Multituberculata
+                                            - 丛兽亚纲 Subclass TRECHNOTHERIA
+                                              - 对齿兽超目 Superorder †SYMMETRODONTA
+                                              - 树兽超目 Superorder †DRYOLESTOIDEA
+                                                - 树兽目 Order †DRYOLESTIDA
+                                                - 双兽目 Order †AMPHITHERIIDA
+                                              - 宏兽超目* Superorder ZATHERIA
+                                                - 微兽目 Order †PERAMURA
+                                            - 全兽下纲 Holotheria
+                                            - 北方磨楔兽亚纲 Subclass BOREOSPHENIDA
+                                              - 滨兽目 Order †AEGIALODONT1A
+                                              - 后兽下纲 Metatheria
+                                                - †三角齿兽目 Deltatheroida
+                                                - 亚洲负鼠目 Order †ASIADELPHIA
+                                                - 有袋形类 Marsupialiformes/有袋部* Cohort MARSUPIALIA
+                                              - 真兽下纲 Eutheria
+                                                - 始祖兽 †Eomaia
+                                                - 侏罗兽†Juramaia
+                                                - 亚洲鼫目 Order †ASIORYCTITHERIA

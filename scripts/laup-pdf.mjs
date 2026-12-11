@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
  * Laup → PDF（无头 Chromium，真矢量输出）
  *
@@ -19,9 +19,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { PDFDocument } from 'pdf-lib';
-import { render, defineExtension } from '../src/laup/core/index.js';
-import { lifeElements } from '../src/laup/extensions/life.js';
-import { renderPage } from '../src/laup/core/page.js';
+import { render, defineExtension } from '../src/laup-v1/core/index.js';
+import { lifeElements } from '../src/laup-v1/extensions/life.js';
+import { renderPage } from '../src/laup-v1/core/page.js';
 
 defineExtension(lifeElements());
 

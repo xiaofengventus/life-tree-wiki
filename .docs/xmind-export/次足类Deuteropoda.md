@@ -1,0 +1,185 @@
+# 次足类Deuteropoda
+
+> 来源：`电子书/思维导图/次足类Deuteropoda.xmind`（336 KB，原件 3 份重复）
+
+- 节肢动物门 Arthropoda（上群）///次足类Deuteropoda
+  - 马明.风筝虫（Fengzhengia mamingae）
+  - Kylinxia zhangiZeng et al., 2020章氏麒麟虾
+  - 希望游走虾Erratus sperare
+  - †瓜肢虫属 Cucumericrus
+    - 优美瓜肢虫
+C. decoratus  Hou, Bergstrom & Ahlberg, 1995
+  - †大附肢纲 Megacheira
+    - †Tanglangia
+      - 螳螂虫†Tanglangia
+    - †Jianfengiidae尖峰虫科
+      - Sklerolibyon
+        - 右下：猫咪妈.硬膜利宾虫？（sklerolibyon maomima）体长2厘米，浅海游动肉食性。属于节肢动物门、大附肢纲、尖峰虫科。生活在早寒武纪第二世第三期，5.2亿年前的中国云南省、昆明市、澄江县级市、海口镇、马房村、帽天山生物群的浅海环境。
+      - Jianfengia
+        - 多节.尖峰虫（Jianfengia multisegmentalis）体长2厘米，浅海游动肉食性。属于节肢动物门、大附肢纲、尖峰虫科。生活在早寒武纪第二世第三期，5.21亿-5.14亿年前的中国云南省、昆明市、澄江县级市、海口镇、海口村、帽天山生物群的浅海环境。
+      - Parapeytoia
+        - 云南.拟背脱虾（Parapeytoia yunnanensis）体长30厘米，浅海底栖游走肉食性。属于节肢动物门、大附肢纲、尖峰虫科？生活在早寒武纪第二世第三期，5.2亿年前的中国云南省、昆明市、澄江县级市、海口镇、海口村、帽天山生物群的浅海环境。
+      - Fortiforceps
+        - 叶尾.强钳虫（Fortiforceps foliosa）体长4厘米，浅海游动肉食性。属于节肢动物门、大附肢纲、尖峰虫科。生活在早寒武纪第二世第三期，5.2亿年前的中国云南省、昆明市、澄江县级市、海口镇、海口村、帽天山生物群的浅海环境。
+    - †Kootenichelidae?
+      - Kootenichela?
+        - 德氏.剪刀手虫（kooteninchela deppi）体长4厘米，浅海游动、以小型底栖动物或尸体为食。属于节肢动物门、大附肢纲、剪刀手虫科？生活在中寒武纪苗岭世，5.09亿-4.97亿年前的加拿大、不列颠哥伦比亚省东南部、库特尼国家公园、大理石峡谷的浅海环境。
+      - 寒武小沃森
+虫Worthenella?
+    - †Cheiromorpha
+      - Yohoiida幽鹤虫目
+        - Yohoiidae幽鹤虫科
+          - Yohoia幽鹤虫属
+            - 纤细幽鹤虫
+Yohoia tenuis
+      - Haikoucaris
+        - 耳材.海口虾（Haikoucaris ercaiensis）体长3.5厘米，浅海游动肉食性。属于节肢动物门、大附肢纲、有爪形态类？生活在早寒武纪第二世第三期，5.2亿年前的中国云南省、昆明市、澄江县级市、海口镇、海口村、帽天山生物群的浅海环境。
+      - Leanchoiliida林乔利虫目
+        - Enaliktidae?
+          - Enalikter?
+            - 全裸.海鞭虫（Enalikter aphson）
+          - Bundenbachiellus ?
+            - 巨大.本登巴赫虫（Bundenbachiellus giganteus）
+        - Leanchoiliidae林乔利虫科
+          - Kanoshoia
+          - Yawunik
+            - 库奈特雅乌尼克虫
+Yawunik kootenay＝海妖虫
+          - Oestokerkus
+            - 大肠腺.箭尾虫Oestokerkus. megacholix
+              - 鸸鹋湾页岩生物群
+          - Leanchoilia
+            - 夸张林乔利虫
+Leanchoilia. superlata 布尔吉斯生物群
+            - 迷人林乔利虫Alalcomenaeus illecebrosus   
+＝迷人始虫   澄江生物群
+            - L. protogonia布尔吉斯生物群
+            - L.? hanceyi犹他州生物群
+            - L. robisoni凯里生物群
+          - 始虫属Alacomenaes
+            - 寒武始虫A. cambricus布尔吉斯生物群
+          - Actaeus
+            - Actaeus.armatus装甲.阿克泰乌斯虫（Actaeus armatus）
+              - 布尔吉斯生物群
+  - 螯肢亚门 Cheliceriformes
+    - †科 Sanctacarididae神圣虾科
+      - 钩状神圣虾
+Sanctacaris uncata
+    - 海蜘蛛纲 Pycnogonida
+      - 海蜘蛛目 Pantopoda
+    - 真螯肢类 Euchelicerata
+      - 剑尾目 Xiphosura
+      - †板足鲎目 Eurypterida
+      - 蜱螨亚纲 Acari
+      - 蛛形纲 Arachnida
+        - †古怖目 Phalangiotarbida
+        - 盲蛛目 Opiliones
+        - 蝎目 Scorpiones
+        - 拟蝎目 Pseudoscorpionida
+        - 避日目 Solifugae
+        - 须脚目 Palpigradi
+        - †联足目 Haptopoda
+        - †角怖目 Trigonotarbida
+        - †乌拉尔蛛目 Uraraneida
+        - 蜘蛛目 Araneae
+        - 无鞭目 Amblypygi
+        - 有鞭目 Uropygi
+        - 裂盾目 Schizomida
+        - 节腹目 Ricinulei
+  - 等刺虫Isoxyida
+  - †胡桃钳虫属 Caryosyntrips
+    - 锯状胡桃钳虫Caryosyntrips serratus  Daley & Budd, 2010
+    - 硬爪胡桃钳虫Caryosyntrips durus Daley & Budd, 2010
+    - 弯钩胡桃钳虫Caryosyntrips  camurus
+      - 弯钩胡桃钳虫相似种Caryosyntrips cf.camurus （西班牙）
+=阿拉贡古生物协会.穆雷罗足虫（Mureropodia apae）
+  - 节肢动物门 Arthropoda（冠群）
+    - 蛛形类 Arachnomorpha
+      - †三叶形亚门 Trilobitomorpha
+        - †马尔拉虫纲 Marrellomorpha
+          - †澳大利亚马尔拉虫属 Austromarrella
+          - †马尔拉虫目 Marrellida
+          - †目 Acercostraca
+        - Vicissicaudata
+          - 意外西德尼虫
+Sidneyia inexpectans
+        - ?†网面虫类 Retifaciida
+        - †核心三叶形类 Core trilobitomorphs
+          - †科 Tegopeltidae
+          - 融背类 Conciliterga
+            - †赫尔梅蒂虫科 Helmetiidae
+              - 澳洲泥居虫属？ Australimicola?
+                - australimicola spriggi 斯氏澳洲泥居虫
+              - 海丰虫属 Haifengella
+                - Haifengella corona 冠尾海丰虫
+              - 赫尔梅蒂虫属 Helmetia
+                - Helmetia expansa 展赫尔梅蒂虫
+                - Helmetia? fastigata 尖赫尔梅蒂虫？
+              - 跨马虫属 Kuamaia
+                - Kuamaia lata 宽跨马虫
+                - Kuamaia muricata 刺跨马虫
+              - 菱头虫属 Rhombicalvaria
+                - Rhombicalvaria acanthi刺状菱头虫
+            - 谜虫科 Saperiidae
+              - 谜虫属 Saperion
+                - Saperion glumaceum 膜状谜虫
+              - 盾盖虫属 Tegopelte
+                - Tegopelte gigas 大盾盖虫
+            - 盾形虫科 Skioldiidae
+              - 盾形虫属 Skioldia
+                - Skioldia aldna 古盾形虫
+          - ?†游盾目 Nektaspida=罗娜虫目
+          - †海怪虫类 Xandarellida
+            - 海怪虫属Xandarella
+              - Xandarella spectaculum镜眼海怪虫
+              - Xandarella mauretanica毛里塔尼亚海怪虫
+            - 亲藻虫属Phytophilaspis
+              - Phytophilaspis pergamena 羊皮纸亲藻虫
+            - 中华疑虫属Sinoburius
+              - Sinoburius lunaris 月形中华疑虫
+            - 灰姑娘虫属Cindarella
+              - Cindarella eucalla 奇丽灰姑娘虫
+            - 罗惠麟虫属Luohuilinella
+              - Luohuilinella rarus 稀少罗惠麟虫
+              - Luohuilinella deletres 灯笼眼罗惠麟虫
+          - †三叶虫纲 Trilobita
+            - †球接子目 Agnostida
+            - †莱得利基虫目 Redlichiida
+            - †褶颊虫目 Ptychopariida
+            - †纵棒头虫目 Corynexochida
+            - †栉虫目 Asaphida
+            - †镰虫目 Harpetida
+            - †裂肋虫目 Lichida
+            - †齿肋虫目 Odontopleurida
+            - †镜眼虫目 Phacopida
+            - †蚜头虫目 Proetida
+    - †Yunnanata Hou & Bergström, 1997
+      - 云南裂肢纲Yunnanata
+        - 抚仙湖虫目 Fuxianhuiida
+          - 山口虾属 Shankouia
+            - Shankouia zhenghei 郑和山口虾（=双叶尾梁王虫 Liangwangshania biloba）
+          - 澄江虾科 Chengjiangocarididae
+            - 澄江虾属 Chengjiangocaris
+              - 昆明.澄江虾(Chengjiangocaris kunmingensis)，体长6厘米，底栖游走以小型动物或尸体为食。属于节肢动物门、云南裂肢纲、抚仙湖虫目、澄江虾科。生活在早寒武纪第二世第三期，5.15亿年前的中国云南省、昆明市东郊、小石坝生物群的浅海环境。
+              - Chengjiangocaris longiformis 长形澄江虾
+            - 阿拉虾属 Alacaris
+              - Alacaris mirabilis 神奇阿拉虾
+          - 抚仙湖虫科 Fuxianhuiidae
+            - 抚仙湖虫属 Fuxianhuia
+              - Fuxianhuia xiaoshibaensis 小石坝抚仙湖虫
+              - 延长抚仙湖虫
+Fuxianhuia protensa
+            - 小虾属 Xiaocaris
+              - Xiaocaris luoi 罗氏小虾
+            - 广卫虾属 Guangweicaris Luo, Fu et Hu, 2007 
+具刺广卫虾 Guangweicaris spinatus Luo, Fu et Hu, 2007
+              - 具刺.广卫虾（Guangweicaris spinatus）体长8-9厘米，浅海底栖游走，以口侧的第1对步足取食底栖浮游生物、有机颗粒和海藻为食？属于节肢动物门、云南裂肢纲、抚仙湖虫目、抚仙湖虫科。生活在早寒武纪第二世，5.15亿年前的中国云南省、昆明市、关山生物群、乌龙箐组的浅海环境。
+    - 有颚亚门 Mandibulata  Snodgrass, 1938
+      - †Euthycarcinoidea Gall & Grauvogel, 1964直虾纲
+        - †直虾纲 Euthycarcinoidea
+          - †直虾目 Euthycarcinida
+            - 祖父蟹虫
+Apankura machu
+      - 多足亚门 Myriapoda
+      - †Combinivalvula chengjiangensis澄江康滨虾
+      - 泛甲壳动物 Pancrustacea

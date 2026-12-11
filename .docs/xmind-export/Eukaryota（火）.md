@@ -1,0 +1,66 @@
+# Eukaryota（火）
+
+> 来源：`电子书/思维导图/Eukaryota（火）.xmind`（382 KB，原件 3 份重复）
+
+- 真核生物域 Eukaryota
+  - 阿斯加德古菌超门（Asgard）
+  - 真核生物域 Eukaryota
+    - 副基体纲 Parabasalia
+    - 多鞭毛虫纲 Trichozoa=拱形虫纲Fornicata
+    - 前轴柱纲 Preaxostyla
+    - 盘嵴亚界 Discoba
+      - 眼虫门 =裸藻门Euglenozoa
+        - 裸藻纲 Euglenoidea
+        - 动质体纲 Kinetoplastea
+      - 透色门 Percolozoa
+      - 雅各巴虫纲 Jakobea
+    - 新核生物 Neokaryotes
+      - 双鞭毛生物 Corticata=多貌生物Diaphoretickes
+        - 泛植物界=原始色素体生物 Archaeplastida
+          - 红藻亚界 Rhodoplantae
+            - 红藻门 Rhodophyta
+            - 皮胆虫门 Picozoa
+          - 灰藻门=灰胞藻门 Glaucophyta
+          - 绿色植物亚界 Viridiplanta（包括绿藻门 Chlorophyta）
+        - 隐藻门 Cryptista
+        - 色藻界 Chromista
+          - TSAR超类群
+            - 网鞭虫 Telonemia
+            - SAR亚界 Harosa
+              - 囊泡藻下界 Halvaria
+                - 不等鞭毛超门 Stramenopiles=异鞭藻类Heterokontophyta
+                - 囊泡虫超门 Alveolates
+                  - 纤毛虫门 Ciliophora
+                  - 粘孢子总门 Myzozoa
+                    - 双鞭毛虫门=甲藻门=沟鞭藻类 Dinoflagellat
+                    - 顶复门 Apicomplexa
+              - 有孔虫超门 Rhizaria
+                - 丝足虫类 Cercozoa
+                - 有孔虫类 Retaria
+                  - 有孔虫门 Foraminifera
+                  - 放射虫门 Radiolaria
+          - AH超类群
+            - 定鞭藻亚界 Hacrobia=Haptista
+              - 定鞭藻门 Haptophyta
+              - 中阳虫门 Centrchelid
+            - 腔虫门Alveidia
+      - 弯单胞虫纲 Ancyromonadidia
+      - 马拉维单胞虫纲 Malawimonada
+      - CRuMs
+      - 单鞭毛生物 Amorphea
+        - 变形虫界 Amoebozoa
+        - OBA超类群
+          - 早别虫门 Breviatea
+          - 无足虫门 Apusozoa
+          - 后鞭毛生物 Opisthokonta
+            - 菌物总界 Holomycota
+              - 真菌界 Fungi
+              - 核型虫纲 Crisridiscoidea
+            - 动物总界 Holozoa
+              - 鱼孢霉 Ichthyosporea
+              - 多型壶菌 Pluriformea
+              - 蜷丝动物 Filozoa
+                - 蜷丝球虫 Filasterea
+                - 领鞭毛动物 Choanozoa
+                  - 领鞭毛虫门 Choanoflagellata
+                  - 动物界 Animalia

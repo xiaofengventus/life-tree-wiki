@@ -1,0 +1,606 @@
+/* ============================================================================
+ * laup2-theme-paper —— 大型主题示例（书卷纸感）
+ *
+ * 这份文件演示「主题作者到底能控制什么」。它只依赖 laup2 的稳定标记契约，
+ * 不改任何 HTML 结构，因此可以随内核升级而继续工作。
+ *
+ * 标记契约（可安全选择的外层类名）：
+ *   .laup2                    文档容器
+ *   .laup2 h1…h6              标题（带 id）
+ *   .laup2 p / ul / ol / li   段落与列表
+ *   blockquote                引用
+ *   .laup2-center             居中容器
+ *   .laup2-code               代码块（内部 code.language-*）
+ *   .laup2-math               行内公式占位
+ *   .laup2-math-display       块级公式占位
+ *   .laup2-equation .laup2-eqno   编号公式
+ *   .laup2-figure             图片块（img + figcaption）
+ *   .laup2-inline-img         行内图片
+ *   .laup2-table              表格（caption / thead / tbody）
+ *   .laup2-toc .laup2-toc-lN  目录
+ *   .laup2-callout-note / -warning   提示块
+ *   .laup2-env-*              其它环境（stay / center / 自定义）
+ *   .laup2-sample / -pane / -input / -output   输入输出案例卡
+ *   .laup2-footnotes          脚注区
+ *   .laup2-fn-ref             正文脚注角标
+ *   .laup2-cite               正文文献角标
+ *   .laup2-eqref              公式引用
+ *   .laup2-broken             语法错误块
+ *
+ * 用法：
+ *   <link rel="stylesheet" href="laup2-theme-paper.css">
+ *   或 import "./laup2-theme-paper.css"
+ * ==========================================================================*/
+
+/* ── 1. 设计 token：主题的全部可调项都集中在这里 ───────────────────── */
+.laup2 {
+  --paper: #fbf8f1;
+  --ink: #2b2622;
+  --ink-soft: #6b625a;
+  --ink-faint: #9a9188;
+  --rule: #e3dccd;
+  --rule-strong: #cfc5b2;
+  --accent: #8b5a2b;
+  --accent-soft: #f3e7d3;
+  --code-bg: #f6f2e9;
+  --code-border: #e6ddcb;
+  --quote-bar: #c9b899;
+  --warn: #a8481f;
+  --warn-bg: #fdf1e8;
+
+  --font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --size-body: 17px;
+  --leading: 1.95;
+  --measure: 38em;
+  --space-block: 1.15em;
+  --space-section: 2.6em;
+
+  display: block;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--leading);
+  text-align: justify;
+  text-justify: inter-ideograph;
+  hyphens: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 深色模式：只换 token，不动任何规则 */
+@media (prefers-color-scheme: dark) {
+  .laup2 {
+    --paper: #1c1a17;
+    --ink: #e8e2d6;
+    --ink-soft: #b3aa9c;
+    --ink-faint: #8a8175;
+    --rule: #322e28;
+    --rule-strong: #46403a;
+    --accent: #d9a86a;
+    --accent-soft: #2a241c;
+    --code-bg: #23201b;
+    --code-border: #302b25;
+    --quote-bar: #6b5c45;
+    --warn: #e28a5f;
+    --warn-bg: #2a1f19;
+  }
+}
+
+/* ── 2. 标题：字号阶梯 + 自动章节编号 ──────────────────────────────── */
+.laup2 {
+  counter-reset: chapter section;
+}
+
+.laup2 h1,
+.laup2 h2,
+.laup2 h3,
+.laup2 h4,
+.laup2 h5,
+.laup2 h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  margin: var(--space-section) 0 0.7em;
+  scroll-margin-top: 2rem;
+}
+
+.laup2 h1 {
+  counter-reset: section;
+  font-size: 2.05em;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.4em;
+  border-bottom: 3px double var(--rule-strong);
+}
+
+/* 章号：第一章、第二章…（主题自己决定编号风格） */
+.laup2 h1::before {
+  counter-increment: chapter;
+  content: "第 " counter(chapter) " 章";
+  display: block;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+  margin-bottom: 0.6em;
+}
+
+.laup2 h2 {
+  counter-increment: section;
+  counter-reset: subsection;
+  font-size: 1.42em;
+}
+
+.laup2 h2::before {
+  content: counter(chapter) "." counter(section) "  ";
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 0.2em;
+}
+
+.laup2 h3 {
+  counter-increment: subsection;
+  font-size: 1.16em;
+  color: var(--ink-soft);
+}
+
+.laup2 h3::before {
+  content: counter(chapter) "." counter(section) "." counter(subsection) "  ";
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.laup2 h4 { font-size: 1.05em; }
+.laup2 h5 { font-size: 1em; color: var(--ink-soft); }
+.laup2 h6 { font-size: 0.92em; color: var(--ink-faint); letter-spacing: 0.08em; }
+
+/* ── 3. 正文：首段下沉、段距、标点挤压观感 ─────────────────────────── */
+.laup2 p {
+  margin: 0 0 var(--space-block);
+  text-indent: 2em;             /* 中文首行缩进 */
+}
+
+/* 标题后的第一段不缩进，首字下沉 */
+.laup2 h1 + p,
+.laup2 h2 + p,
+.laup2 h3 + p {
+  text-indent: 0;
+}
+
+.laup2 h2 + p::first-letter,
+.laup2 h1 + p::first-letter {
+  float: left;
+  font-family: var(--font-sans);
+  font-size: 3.1em;
+  line-height: 0.92;
+  padding: 0.08em 0.14em 0 0;
+  color: var(--accent);
+}
+
+.laup2 strong { font-weight: 700; color: var(--ink); }
+.laup2 em { font-style: italic; }
+.laup2 del { color: var(--ink-faint); }
+.laup2 u { text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
+
+.laup2 a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.laup2 a:hover { border-bottom-color: var(--accent); }
+
+.laup2 hr {
+  border: 0;
+  height: 1px;
+  margin: 2.4em 0;
+  background: linear-gradient(to right, transparent, var(--rule-strong), transparent);
+}
+
+/* ── 4. 列表：三种层级、不同符号 ───────────────────────────────────── */
+.laup2 ul,
+.laup2 ol {
+  margin: 0 0 var(--space-block);
+  padding-left: 1.8em;
+}
+
+.laup2 li { margin: 0.35em 0; }
+
+.laup2 ul > li { list-style: none; position: relative; }
+.laup2 ul > li::before {
+  content: "·";
+  position: absolute;
+  left: -1.05em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.laup2 ul ul > li::before { content: "◦"; color: var(--ink-faint); }
+.laup2 ul ul ul > li::before { content: "▪"; font-size: 0.8em; }
+
+.laup2 ol > li::marker { color: var(--accent); font-weight: 600; }
+
+/* ── 5. 引用：左侧竖线 + 淡底 ─────────────────────────────────────── */
+.laup2 blockquote {
+  margin: 1.6em 0;
+  padding: 0.9em 1.4em;
+  border-left: 3px solid var(--quote-bar);
+  background: linear-gradient(to right, var(--accent-soft), transparent 70%);
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+.laup2 blockquote p { text-indent: 0; }
+.laup2 blockquote p:last-child { margin-bottom: 0; }
+
+/* ── 6. 代码：等宽 + 行号感 + 语言徽标（用 code 的 class） ──────────── */
+.laup2 code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.laup2 pre.laup2-code {
+  position: relative;
+  margin: 1.5em 0;
+  padding: 2.2em 1.1em 1.1em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.laup2 pre.laup2-code > code {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.86em;
+  white-space: pre;
+}
+
+/* 语言名直接来自 pre 的 data-lang（内核提供，主题不用猜 class） */
+.laup2 pre.laup2-code[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.6em;
+  left: 1.1em;
+  font-family: var(--font-sans);
+  font-size: 0.66em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ── 7. 表格：细线、斑马纹、表题 ──────────────────────────────────── */
+.laup2 .laup2-table {
+  width: 100%;
+  margin: 1.8em 0;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  font-family: var(--font-sans);
+}
+
+.laup2 .laup2-table caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.6em;
+  color: var(--ink-soft);
+  font-size: 0.88em;
+}
+
+.laup2 .laup2-table th,
+.laup2 .laup2-table td {
+  padding: 0.6em 0.9em;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.laup2 .laup2-table thead th {
+  border-bottom: 2px solid var(--rule-strong);
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.laup2 .laup2-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+
+/* ── 8. 图片：相框 + 图注 ─────────────────────────────────────────── */
+.laup2 .laup2-figure {
+  margin: 2em 0;
+  text-align: center;
+}
+
+.laup2 .laup2-figure img {
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.45);
+}
+
+.laup2 .laup2-figure figcaption {
+  margin-top: 0.7em;
+  color: var(--ink-faint);
+  font-size: 0.86em;
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+.laup2 .laup2-inline-img {
+  max-width: 100%;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+/* ── 9. 公式：块级居中、编号右对齐 ────────────────────────────────── */
+.laup2 .laup2-math {
+  font-family: var(--font-mono);
+  padding: 0 0.15em;
+}
+
+.laup2 .laup2-math-display {
+  margin: 1.6em 0;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  text-align: center;
+  background: color-mix(in srgb, var(--code-bg) 70%, transparent);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+}
+
+.laup2 .laup2-equation {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 1.6em 0;
+}
+
+.laup2 .laup2-equation .laup2-math-display {
+  flex: 1;
+  margin: 0;
+}
+
+.laup2 .laup2-eqno {
+  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.laup2 .laup2-eqref {
+  color: var(--accent);
+  border-bottom: 0;
+}
+
+/* ── 10. 提示块：note / warning ───────────────────────────────────── */
+.laup2 .laup2-callout {
+  margin: 1.6em 0;
+  padding: 0.9em 1.2em;
+  border-left: 4px solid var(--rule-strong);
+  border-radius: 0 8px 8px 0;
+  background: var(--code-bg);
+  font-size: 0.96em;
+}
+
+.laup2 .laup2-callout-note {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.laup2 .laup2-callout-note::before {
+  content: "※ 说明";
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: var(--font-sans);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.laup2 .laup2-callout-warning {
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.laup2 .laup2-callout-warning::before {
+  content: "! 注意";
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: var(--font-sans);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--warn);
+}
+
+.laup2 .laup2-callout p:last-child { margin-bottom: 0; }
+
+/* ── 11. 输入/输出案例卡 ─────────────────────────────────────────── */
+.laup2 .laup2-sample {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.8em;
+  margin: 1.8em 0;
+}
+
+.laup2 .laup2-sample-pane {
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.laup2 .laup2-sample-pane > header {
+  padding: 0.45em 0.9em;
+  border-bottom: 1px solid var(--code-border);
+  font-family: var(--font-sans);
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+}
+
+.laup2 .laup2-sample-input > header::after { content: " / Input"; color: var(--ink-faint); }
+.laup2 .laup2-sample-output > header::after { content: " / Output"; color: var(--ink-faint); }
+
+.laup2 .laup2-sample-pane > pre {
+  margin: 0;
+  padding: 0.8em 0.9em;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+/* ── 12. 目录 ────────────────────────────────────────────────────── */
+.laup2 .laup2-toc {
+  margin: 2em 0;
+  padding: 1.1em 1.4em;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-soft) 35%, transparent);
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+}
+
+.laup2 .laup2-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.laup2 .laup2-toc li { margin: 0.32em 0; }
+.laup2 .laup2-toc a { border-bottom: 0; color: var(--ink-soft); }
+.laup2 .laup2-toc a:hover { color: var(--accent); }
+.laup2 .laup2-toc-l3 { padding-left: 1.3em; }
+.laup2 .laup2-toc-l4,
+.laup2 .laup2-toc-l5,
+.laup2 .laup2-toc-l6 { padding-left: 2.6em; }
+
+/* ── 13. 脚注与参考文献 ──────────────────────────────────────────── */
+.laup2 .laup2-fn-ref,
+.laup2 .laup2-cite {
+  font-size: 0.72em;
+  color: var(--accent);
+  vertical-align: super;
+  line-height: 0;
+}
+
+.laup2 .laup2-fn-ref a,
+.laup2 .laup2-cite a { border-bottom: 0; }
+
+.laup2 .laup2-footnotes,
+.laup2 .laup2-references {
+  margin-top: 3.2em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88em;
+  color: var(--ink-soft);
+}
+
+.laup2 .laup2-footnotes ol,
+.laup2 .laup2-references ol {
+  padding-left: 1.4em;
+  columns: 1;
+}
+
+.laup2 .laup2-references h2 {
+  font-size: 1em;
+  border-bottom: 0;
+  margin: 0 0 0.8em;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+.laup2 .laup2-references h2::before { content: none; }
+
+.laup2 .laup2-footnotes li:target,
+.laup2 .laup2-references li:target {
+  background: var(--accent-soft);
+  border-radius: 4px;
+}
+
+/* ── 14. 原样块与错误块 ──────────────────────────────────────────── */
+.laup2 .laup2-raw {
+  margin: 1.4em 0;
+  padding: 0.9em 1.1em;
+  background: var(--code-bg);
+  border: 1px dashed var(--code-border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.laup2 .laup2-broken {
+  margin: 1.2em 0;
+  padding: 0.8em 1em;
+  border: 1px dashed var(--warn);
+  border-radius: 6px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  white-space: pre-wrap;
+}
+
+.laup2 .laup2-broken::before {
+  content: "语法错误：" attr(data-message);
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.laup2 .laup2-center { text-align: center; }
+.laup2 .laup2-center p { text-indent: 0; }
+
+/* ── 15. 响应式与打印 ────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .laup2 {
+    padding: 1.8rem 1.1rem 3rem;
+    --size-body: 16px;
+    --leading: 1.85;
+    text-align: left;
+  }
+  .laup2 h1 { font-size: 1.7em; }
+  .laup2 .laup2-sample { grid-auto-flow: row; }
+  .laup2 h2 + p::first-letter { float: none; font-size: inherit; color: inherit; }
+}
+
+@media print {
+  .laup2 {
+    max-width: none;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.7;
+  }
+  .laup2 h1 { break-before: page; }
+  .laup2 h1:first-child { break-before: avoid; }
+  .laup2 h2,
+  .laup2 h3 { break-after: avoid; }
+  .laup2 pre.laup2-code,
+  .laup2 .laup2-table,
+  .laup2 .laup2-figure { break-inside: avoid; }
+  .laup2 a { color: inherit; border-bottom: 0; }
+}

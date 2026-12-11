@@ -40,6 +40,9 @@ function publicDirIndex() {
   }
 }
 
+// Laup v1 内核（旧文章阅读用）已随仓库维护在 src/laup-v1；v2 在 src/laupv2。
+const LAUP1 = fileURLToPath(new URL('./src/laup-v1', import.meta.url))
+
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   base: '/',
@@ -50,6 +53,8 @@ export default defineConfig(({ command }) => ({
   ].filter(Boolean),
   resolve: {
     alias: {
+      // 必须排在 '@' 前面，否则 @/laup/... 会先被 '@' 吃掉
+      '@/laup': LAUP1,
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },

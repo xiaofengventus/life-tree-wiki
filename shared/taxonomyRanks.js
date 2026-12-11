@@ -195,3 +195,269 @@ export const TAXONOMY_RANK_FAMILY_MAP = new Map(
     family.ranks.map((rank) => [rank.key, family]),
   ),
 );
+
+// ---------------------------------------------------------------------------
+// 标签拆分：中文名 + 拉丁学名 + 分类阶元
+// 例：「等辐骨虫纲 Acantharia」「Acantharia (class)」「† 三叶虫纲 Trilobita」
+// ---------------------------------------------------------------------------
+
+/** 中文后缀 → 阶元 key，长后缀必须排在短后缀前面（亚纲 先于 纲）。 */
+const ZH_RANK_SUFFIXES = Object.freeze([
+  ["亚门", "subphylum"],
+  ["亚纲", "subclass"],
+  ["亚目", "suborder"],
+  ["亚科", "subfamily"],
+  ["亚属", "subgenus"],
+  ["亚族", "subtribe"],
+  ["亚界", "subkingdom"],
+  ["亚种", "subspecies"],
+  ["亚变种", "subvariety"],
+  ["亚型", "subform"],
+  ["亚系", "botany-subseries"],
+  ["亚节", "botany-subsection"],
+  ["总门", "superphylum"],
+  ["总纲", "superclass"],
+  ["总目", "superorder"],
+  ["总科", "superfamily"],
+  ["总族", "supertribe"],
+  ["超群", "supergroup"],
+  ["下门", "infraphylum"],
+  ["下纲", "infraclass"],
+  ["下目", "infraorder"],
+  ["下科", "infrafamily"],
+  ["下族", "infratribe"],
+  ["小纲", "parvclass"],
+  ["小目", "parvorder"],
+  ["域", "domain"],
+  ["界", "kingdom"],
+  ["门", "phylum"],
+  ["纲", "class"],
+  ["目", "order"],
+  ["科", "family"],
+  ["族", "tribe"],
+  ["属", "genus"],
+  ["种", "species"],
+  ["型", "form"],
+  ["支", "clade"],
+  ["群", "cohort"],
+  ["部", "legion"],
+]);
+
+/** 英文阶元词 → key（含常见同义写法）。 */
+const EN_RANK_WORDS = new Map([
+  ["domain", "domain"],
+  ["kingdom", "kingdom"],
+  ["subkingdom", "subkingdom"],
+  ["phylum", "phylum"],
+  ["division", "phylum"],
+  ["subphylum", "subphylum"],
+  ["superclass", "superclass"],
+  ["class", "class"],
+  ["subclass", "subclass"],
+  ["infraclass", "infraclass"],
+  ["superorder", "superorder"],
+  ["order", "order"],
+  ["suborder", "suborder"],
+  ["infraorder", "infraorder"],
+  ["superfamily", "superfamily"],
+  ["family", "family"],
+  ["subfamily", "subfamily"],
+  ["tribe", "tribe"],
+  ["subtribe", "subtribe"],
+  ["genus", "genus"],
+  ["subgenus", "subgenus"],
+  ["species", "species"],
+  ["subspecies", "subspecies"],
+  ["clade", "clade"],
+  ["grade", "grade"],
+  ["section", "botany-section"],
+  ["series", "botany-series"],
+  ["variety", "variety"],
+  ["form", "form"],
+]);
+
+const SPLIT_CJK_ALL = /[\u4e00-\u9fff]+/g;
+const SPLIT_CJK_ONE = /[\u4e00-\u9fff]/;
+const SPLIT_LATIN_HEAD = /^[A-Z\u00c0-\u024f]/;
+const SPLIT_LATIN_INITIAL = /^[A-Z\u00c0-\u024f]\.$/;
+const SPLIT_TRIM = /^[\s,，;；:：、|/\-–—]+|[\s,，;；:：、|/\-–—]+$/g;
+
+function latinLetterCount(word) {
+  return (String(word).match(/[A-Za-z\u00c0-\u024f]/g) || []).length;
+}
+
+function isAllCaps(word) {
+  const letters = String(word).replace(/[^A-Za-z\u00c0-\u024f]/g, "");
+  return letters.length >= 2 && letters === letters.toUpperCase();
+}
+
+function isTaxonLike(token) {
+  if (!SPLIT_LATIN_HEAD.test(token.text)) return false;
+  // 「E. coli」的属名缩写
+  if (SPLIT_LATIN_INITIAL.test(token.text)) return true;
+  return latinLetterCount(token.text) >= 2 && !isAllCaps(token.text);
+}
+
+function isEpithet(token) {
+  return (
+    /^[a-z\u00df-\u00ff]/.test(token.text) &&
+    latinLetterCount(token.text) >= 3 &&
+    !isAllCaps(token.text)
+  );
+}
+
+/**
+ * 从一串拉丁词里取学名：第一个像学名的词 + 紧邻的小写种加词。
+ * 中文语境下不允许退回全大写缩写（DNA/RNA 是名字的一部分，不是学名）。
+ */
+function pickScientific(tokens, raw, { allowAbbreviation = true } = {}) {
+  if (!tokens.length) return { name: "", start: -1, end: -1 };
+  let index = tokens.findIndex(isTaxonLike);
+  if (index < 0 && allowAbbreviation) {
+    index = tokens.findIndex((token) => SPLIT_LATIN_HEAD.test(token.text));
+  }
+  if (index < 0) return { name: "", start: -1, end: -1 };
+
+  const base = tokens[index];
+  // 「E.」这种属名缩写保留点；其余去掉末尾的句点/连字符
+  let name = SPLIT_LATIN_INITIAL.test(base.text)
+    ? base.text
+    : base.text.replace(/[.\-]+$/, "");
+  let end = base.index + base.text.length;
+
+  const next = tokens[index + 1];
+  if (next && isEpithet(next)) {
+    const gap = raw.slice(end, next.index);
+    // 只有中间只隔空格才并入，避免把「(class)」「, 1758」当成种加词
+    if (/^\s+$/.test(gap)) {
+      name = `${name} ${next.text.replace(/[.\-]+$/, "")}`;
+      end = next.index + next.text.length;
+    }
+  }
+  return { name, start: base.index, end };
+}
+
+/** 按中文后缀推断阶元 key；推不出来返回空串。 */
+export function inferRankByChinese(zhText) {
+  const zh = String(zhText || "").trim();
+  if (!zh) return "";
+  // 病毒域 = realm（双链DNA病毒域 Duplodnaviria）；普通「域」才是 cellular 的 domain
+  if (/病毒域$/.test(zh)) return "realm";
+  const hit = ZH_RANK_SUFFIXES.find(([suffix]) => zh.endsWith(suffix));
+  return hit ? hit[1] : "";
+}
+
+/**
+ * 把一段节点标签拆成 { zhName, scientificName, rankLabel }。
+ *
+ * 规则（与「层级粘贴」共用同一套，避免两处解析结果不一致）：
+ *   - 学名 = 中文名后面那段拉丁词；中文里嵌的 DNA / RNA 不会被当成学名。
+ *     整条没有中文时，取开头的拉丁词 + 紧邻的小写种加词。
+ *   - 中文名 = 去掉学名后的整段，允许内嵌拉丁缩写；汉字少于 2 或多于 12 个才丢弃。
+ *   - 阶元 = 中文后缀（「病毒域」→ realm）→ 括号英文 → 独立英文阶元词。
+ *
+ * 例：
+ *   「双链DNA病毒域Duplodnaviria」→ 双链DNA病毒域 / Duplodnaviria / realm
+ *   「等辐骨虫纲 Acantharia」      → 等辐骨虫纲 / Acantharia / class
+ *   「Homo sapiens」              → "" / Homo sapiens / unranked
+ */
+export function splitTaxonomyLabel(text, options = {}) {
+  const { maxZhLength = 12, defaultRank = "unranked" } = options;
+  const normalized = String(text || "")
+    .replace(/[\u200b-\u200d\ufeff]/g, "")
+    .replace(/\s*\r?\n\s*/g, " ")
+    .trim();
+  const isExtinct = /[†‡]/.test(normalized);
+  const raw = normalized
+    .replace(/^\s*(?:[-*•·]|\d+[.、)])\s+/, "")
+    .replace(/[†‡]/g, "")
+    .replace(/^\s*[*＊]+\s*/, "")
+    .trim();
+  if (!raw) {
+    return {
+      zhName: "",
+      scientificName: "",
+      rankLabel: defaultRank,
+      isExtinct,
+      raw: "",
+    };
+  }
+
+  const cjkMatches = [];
+  const cjkRe = new RegExp(SPLIT_CJK_ALL.source, "g");
+  let cjkMatch;
+  while ((cjkMatch = cjkRe.exec(raw))) {
+    cjkMatches.push({ text: cjkMatch[0], index: cjkMatch.index });
+  }
+
+  const latinTokens = [];
+  // 允许数字跟在字母后面：SARS-CoV-2、H1N1 这类病毒名要完整保留
+  const latinRe = /[A-Za-z\u00c0-\u024f][A-Za-z0-9\u00c0-\u024f'’.\-]*/g;
+  let latinMatch;
+  while ((latinMatch = latinRe.exec(raw))) {
+    latinTokens.push({ text: latinMatch[0], index: latinMatch.index });
+  }
+
+  let scientific = { name: "", start: -1, end: -1 };
+  if (cjkMatches.length) {
+    const firstCjk = cjkMatches[0];
+    const lastCjk = cjkMatches[cjkMatches.length - 1];
+    // 中文后面的拉丁词才是学名
+    const tail = latinTokens.filter(
+      (token) => token.index >= lastCjk.index + lastCjk.text.length,
+    );
+    scientific = pickScientific(tail, raw, { allowAbbreviation: false });
+    // 少数写法是「Acantharia 等辐骨虫纲」：学名在开头、中文在后面
+    if (!scientific.name && !/^\s*[\u4e00-\u9fff]/.test(raw)) {
+      const head = latinTokens.filter((token) => token.index < firstCjk.index);
+      scientific = pickScientific(head, raw, { allowAbbreviation: false });
+    }
+  } else {
+    scientific = pickScientific(latinTokens, raw);
+  }
+
+  let zhName = "";
+  if (scientific.name) {
+    const beforeSci = raw.slice(0, scientific.start);
+    const afterSci = raw.slice(scientific.end);
+    // 中文在学名之前时，忽略学名后面残留的命名人/年份/英文阶元括号；反之亦然
+    if (SPLIT_CJK_ONE.test(beforeSci) && !SPLIT_CJK_ONE.test(afterSci)) {
+      zhName = beforeSci;
+    } else if (SPLIT_CJK_ONE.test(afterSci) && !SPLIT_CJK_ONE.test(beforeSci)) {
+      zhName = afterSci;
+    } else {
+      zhName = `${beforeSci}${afterSci}`;
+    }
+  } else if (cjkMatches.length) {
+    zhName = raw;
+  }
+  zhName = zhName
+    .replace(/[（(]\s*[A-Za-z\s.,0-9\-]*[)）]/g, "")
+    .replace(/[（(]\s*[)）]/g, "")
+    .replace(/[†‡]/g, "")
+    .replace(SPLIT_TRIM, "")
+    .trim();
+  if (zhName && !SPLIT_CJK_ONE.test(zhName)) zhName = "";
+  const cjkCount = (zhName.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (zhName && (cjkCount < 2 || cjkCount > maxZhLength)) zhName = "";
+
+  // 阶元：中文后缀 → 括号内英文 → 独立英文词
+  let rankLabel = inferRankByChinese(zhName);
+  if (!rankLabel) {
+    const bracket = raw.match(/[（(]\s*([A-Za-z]+)\s*[)）]/);
+    if (bracket) rankLabel = EN_RANK_WORDS.get(bracket[1].toLowerCase()) || "";
+  }
+  if (!rankLabel) {
+    const words = String(raw).toLowerCase().match(/[a-z]+/g) || [];
+    const hit = words.find((word) => EN_RANK_WORDS.has(word));
+    if (hit) rankLabel = EN_RANK_WORDS.get(hit);
+  }
+
+  return {
+    zhName,
+    scientificName: scientific.name.replace(/[†‡]/g, "").trim(),
+    rankLabel: rankLabel || defaultRank,
+    isExtinct,
+    raw,
+  };
+}

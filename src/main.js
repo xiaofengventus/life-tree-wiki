@@ -1,5 +1,7 @@
 import './assets/main.css'
 import './assets/rich-content.css'
+// Laup 代码高亮的唯一配色来源：Notebook / 阅读页共用同一份
+import './assets/laup-highlight.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

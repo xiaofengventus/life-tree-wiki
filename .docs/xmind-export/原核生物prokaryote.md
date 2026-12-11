@@ -1,0 +1,275 @@
+# 原核生物prokaryote
+
+> 来源：`电子书/思维导图/原核生物prokaryote.xmind`（271 KB，原件 3 份重复）
+
+- 原核生物prokaryote
+  - 原核生物prokaryote
+    - 真细菌域Eurybacteria=细菌域Bacteria
+      - Terrabacteria大地菌
+        - DST	=异常球菌门Deinococcota，联合菌门Synergistota，热袍菌门Thermotogota
+          - 梭杆菌门Fusobacteriota (sometimes included in Gracilicutes)
+          - 联合菌门Synergistota
+          - 栖热粪杆菌门Coprothermobacterota
+          - 黑杆菌门Atribacterota
+          - "Fervidibacteria"
+          - 网团菌门Dictyoglomota
+          - 嗜热丝菌门Caldisericota
+          - 异常球菌门Deinococcota
+          - "Acetothermia"
+          - 热袍菌门Thermotogota
+          - "Calescamantes"
+          - "Pyropristinus"
+        - 产水菌门Aquificota (sometimes included in Gracilicutes)
+        - "Cyanobacteria"/"Melainabacteria"
+          - "Margulisbacteria"
+          - "Saganbacteria"
+          - "Sericytochromatia"
+          - 蓝细菌门Cyanobacteriota Oren et al. 2022
+          - 黑水仙菌门Melainabacteria
+        - 厚壁菌门Bacillota（包括软壁菌门Mycoplasmatota）
+        - 放线菌门Actinomycetota
+        - "Eremiobacteraeota"+装甲菌门Armatimonadota+"Abditibacteriota"
+        - "Dormibacteraeota"+绿弯菌门 Chloroflexota
+        - CPR
+          - ?"Elulimicrobiota" Rodriguez-R et al. 2020
+          - Clade "Patescibacteria" Rinke et al. 2013
+            - "Wirthbacteria" Hug et al. 2016
+            - Microgenomates Cluster
+              - "Dojkabacteria" Wrighton et al. 2016 (WS6)
+              - "Katanobacteria" Hug et al. 2016b (WWE3)
+              - Superphylum Microgenomates
+                - "Woykebacteria" Anantharaman et al. 2016 (RIF34)
+                - "Curtissbacteria" Brown et al. 2015
+                - "Daviesbacteria" Brown et al. 2015
+                - "Roizmanbacteria" Brown et al. 2015
+                - "Gottesmanbacteria" Brown et al. 2015
+                - "Levybacteria" Brown et al. 2015
+                - "Shapirobacteria" Brown et al. 2015
+                - Clade GWA2-44-7
+                  - ?"Genascibacteria" He et al. 2021
+                  - "Amesbacteraceaeia" Brown et al. 2015
+                  - "Blackburnbacteria" Anantharaman et al. 2016 (RIF35)
+                  - "Woesebacteria" Brown et al. 2015 (DUSEL-2, DUSEL-4)
+                - Clade UBA1400
+                  - "Beckwithbacteria" Brown et al. 2015
+                  - "Collierbacteria" Brown et al. 2015
+                  - "Chazhemtonibacteraceae" corrig. Kadnikov et al. 2020
+                  - "Chisholmbacteria" Anantharaman et al. 2016 (RIF36)
+                  - "Cerribacteria" Kroeger et al. 2018
+                  - "Pacebacteria" Brown et al. 2015
+                - Gracilibacteria Cluster
+                  - "Absconditabacteria" Hug et al. 2016b (SR1)
+                  - "Ca. Altimarinus" Rinke et al. 2013 (GN02)
+                  - "Abawacabacteria" Anantharaman et al. 2016 (RIF46)
+                  - "Peregrinibacteria" Brown et al. 2015 (PER)
+                  - "Fertabacteria" Dudek et al. 2017 (DOLZORAL124_38_8)
+                  - "Peribacteria" Anantharaman et al. 2016
+                  - Saccharibacteria Cluster
+                    - "Berkelbacteria" Wrighton et al. 2014 (ACD58)
+                    - "Kazanbacteria" Jaffe et al. 2020 (Kazan)
+                    - "Howlettbacteria" Probst et al. 2018 (CPR2)
+                    - "Saccharibacteria" Albertsen et al. 2013 (TM7)
+                  - Parcubacteria Cluster
+                    - "Andersenbacteria" Anantharaman et al. 2016 (RIF9)
+                    - "Doudnabacteria" Anantharaman et al. 2016 (SM2F11)
+                    - "Torokbacteria" Probst et al. 2018
+                    - Clade ABY1
+                      - "Kerfeldbacteria" Anantharaman et al. 2016 (RIF4)
+                      - "Veblenbacteria" Anantharaman et al. 2016 (RIF39)
+                      - ?"Brownbacteria" Danczak et al. 2017
+                      - "Uhrbacteria" Brown et al. 2015 (SG8-24)
+                      - "Magasanikbacteria" Brown et al. 2015
+                      - "Kuenenbacteria" Brown et al. 2015
+                      - "Jacksonbacteria" Anantharaman et al. 2016 (RIF38)
+                      - "Komeilibacteria" Anantharaman et al. 2016 (RIF6)
+                      - "Moisslbacteria" Probst et al. 2018
+                      - "Falkowbacteria" Brown et al. 2015
+                      - "Buchananbacteria" Anantharaman et al. 2016 (RIF37)
+                    - Superphylum Parcubacteria
+                      - ?"Montesolbacteria " He et al. 2021
+                      - "Moranbacteria" Brown et al. 2015 (OD1-i)
+                      - Clade UBA6257
+                        - "Brennerbacteria" Anantharaman et al. 2016 (RIF18)
+                        - "Wolfebacteria" Brown et al. 2015
+                        - "Jorgensenbacteria" Brown et al. 2015
+                        - "Liptonbacteria" Anantharaman et al. 2016 (RIF42)
+                        - "Colwellbacteria" Anantharaman et al. 2016 (RIF41)
+                        - "Harrisonbacteria" Anantharaman et al. 2016 (RIF43)
+                      - Clade UBA9983_A
+                        - ?"Hugbacteria" Danczak et al. 2017
+                        - ?"Llyodbacteria" Anantharaman et al. 2016 (RIF45)
+                        - "Vogelbacteria" Anantharaman et al. 2016 (RIF14)
+                        - "Yonathbacteria" Anantharaman et al. 2016 (RIF44)
+                        - "Nomurabacteria" Brown et al. 2015
+                        - "Kaiserbacteria" Brown et al. 2015
+                        - "Adlerbacteria" Brown et al. 2015
+                        - "Campbellbacteria" Brown et al. 2015
+                        - "Taylorbacteria" Anantharaman et al. 2016 (RIF16)
+                        - "Zambryskibacteria" Anantharaman et al. 2016 (RIF15)
+                      - "Yanofskybacteria" Brown et al. 2015
+                      - "Azambacteria" Brown et al. 2015
+                      - "Sungbacteria" Anantharaman et al. 2016 (RIF17)
+                      - "Ryanbacteria" Anantharaman et al. 2016 (RIF10)
+                      - Clade UBA9983
+                        - "Giovannonibacteria" Brown et al. 2015
+                        - "Niyogibacteria" Anantharaman et al. 2016 (RIF11)
+                        - "Tagabacteria" Anantharaman et al. 2016 (RIF12)
+                      - "Terrybacteria" Anantharaman et al. 2016 (RIF13)
+                      - "Spechtbacteria" Anantharaman et al. 2016 (RIF19)
+                      - "Parcunitrobacteria" Castelle et al. 2017 (GWA2-38-13b)
+                      - "Portnoybacteria" Anantharaman et al. 2016 (RIF22)
+                      - Clade "Paceibacteria"
+                        - "Wildermuthbacteria" Anantharaman et al. 2016 (RIF21)
+                        - "Paceibacteria"
+                        - "Nealsonbacteria" Anantharaman et al. 2016 (RIF40)
+                        - "Gribaldobacteria" Probst et al. 2018
+                        - "Staskawiczbacteria" Anantharaman et al. 2016 (RIF20)
+      - 水菌Hydrobacteria=革兰氏阴性菌（不是传统分类）Gracilicutes
+        - 梭杆菌门Fusobacteriota (sometimes included in Terrabacteria.)
+        - 螺旋体门Spirochaetota
+        - Poribacteria
+        - FCB/"Sphingobacteria"
+          - "Latescibacteria (incl. "Handelsmanbacteria")
+          - "Edwardsbacteria""
+          - "Zixibacteria"
+          - "Eisenbacteria"
+          - "Krumholzibacteriota" (incl. "Delphibacteria")
+          - "Fermentibacteria" (incl. "Aegiribacteria")
+          - 芽单胞菌门Gemmatimonadota (incl. "Glassbacteria")
+          - "Hydrothermota" (incl. "Stahlbacteria", "Pyropristinus")
+          - "Cloacimonetes"
+          - 纤维杆菌门Fibrobacterota (incl. 红嗜热盐菌门"Raymondbacteria")
+          - "Delongbacteria"
+          - 热线菌门Calditrichota
+          - "Marinisomatota"
+          - 拟杆菌门Bacteroidota
+            - "Kapabacteria"
+            - "Kryptonia"
+            - 惰杆菌门Ignavibacteriota
+            - 绿菌门Chlorobiota
+            - Rhodothermia (incl. Balneolales)
+            - Bacteroidia
+        - 极微菌门Elusimicrobiota
+        - Aerophobetes
+        - PVCsuperphylum/"Planctobacteria"
+          - Aureabacteria
+          - 浮微菌门Planctomycetota
+          - Omnitrophica
+          - 衣原体门Chlamydiota
+          - 基里蒂马蒂菌门Kiritimatiellota
+          - Lentisphaerota
+          - Verrucomicrobiota
+        - "Proteobacteria" 	广义
+          - Rokubacteria
+          - Acidobacteriota
+          - Aminicenantes
+          - Dadabacteria
+          - Thermodesulfobacteriota
+          - 粘球菌门Myxococcota
+          - Modulibacteria
+          - Tectomicrobia
+          - 硝化细菌门Nitrospinota
+          - Nitrososphaerota
+          - Bdellovibrionota Waite et al. 2021
+          - Chrysiogenota
+          - 脱铁杆菌门Deferribacterota
+          - Dependentiae
+          - 弯曲杆菌门Campylobacterota
+          - 产水菌门Aquificota (sometimes included in Terrabacteria.)
+          - Pseudomonadota变形菌门=Proteobacteria
+            - Alphaproteobacteria阿尔法
+            - Zetaproteobacteria泽塔
+            - Acidithiobacillia
+            - Betaproteobacteria贝塔
+            - Gammaproteobacteria伽马
+              - Phylum ?"Freyrarchaeota" Caceres 2019 ex Xie et al. 2021
+              - Phylum ?"Friggarchaeota" Caceres 2019
+              - Phylum ?"Gefionarchaeota" Caceres 2019
+              - Phylum ?"Idunnarchaeota" Caceres 2019
+              - Phylum ?"Njordarchaeota" Xie et al. 2021
+              - Phylum ?"Sigynarchaeota" Xie et al. 2021
+              - Phylum ?"Tyrarchaeota" Xie et al. 2021
+              - Class "Sifarchaeia" Sun et al. 2021
+                - Order "Borrarchaeales" Liuet al. 2020
+                  - Family "Borrarchaeaceae" Liu et al. 2020
+                - Order "Sifarchaeales" Sun et al. 2021
+                  - Family "Sifarchaeaceae" Sun et al. 2021
+              - Class "Wukongarchaeia" Liu et al. 2020
+                - Order "Wukongarchaeales" Liu et al. 2020
+                  - Family "Wukongarchaeaceae" Liu et al. 2020
+              - Class "Heimdallarchaeia"
+                - Order "Gerdarchaeales" (JABLTI01)
+                - Order "Heimdallarchaeales"
+                - Order "Hodarchaeales" Liu et al. 2020
+                  - Family "Hodarchaeaceae" Liu et al. 2020
+                - Order "Kariarchaeales" Liu et al. 2020
+                  - Family "Kariarchaeaceae" Liu et al. 2020
+              - Class "Jordarchaeia" Sun et al. 2021
+                - Order "Jordarchaeales" Sun et al. 2021
+                  - Family "Jordarchaeaceae" Sun et al. 2021
+              - Class "Odinarchaeia" Tamarit et al. 2022
+                - Order "Odinarchaeales" Tamarit et al. 2022
+                  - Family "Odinarchaeaceae" Tamarit et al. 2022
+              - Class "Baldrarchaeia" Liu et al. 2020
+                - Order "Baldrarchaeales" Liu et al. 2020
+                  - Family "Baldrarchaeaceae" Liu et al. 2020
+              - Class "Thorarchaeia"
+                - Order "Thorarchaeales"
+                  - Family "Thorarchaeaceae" (MBG-B)
+              - Class "Hermodarchaeia" Liu et al. 2020
+                - Order "Hermodarchaeales" Liu et al. 2020
+                  - Family "Hermodarchaeaceae" Liu et al. 2020
+              - Class "Lokiarchaeia" corrig. Spang et al. 2015
+                - Order "Helarchaeales"
+                - Order "Lokiarchaeales" Spang et al. 2015
+                  - Family "Lokiarchaeaceae" Vanwonterghem et al. 2016
+                  - Family "MK-D1"
+    - 新壁总域
+      - 古菌域Archaea
+        - 广古菌门Euryarchaeota
+        - dpann古菌
+          - 丙盐古菌门Diapherotrites
+          - 纳盐古菌门Nanohaloarchaeota
+          - 纳古菌门Nanoarchaeota
+          - 小古菌门Parvarchaeota
+          - 谜古菌门Aenigmarchaeota Nunoura et al. 2010
+        - Proteoarchaeota界
+          - tack古菌=Eocyta
+            - 初古菌门Korarchaeota Barns et al. 1996
+            - Bathyarchaeota Meng et al. 2014
+            - 曙古菌门（Aigarchaeota）
+            - Geothermarchaeota Jungbluth et al. 2017
+            - 奇古菌门 Thaumarchaeota Brochier-Armanet et al. 2008
+            - Verstraetearchaeota Vanwonterghem et al. 2016
+            - Nezhaarchaeota Wang et al. 2019
+            - Marsarchaeota Jay et al. 2018
+            - Brockarchaeota De Anda et al. 2021
+            - 泉古菌门Crenarchaeota George M. Garrit & John G. Holt, 2002=Thermoproteota
+            - Geoarchaeota Kozubal et al. 2013
+          - 阿斯加德/仙宫古菌超门（Asgard）＝Eukaryomorpha真核形态门
+            - 悟空古菌（Wukongarchaeota）Liuet al. 2020
+            - 霍德尔古菌（Hodarchaeota，黑暗之神）Liuet al. 2020
+            - 葛德古菌（Gerdarchaeota，女巨人）Liuet al. 2020
+            - 卡瑞古菌（Kariarchaeota，风之神）Liuet al. 2020
+            - 海姆达尔古菌（Heimdallarchaeota）守护神
+            - 涅尔德古菌（Njordarchaeota，涅尔德：海之神）Xie et al. 2021
+            - FECA
+              - +a变形菌/线粒体LECA
+                - 真核生物域（Eukaryota）
+            - 奥丁古菌（Odinarchaeota）主神
+            - 巴德尔古菌（Baldrarchaeota，光明之神）
+            - 包尔古菌（Borrarchaeota，奥丁的父亲）
+            - 弗雷古菌（Freyrarchaeota，弗雷：和平之神）Xie et al. 2021
+            - 海拉古菌（Helarchaeota）
+            - 西格恩古菌（Sigynarchaeota，西格恩：胜利之神，洛基的妻子）Xie et al. 2021
+            - Ca. Lokiarchaeum Spang et al. 2015洛基古菌
+            - Ca. Prometheoarchaeum  Imachi et al. 2020普罗米修斯古菌
+            - 索尔古菌（Thorarchaeota）雷神
+            - 赫尔莫德古菌（Hermodarchaeota，神使）Liuet al. 2020
+            - Phylum ?"Gefionarchaeota" Caceres 2019
+            - Phylum ?"Friggarchaeota" Caceres 2019
+            - Phylum ?"Tyrarchaeota" Xie  et al. 2021
+            - Phylum ?"Freyrarchaeota" Caceres 2019 ex Xie et al. 2021
+            - Jordarchaeales  Sun et al. 2021
+            - "Candidatus Sifarchaeum" corrig. Farag, Zhao & Biddle 2020
+            - Phylum ?"Idunnarchaeota" Caceres 2019

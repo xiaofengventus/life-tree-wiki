@@ -1,0 +1,416 @@
+# 泛节肢动物 Panarthropoda
+
+> 来源：`电子书/思维导图/泛节肢动物 Panarthropoda.xmind`（390 KB，原件 3 份重复）
+
+- 中心主题
+  - 泛节肢动物 Panarthropoda
+    - †埃谢栉蚕科 Aysheaiidae
+埃谢栉蚕属 Aysheaia Walcott 1911
+      - 长梗.埃谢栉蚕（Ayeshaia pedunculata)Walcott 1911
+    - 凶猛.爪网虫（Onychodictyon ferox）
+    - 缓步动物门Tardigrada
+    - 纤细.爪网虫（Onychodictyon gracilis）
+    - 不确定数很大
+      - 洪堡.温和行虫（Lenisambulatrix humboldti）
+      - †异虫科 Xenusiidae
+        - 异虫属 Xenusion Pompeckj, 1927
+          - 奥氏.异虫(Xenusion auerswaldae）
+      - 仙人掌.滇虫(Diania cactiformis)
+      - †贫腿虫科 Paucipodiidae
+        - 贫腿虫属 Paucipodia Hou et al. 2004
+          - 无饰.贫腿虫(Paucipodia inermis)
+          - 海口.贫腿虫(Paucipodia haikouensis)
+      - 有爪纲 Udeonychophora
+        - 秀丽.触角棘足虫（Antennacanthopodia gracilis)
+        - 良肌，三爪虫tritonychus  phanerosarkus 云南
+        - 爱穆勒奥斯坦小管虫Orstenotubulus   Maas et al. 2007
+        - †有爪目Ontonychophora
+          - Helenodoridae（石炭纪）
+        - 真有爪目 Euonychophora
+          - 栉蚕科 Peripatidae
+          - 南栉蚕科 Peripatopsidae
+      - †始小贝科 Eoconchariidae  Hao and Shu  1987
+        - 微网虫属 Microdictyon Bengtson et al.+†始小贝属 Eoconcharium 
+除了中华微网虫剩下的全是仅凭骨片化石描述
+早寒武世，下寒武统
+        - 方孔虫属Quadratapora Hao and Shu, 1987
+          - 镇巴.方孔虫(quadratapora zhenbaensis）Hao and Shu  1987
+          - 细孔.方孔虫(quadratapora tenuiporatum)
+        - 纺锤虫Fusuconcharium Hao and Shu, 1987
+          - 典型.纺锤虫(fusuconcharium typicum)Hao and Shu  1987
+      - †心网虫科 Cardiodictyidae
+        - 心网虫属 Cardiodictyon Hou et al. 1991
+          - 链状.心网虫（Cardiodictyon catenulum）
+      - †怪诞虫科 Hallucigeniidae
+        - 怪诞虫属 Hallucigenia Conway Morris 1977
+          - 稀有.怪诞虫（Hallucigenia sparsa）
+          - 强壮.怪诞虫（Hallucigenia fortis）
+          - 洪玫.怪诞虫（Hallucigenia hongmeia）
+关山
+        - 多杈.女神水神虫（Thanahita distos）（志留   希塔娜虫   赫里福德
+        - 沃洛斯克.石炭小管虫Carbotubulus 
+ waloszeki Haug et al. 2012（石炭纪）
+      - †啰哩山虫科 Luolishaniidae
+        - 长足.啰喱山虫(Luolishania longicruris)
+        - 海口.神奇啰喱山虫(Miraluolishania haikouensis)
+        - 云南.火把虫(Facivermis yunnanicus)
+        - 怪物.小柯林斯虫(collinsovermis monstruosus）
+        - 筛滤.欢呼虫(Ovatiovermis cribratus)
+        - 刺环虫Acinocricus
+        - 多毛.柯林斯虫(Collinsium ciliosum）
+    - 真节肢动物Euarthropoda＝节肢动物门 Arthropoda（全群）
+      - Hadranax Budd & Peel 1998 （寒武纪）（天狼星）奥古斯都.粗壮帝王虫
+      - 勒拿.西伯利亚虫Siberion lenaicus Jerzy Dzik 2011
+      - 海口.大网虫Megadictyon haikouensis
+      - 始祖小可爱虫Parvibellus_atavus  Liu et al. 2022
+      - 装饰.尖山叶足虫Jianshanopodia decora
+      - 节肢动物门 Arthropoda（下干群）
+        - Dinocaridida
+Collins, 1996恐虾纲
+          - 宣传爪虫属Kerygmachela  Budd, 1993
+            - 克尔凯郭宣传爪虫
+Kerygmachela kierkegaardi Budd, 1993
+          - 瓦氏犹他王虫Utahnax vannieri
+          - 厌恶虫属Pambdelurion Budd 1997
+            - 惠廷顿厌恶虫
+Pambdelurion whittingtoni Budd 1997
+          - 巨大.全齿虫（Omnidens ambush）
+          - 欧巴宾海蝎科Opabiniidae
+            - 帝王欧巴宾海蝎Opabinia regalis
+            - 多尾叶 犹他州黎明女神蝎Utaurora comosa
+            - 邦氏.刺吻虫（Mieridduryn bonniae）
+            - 不完美.肌节虾（Myoscolex ateles）
+（存疑）
+          - Dinocaridida
+Collins, 1996恐虾纲
+            - 射齿目 
+（Radiodonta）
+              - 奇虾亚目 （Anomalocarida）
+              - 赫德虾亚目 （Hurdiida）
+          - 节肢动物门 Arthropoda（上群）///次足类/中肢动物Deuteropoda
+            - 马明.风筝虫（Fengzhengia mamingae）
+            - Kylinxia zhangiZeng et al., 2020章氏麒麟虾
+            - 希望游走虾Erratus sperare
+            - †瓜肢虫属 Cucumericrus
+              - 优美瓜肢虫
+C. decoratus  Hou, Bergstrom & Ahlberg, 1995
+            - 节肢动物门 Arthropoda（冠群）
+              - †大附肢纲 Megacheira
+              - 螯肢亚门 Cheliceriformes
+              - 等刺虫Isoxyida
+              - 大附肢双瓣壳类
+                - †Forfexicaris Hou, 1999 剪肢虾
+                - †Occacaris Hou, 1999 耙肢虾
+              - 三叶形类/类肢亚门（Artiopoda）
+                - 蛛形类 Arachnomorpha
+                - Artiopoda 类肢亚门
+                  - Squamacula 小鳞片虫属
+                    - Squamacula clypeata 盾状小鳞片虫
+                    - Squamacula buckorum 巴氏小鳞片虫
+                  - Protosutura 原蜕裂线类
+                    - Australimicola 澳洲泥居虫属
+                      - Australimicola spriggi 斯氏澳洲泥居虫
+                    - Zhiwenia 志文虫属
+                      - Zhiwenia coronata 王冠志文虫
+                    - Acanthomeridion 刺节虫属
+                      - Acanthomeridion serratum 锯齿刺节虫
+                      - Acanthomeridion anacanthus 无刺刺节虫
+                  - Bailongia 白龙虫属
+                    - Bailongia longicaudata 长尾白龙虫
+                  - Trilobitomorpha 三叶形类
+                    - Retifaciida 网面虫目
+                      - Retifacies 网面虫属
+                        - Retifacies abnormalis 异形网面虫
+                      - Pygmaclypeatus 小盾形虫属
+                        - Pygmaclypeatus daziensis 达子村小盾形虫
+                    - Core trilobitomorphs 核心三叶形类
+                      - Xandarellida 海怪虫目
+                        - Cindarella 灰姑娘虫属
+                          - Cindarella eucalla 奇丽灰姑娘虫
+                        - Luohuilinella 罗惠麟虫属
+                          - Luohuilinella rarus 稀少罗惠麟虫
+                          - Luohuilinella deletres 灯笼眼罗惠麟虫
+                        - Phytophilaspis 亲藻虫属
+                          - Phytophilaspis pergamena 羊皮纸亲藻虫
+                        - Sinoburius 中华疑虫属
+                          - Sinoburius lunaris 月形中华疑虫
+                        - Xandarella 海怪虫属
+                          - Xandarella spectaculum 镜眼海怪虫
+                          - Xandarella mauretanica 毛里塔尼亚海怪虫
+                      - Nektaspida 游盾目
+                        - Emucarididae 鸸鹋虫科
+                          - Emucaris 鸸鹋虫属
+                            - Emucaris fava 巢状鸸鹋虫
+                          - Kangacaris  袋鼠岛虫属
+                            - Kangacaris zhangi 张氏袋鼠岛虫
+                            - Kangacaris shui 舒氏袋鼠岛虫
+                        - Liwiidae 利威虫科
+                          - Liwia 利威虫属
+                            - Liwia plana 平利威虫
+                            - Liwia convexa 凹利威虫
+                          - Buenaspis 布恩盾虫属
+                            - Buenaspis forteyi 福提布恩盾虫
+                          - Soomaspis 索姆盾虫属
+                            - Soomaspis splendida 璀璨索姆盾虫
+                          - Tariccoia 塔里科虫属
+                            - Tariccoia tazagurtensis 塔扎古特塔里科虫
+                            - Tariccoia arrusensis 阿若斯塔里科虫
+                        - Naraoiidae 娜罗虫科
+                          - Misszhouia 周小姐虫属
+                            - Misszhouia longicaudata 长尾周小姐虫
+                            - Misszhouia canadensis 加拿大周小姐虫
+                          - Naraoia 娜罗虫属
+                            - Naraoia halia 哈莉亚娜罗虫
+                            - Naraoia compacta 致密娜罗虫
+                            - Naraoia spinosa 多刺娜罗虫
+                            - Naraoia bertiensis 伯提娜罗虫
+                            - Naraoia taijangensis 台江娜罗虫
+                            - Naraoia magna 大娜罗虫
+                            - Naraoia spinifer  携刺娜罗虫
+                            - Naraoia arcana 神秘娜罗虫
+                          - Pseudonaraoia 伪娜罗虫属
+                            - Pseudonaraoia hammanni 哈曼伪娜罗虫
+                      - Kwanyinaspis 观音虫属
+                        - Kwanyinaspis maotiashanensis 帽天山观音虫
+                      - Trilobita 三叶虫纲
+                      - Conciliterga 融背类
+                        - Campanamuta 哑铃虫属
+                          - Campanamuta mantonae 曼顿哑铃虫
+                        - Haifengella 海丰虫属
+                          - Haifengella corona 冠尾海丰虫
+                        - Arthroaspis 节铠虫属
+                          - Arthroaspis bergstroemi 伯氏节铠虫
+                        - Helmetia 赫尔梅蒂虫属
+                          - Helmetia expansa 展赫尔梅蒂虫
+                          - Helmetia fastigata 尖赫尔梅蒂虫
+                        - Rhombicalvaria 菱头虫属
+                          - Rhombicalvaria acanthi刺状菱形虫
+                        - Kuamaia 跨马虫属
+                          - Kuamaia lata 宽跨马虫
+                          - Kuamaia muricata 刺跨马虫
+                        - Tegopelte 盾盖虫属
+                          - Tegopelte gigas 巨人盾盖虫
+                        - Saperion 谜虫属
+                          - Saperion glumaceum 膜状谜虫
+                        - Skioldia 盾形虫属
+                          - Skioldia aldna 古盾形虫
+                      - Siriocaris 天狼星虫属
+                        - Siriocaris trollae 特罗拉天狼星虫
+                  - Vicissicaudata 叠尾形类
+                    - Sidneyia 西德尼虫属
+                      - Sidneyia inexpectans 意外西德尼虫
+                      - Sidneyia sinica 中华西德尼虫
+                    - Etainia  埃塔因虫属
+                      - Etainia howellsorum 豪氏埃塔因虫
+                    - Cheloniellida 龟形虫目
+                      - Neostrabops 新斜视虫属
+                        - Neostrabops martini 马氏新斜视虫
+                      - Pseudarthron 伪节虫属
+                        - Pseudarthron whittingtoni 惠廷顿伪节虫
+                      - Eoduslia 黎杜氏虫属
+                        - Eoduslia brahimtahiri 布氏黎杜氏虫
+                      - Cheloniellon 龟形虫属
+                        - Cheloniellon calmani 凯氏龟形虫
+                      - Triopus 三足虫属
+                        - Triopus draboviensis 德拉波夫三足虫
+                      - Duslia 杜氏虫属
+                        - Duslia insignis 独特杜氏虫
+                      - Paraduslia 副杜氏虫属
+                        - Paraduslia talimaae 塔氏副杜氏虫
+                    - Molaria 臼齿山虫属
+                      - Molaria spinifera 携刺臼齿山虫
+                      - Molaria steini 斯坦因臼齿山虫
+                    - Emeraldella 翡翠湖虫属
+                      - Emeraldella brutoni 步氏翡翠湖虫
+                      - Emeraldella brockii 布氏翡翠湖虫
+                    - Kodymirus 科氏惊异虫属
+                      - Kodymirus vagans 游荡科氏惊异虫
+                    - Eozetetes 溯源虫属
+                      - Eozetetes gemmelli 杰氏溯源虫
+                    - Aglaspidida 光楯目
+                      - Australaglaspis 南光楯虫属
+                        - Australaglaspis stonyensis 斯坦扬南光楯虫
+                      - Beckwithia 贝克威斯虫属
+                        - Beckwithia typa 典型贝克威斯虫
+                        - Beckwithia major 重要贝克威斯虫
+                        - Beckwithia gracilis 纤细贝克威斯虫
+                      - Tremaglaspididae 特马豆克光楯虫科
+                        - Flobertia  佛罗伯特虫属
+                          - Flobertia kochi 科氏佛罗伯特虫
+                        - Cyclopites 合眼虫属
+                          - Cyclopites vulgaris 寻常合眼虫
+                        - Chlupacaris 切鲁帕虫属
+                          - Chlupacaris dubia 可疑切鲁帕虫
+                        - Quasimodaspis 始生楯虫属
+                          - Quasimodaspis brentsae 布伦特萨始生楯虫
+                        - Brachyaglaspis 短光楯虫属
+                          - Brachyaglaspis singularis 奇异短光楯虫
+                        - Tremaglaspis 特马豆克光楯虫属
+                          - Tremaglaspis unite 乌氏特马豆克光楯虫
+                          - Tremaglaspis vanroyi 范氏特马豆克光楯虫
+                      - Aglaspididae 光楯虫科
+                        - Setaspis 刚毛楯虫属
+                          - Setaspis spinulosus 多刺刚毛楯虫
+                          - Setaspis regularis 常规刚毛楯虫
+                        - Uarthrus 弯节虫属
+                          - Uarthrus instabilis 不定弯节虫
+                        - Aglaspella 小光楯虫属
+                          - Aglaspella granulifera 颗粒小光楯虫
+                        - Hesselbonia 海氏虫属
+                          - Hesselbonia eatoni 伊顿海氏虫
+                        - Gogglops 凝视虫属
+                          - Gogglops ensifer 剑身凝视虫
+                        - Aglaspis 光楯虫属
+                          - Aglaspis spinifer 携刺光楯虫
+                        - Aglaspoides 似光楯虫属
+                          - Aglaspoides semicircularis 半圆似光楯虫
+                        - Glypharthrus simplex 普通雕节虫
+                        - Chraspedops 钳拟楯虫属
+                          - Chraspedops modesta 莫德斯塔钳拟楯虫
+                        - Tuboculops 瘤眼虫属
+                          - Tuboculops fragilis 脆弱瘤眼虫
+                        - Glypharthrus 雕节虫属
+                          - Glypharthrus thomasi 托氏雕节虫
+                          - Glypharthrus magnoculus 大眼雕节虫
+                          - Glypharthrus trispinicaudatus 三尾刺雕节虫
+              - †胡桃钳虫属 Caryosyntrips
+              - 云南裂肢纲†Yunnanata Hou & Bergström, 1997
+              - 有颚亚门 Mandibulata  Snodgrass, 1938
+                - †膜虾虫目 Hymenostraca   Clarke, 1882
+                - 泛甲壳动物 Pancrustacea
+  - 泛节肢动物 Panarthropoda
+    - 长梗.埃谢栉蚕（Ayeshaia pedunculata)Walcott 1911
+    - 凶猛.爪网虫（Onychodictyon ferox）
+    - 缓步动物门Tardigrada
+    - 纤细.爪网虫（Onychodictyon gracilis）
+    - 洪堡.温和行虫（Lenisambulatrix humboldti）
+    - 奥氏.异虫(Xenusion auerswaldae）
+    - 仙人掌.滇虫(Diania cactiformis)
+    - 无饰.贫腿虫(Paucipodia inermis)
+    - 海口.贫腿虫(Paucipodia haikouensis)
+    - 有爪纲 Udeonychophora
+      - 秀丽.触角棘足虫（Antennacanthopodia gracilis)
+      - 良肌，三爪虫tritonychus  phanerosarkus 云南
+      - 爱穆勒奥斯坦小管虫Orstenotubulus   Maas et al. 2007
+      - 有爪目Ontonychophora
+      - 真有爪目 Euonychophora
+    - †始小贝科 Eoconchariidae  Hao and Shu  1987
+      - 微网虫属 Microdictyon Bengtson et al.+†始小贝属 Eoconcharium 
+除了中华微网虫剩下的全是仅凭骨片化石描述
+早寒武世，下寒武统
+      - 镇巴.方孔虫(quadratapora zhenbaensis）Hao and Shu  1987
+      - 细孔.方孔虫(quadratapora tenuiporatum)
+      - 典型.纺锤虫(fusuconcharium typicum)Hao and Shu  1987
+    - †心网虫科 Cardiodictyidae
+      - 链状.心网虫（Cardiodictyon catenulum）
+    - †怪诞虫科 Hallucigeniidae
+      - 强壮.怪诞虫（Hallucigenia fortis）
+      - 洪玫.怪诞虫（Hallucigenia hongmeia）
+关山
+      - 稀有.怪诞虫（Hallucigenia sparsa）
+      - 多杈.女神水神虫（Thanahita distos）（志留   希塔娜虫   赫里福德
+      - 沃洛斯克.石炭小管虫Carbotubulus 
+ waloszeki Haug et al. 2012（石炭纪）
+    - †啰哩山虫科 Luolishaniidae
+      - 长足.啰喱山虫(Luolishania longicruris)
+      - 海口.神奇啰喱山虫(Miraluolishania haikouensis)
+      - 云南.火把虫(Facivermis yunnanicus)
+      - 怪物.小柯林斯虫(collinsovermis monstruosus）
+      - 筛滤.欢呼虫(Ovatiovermis cribratus)
+      - 多毛.柯林斯虫(Collinsium ciliosum）
+      - 坚硬.刺环虫Acinocricus stichus
+    - 真节肢动物Euarthropoda＝节肢动物门 Arthropoda（全群）
+      - Hadranax Budd & Peel 1998 （寒武纪）（天狼星）奥古斯都.粗壮帝王虫
+      - 勒拿.西伯利亚虫Siberion lenaicus Jerzy Dzik 2011
+      - 海口.大网虫Megadictyon haikouensis
+      - 海口.大网虫(亲近种)Megadictyon aff  haikouensis
+      - 始祖小可爱虫Parvibellus_atavus  Liu et al. 2022
+      - 美丽.尖山叶足虫Jianshanopodia decora
+      - Dinocaridida
+Collins, 1996恐虾纲
+        - Kerygmachelidae
+          - 克尔凯郭宣传爪虫
+Kerygmachela kierkegaardi Budd, 1993
+          - Mobulavermis adustus
+          - 瓦氏犹他王虫Utahnax vannieri
+        - 惠廷顿厌恶虫
+Pambdelurion whittingtoni Budd 1997
+        - 巨大.全齿虫（Omnidens ambush）
+        - 欧巴宾海蝎科Opabiniidae
+          - 不完美.肌节虾（Myoscolex ateles）
+          - 帝王欧巴宾海蝎Opabinia regalis
+          - 多尾叶 犹他州黎明女神蝎Utaurora comosa
+          - 邦氏.刺吻虫（Mieridduryn bonniae）
+          - 城堡滩真节肢动物A  Castle Bank Euarthropod A
+        - Dinocaridida
+Collins, 1996恐虾纲
+          - 射齿目 
+（Radiodonta）
+            - 奇虾亚目 （Anomalocarida）
+              - 奇虾亚目 （Anomalocarida）
+                - 抱怪虫科 （Amplectobeluidae）
+                  - 刺钳里拉虫（Lyrarapax unguispinus）
+                  - 三叶里拉虫（Lyrarapax trilobus）
+                  - 斯蒂芬山抱怪虫 （Amplectobelua stephenensis）
+                  - 双肢抱怪虫 （Amplectobelua symbrachiata）
+                  - 澄江小抱 （Amplectobelua sp.）
+                - 筛虾科 （Tamisiocarididae）
+                  - 北方筛虾 Tamisiocaris borealis）
+                  - 布氏针鼹虾（Echidnacaris briggsi）
+                  - 帚刺侯氏虾 （Houcaris saron）
+                  - 似形兰氏虾 （Ramskoeldia consimilis）
+                  - 扁刺兰氏虾 （Ramskoeldia platyacantha）
+                - 卷曲舒氏虾（Shucaris ankylosskelos）
+                - 昆明关山虾 （Guanshancaris kummingensis）
+                - 奇美拉薄刃虾 （Laminacaris chimera）
+                - 多棘状开拓虾 （Innovatiocaris？ multispiniformis）
+                - 巨基侯氏虾 （Houcaris magnabasis）
+                - 帽天山开拓虾 （Innovatiocaris maotianshanensis）
+                - 奇虾科 Anomalocarididae
+                  - 戴氏奇虾 （Anomalocaris daleyae）
+                  - 加拿大奇虾 （Anomalocaris canadensis）
+                  - 加拿大奇虾亲近种（Anomalocaris aff canadensis）
+            - 赫德虾亚目 （Hurdiida）
+        - 马明.风筝虫（Fengzhengia mamingae）
+        - Kylinxia zhangiZeng et al., 2020章氏麒麟虾
+        - 希望游走虾Erratus sperare
+        - 优美瓜肢虫
+C. decoratus  Hou, Bergstrom & Ahlberg, 1995
+        - 节肢动物门 Arthropoda（冠群）
+          - 射齿目 
+（Radiodonta）
+            - 赫德虾亚目 （Hurdiida）
+              - 赫德虾科 （Hurdiidae）
+                - 巴氏申德汉斯虾 （Schinderhannes bartelsi）
+                - 本莫拉海神盔虾 （Aegirocassis benmoulai）
+                - 线纹心虾 （Cordaticaris striatus）
+                - 盖氏巨盔虾（Titanokorys gainesi）
+                - 山口郑和虾 （Zhenghecaris shankouensis）
+                - 镰刺寒武耙虾（Cambroraster falcatus）
+                - 三角赫德虾 （Hurdia triangulata）
+                - 维多利亚赫德虾 （Hurdia victoria）
+                - 矛刺帕凡特虾 （Pahvantia hastata）
+                - 纳氏皮托虾 （Peytoia nathosti）
+                - 耙肢斯坦利冰河蟹 （Stanleycaris hirpex）
+            - 奇虾亚目 （Anomalocarida）
+              - 抱怪虫科 （Amplectobeluidae）
+                - 刺钳里拉虫（Lyrarapax unguispinus）
+                - 三叶里拉虫（Lyrarapax trilobus）
+                - 斯蒂芬山抱怪虫 （Amplectobelua stephenensis）
+                - 双肢抱怪虫 （Amplectobelua symbrachiata）
+                - 澄江小抱 （Amplectobelua sp.）
+              - 筛虾科 （Tamisiocarididae）
+                - 北方筛虾 Tamisiocaris borealis）
+                - 布氏针鼹虾（Echidnacaris briggsi）
+                - 帚刺侯氏虾 （Houcaris saron）
+                - 巨基侯氏虾 （Houcaris magnabasis）
+                - 似形兰氏虾 （Ramskoeldia consimilis）
+              - 奇虾科 Anomalocarididae
+                - 扁刺兰氏虾 （Ramskoeldia platyacantha）
+                - 戴氏奇虾 （Anomalocaris daleyae）
+                - 加拿大奇虾 （Anomalocaris canadensis）
+              - 卷曲舒氏虾（Shucaris ankylosskelos）
+              - 昆明关山虾 （Guanshancaris kummingensis）
+              - 奇美拉薄刃虾 （Laminacaris chimera）
+              - 多棘状开拓虾 （Innovatiocaris？ multispiniformis）
+              - 帽天山开拓虾 （Innovatiocaris maotianshanensis）

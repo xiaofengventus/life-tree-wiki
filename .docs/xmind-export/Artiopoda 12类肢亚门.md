@@ -1,0 +1,174 @@
+# Artiopoda 12类肢亚门
+
+> 来源：`电子书/思维导图/Artiopoda 12类肢亚门.xmind`（304 KB，原件 3 份重复）
+
+- Artiopoda 类肢亚门
+  - Squamacula 小鳞片虫属
+    - Squamacula clypeata 盾状小鳞片虫
+    - Squamacula buckorum 巴氏小鳞片虫
+  - Protosutura 原蜕裂线类
+    - Australimicola 澳洲泥居虫属
+      - Australimicola spriggi 斯氏澳洲泥居虫
+    - Zhiwenia 志文虫属
+      - Zhiwenia coronata 王冠志文虫
+    - Acanthomeridion 刺节虫属
+      - Acanthomeridion serratum 锯齿刺节虫
+      - Acanthomeridion anacanthus 无刺刺节虫
+  - Bailongia 白龙虫属
+    - Bailongia longicaudata 长尾白龙虫
+  - Trilobitomorpha 三叶形类
+    - Retifaciida 网面虫目
+      - Retifacies 网面虫属
+        - Retifacies abnormalis 异形网面虫
+      - Pygmaclypeatus 小盾形虫属
+        - Pygmaclypeatus daziensis 达子村小盾形虫
+    - Core trilobitomorphs 核心三叶形类
+      - Xandarellida 海怪虫目
+        - Cindarella 灰姑娘虫属
+          - Cindarella eucalla 奇丽灰姑娘虫
+        - Luohuilinella 罗惠麟虫属
+          - Luohuilinella rarus 稀少罗惠麟虫
+          - Luohuilinella deletres 灯笼眼罗惠麟虫
+        - Phytophilaspis 亲藻虫属
+          - Phytophilaspis pergamena 羊皮纸亲藻虫
+        - Sinoburius 中华疑虫属
+          - Sinoburius lunaris 月形中华疑虫
+        - Xandarella 海怪虫属
+          - Xandarella spectaculum 镜眼海怪虫
+          - Xandarella mauretanica 毛里塔尼亚海怪虫
+      - Nektaspida 游盾目
+        - Emucarididae 鸸鹋虫科
+          - Emucaris 鸸鹋虫属
+            - Emucaris fava 巢状鸸鹋虫
+          - Kangacaris  袋鼠岛虫属
+            - Kangacaris zhangi 张氏袋鼠岛虫
+            - Kangacaris shui 舒氏袋鼠岛虫
+        - Liwiidae 利威虫科
+          - Liwia 利威虫属
+            - Liwia plana 平利威虫
+            - Liwia convexa 凹利威虫
+          - Buenaspis 布恩盾虫属
+            - Buenaspis forteyi 福提布恩盾虫
+          - Soomaspis 索姆盾虫属
+            - Soomaspis splendida 璀璨索姆盾虫
+          - Tariccoia 塔里科虫属
+            - Tariccoia tazagurtensis 塔扎古特塔里科虫
+            - Tariccoia arrusensis 阿若斯塔里科虫
+        - Naraoiidae 娜罗虫科
+          - Misszhouia 周小姐虫属
+            - Misszhouia longicaudata 长尾周小姐虫
+            - Misszhouia canadensis 加拿大周小姐虫
+          - Naraoia 娜罗虫属
+            - Naraoia halia 哈莉亚娜罗虫
+            - Naraoia compacta 致密娜罗虫
+            - Naraoia spinosa 多刺娜罗虫
+            - Naraoia bertiensis 伯提娜罗虫
+            - Naraoia taijangensis 台江娜罗虫
+            - Naraoia magna 大娜罗虫
+            - Naraoia spinifer  携刺娜罗虫
+            - Naraoia arcana 神秘娜罗虫
+          - Pseudonaraoia 伪娜罗虫属
+            - Pseudonaraoia hammanni 哈曼伪娜罗虫
+      - Kwanyinaspis 观音虫属
+        - Kwanyinaspis maotiashanensis 帽天山观音虫
+      - Trilobita 三叶虫纲
+      - Conciliterga 融背类
+        - Campanamuta 哑铃虫属
+          - Campanamuta mantonae 曼顿哑铃虫
+        - Haifengella 海丰虫属
+          - Haifengella corona 冠尾海丰虫
+        - Arthroaspis 节铠虫属
+          - Arthroaspis bergstroemi 伯氏节铠虫
+        - Helmetia 赫尔梅蒂虫属
+          - Helmetia expansa 展赫尔梅蒂虫
+          - Helmetia fastigata 尖赫尔梅蒂虫
+        - Rhombicalvaria 菱头虫属
+          - Rhombicalvaria acanthi刺状菱形虫
+        - Kuamaia 跨马虫属
+          - Kuamaia lata 宽跨马虫
+          - Kuamaia muricata 刺跨马虫
+        - Tegopelte 盾盖虫属
+          - Tegopelte gigas 巨人盾盖虫
+        - Saperion 谜虫属
+          - Saperion glumaceum 膜状谜虫
+        - Skioldia 盾形虫属
+          - Skioldia aldna 古盾形虫
+      - Siriocaris 天狼星虫属
+        - Siriocaris trollae 特罗拉天狼星虫
+  - Vicissicaudata 叠尾形类
+    - Sidneyia 西德尼虫属
+      - Sidneyia inexpectans 意外西德尼虫
+      - Sidneyia sinica 中华西德尼虫
+    - Etainia  埃塔因虫属
+      - Etainia howellsorum 豪氏埃塔因虫
+    - Cheloniellida 龟形虫目
+      - Neostrabops 新斜视虫属
+        - Neostrabops martini 马氏新斜视虫
+      - Pseudarthron 伪节虫属
+        - Pseudarthron whittingtoni 惠廷顿伪节虫
+      - Eoduslia 黎杜氏虫属
+        - Eoduslia brahimtahiri 布氏黎杜氏虫
+      - Cheloniellon 龟形虫属
+        - Cheloniellon calmani 凯氏龟形虫
+      - Triopus 三足虫属
+        - Triopus draboviensis 德拉波夫三足虫
+      - Duslia 杜氏虫属
+        - Duslia insignis 独特杜氏虫
+      - Paraduslia 副杜氏虫属
+        - Paraduslia talimaae 塔氏副杜氏虫
+    - Molaria 臼齿山虫属
+      - Molaria spinifera 携刺臼齿山虫
+      - Molaria steini 斯坦因臼齿山虫
+    - Emeraldella 翡翠湖虫属
+      - Emeraldella brutoni 步氏翡翠湖虫
+      - Emeraldella brockii 布氏翡翠湖虫
+    - Kodymirus 科氏惊异虫属
+      - Kodymirus vagans 游荡科氏惊异虫
+    - Eozetetes 溯源虫属
+      - Eozetetes gemmelli 杰氏溯源虫
+    - Aglaspidida 光楯目
+      - Australaglaspis 南光楯虫属
+        - Australaglaspis stonyensis 斯坦扬南光楯虫
+      - Beckwithia 贝克威斯虫属
+        - Beckwithia typa 典型贝克威斯虫
+        - Beckwithia major 重要贝克威斯虫
+        - Beckwithia gracilis 纤细贝克威斯虫
+      - Tremaglaspididae 特马豆克光楯虫科
+        - Flobertia  佛罗伯特虫属
+          - Flobertia kochi 科氏佛罗伯特虫
+        - Cyclopites 合眼虫属
+          - Cyclopites vulgaris 寻常合眼虫
+        - Chlupacaris 切鲁帕虫属
+          - Chlupacaris dubia 可疑切鲁帕虫
+        - Quasimodaspis 始生楯虫属
+          - Quasimodaspis brentsae 布伦特萨始生楯虫
+        - Brachyaglaspis 短光楯虫属
+          - Brachyaglaspis singularis 奇异短光楯虫
+        - Tremaglaspis 特马豆克光楯虫属
+          - Tremaglaspis unite 乌氏特马豆克光楯虫
+          - Tremaglaspis vanroyi 范氏特马豆克光楯虫
+      - Aglaspididae 光楯虫科
+        - Setaspis 刚毛楯虫属
+          - Setaspis spinulosus 多刺刚毛楯虫
+          - Setaspis regularis 常规刚毛楯虫
+        - Uarthrus 弯节虫属
+          - Uarthrus instabilis 不定弯节虫
+        - Aglaspella 小光楯虫属
+          - Aglaspella granulifera 颗粒小光楯虫
+        - Hesselbonia 海氏虫属
+          - Hesselbonia eatoni 伊顿海氏虫
+        - Gogglops 凝视虫属
+          - Gogglops ensifer 剑身凝视虫
+        - Aglaspis 光楯虫属
+          - Aglaspis spinifer 携刺光楯虫
+        - Aglaspoides 似光楯虫属
+          - Aglaspoides semicircularis 半圆似光楯虫
+        - Glypharthrus simplex 普通雕节虫
+        - Chraspedops 钳拟楯虫属
+          - Chraspedops modesta 莫德斯塔钳拟楯虫
+        - Tuboculops 瘤眼虫属
+          - Tuboculops fragilis 脆弱瘤眼虫
+        - Glypharthrus 雕节虫属
+          - Glypharthrus thomasi 托氏雕节虫
+          - Glypharthrus magnoculus 大眼雕节虫
+          - Glypharthrus trispinicaudatus 三尾刺雕节虫

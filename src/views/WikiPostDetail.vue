@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, nextTick, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import navBar from "@/components/navBar.vue";
@@ -15,12 +15,12 @@ import katex from "katex";
 import "katex/dist/katex.min.css";
 // laup v2 产物的结构样式（对照卡 / 提示块 / 目录 / 文献…）；
 // 通用标签样式仍由 .article-content 那套 Wiki 排版负责。
-import "@/laup2/laup2.css";
+import "@/laupv2/laup2.css";
 // laup-math 手机友好语法 → LaTeX（失败回退原文，纯 LaTeX 文章零损耗）
 import { translate } from "@/utils/mathKit";
 import { highlightLaupCode } from "@/utils/codeLang";
 // Notebook 阅读视图：contentSource 在客户端按编辑器同一条管线渲染（不经过服务端重渲）
-import { renderNotebookDoc } from "@/notebook/renderer.js";
+import { renderNotebookDoc } from "@/utils/notebook/renderer.js";
 // Laup 阅读面样式（文献列表 / 引用上标 / 图示 / sample 围栏…全部 .doc 作用域）。
 // 以前只有旧编辑器的实时预览引入了它，文章详情页的服务端渲染产物全是裸 HTML。
 import "@/laup/laup.css";
@@ -400,9 +400,16 @@ function handleAnchorClick(event) {
           <p>{{ post.author || post.creator || "未署名" }} · {{ formatDateTime(post.updatedAt || post.submittedAt) }}</p>
         </header>
 
-        <section v-if="activeTab === 'article'" ref="articleEl" class="article-content">
+        <section v-if="activeTab === 'article'" ref="articleEl" class="article-content" :class="{ 'is-laup': isLaupPost }">
           <template v-for="(block, index) in article.blocks" :key="`${block.type}-${block.id || index}`">
-            <div v-if="block.type === 'html'" class="laup-doc doc laup-post-html" v-html="block.html"></div>
+            <!-- Laup 文章只挂 laup-doc：排版完全交给 laup2.1.css；
+                 旧的 doc（v1 样式）只留给非 Laup 的历史文章。 -->
+            <div
+              v-if="block.type === 'html'"
+              class="laup-post-html"
+              :class="isLaupPost ? 'laup-doc' : 'doc'"
+              v-html="block.html"
+            ></div>
             <ResearchTreeEmbed v-else-if="block.type === 'tree'" :tree-id="block.id" :fallback-title="block.title" />
             <PostClassificationCard v-else-if="block.type === 'card' && cardFor(block)" :card="cardFor(block)" />
           </template>
@@ -600,21 +607,21 @@ function handleAnchorClick(event) {
 .article-content { padding-top: 20px; font-family: Georgia, "Noto Serif SC", "Songti SC", serif; font-size: 16px; line-height: 1.9; overflow-wrap: anywhere; }
 /* laup.css 的 .doc 自带「独立文档页」的版式盒（780px 定宽 + 大内边距），
    在详情页的文章纸里套这层会打架 —— 版式归 .article-paper 管，这里只留排版规则 */
-.article-content :deep(.laup-post-html.doc) { max-width: none; padding: 0; margin: 0; }
+.article-content:not(.is-laup) :deep(.laup-post-html.doc) { max-width: none; padding: 0; margin: 0; }
 /* Notebook 视图的渲染失败框（notebook.css 的 .error-out 只在 #notebook-page 作用域内） */
-.article-content :deep(.error-out) { margin: 12px 0; padding: 10px 12px; border: 1px solid #ffc7c2; border-radius: 4px; background: #fee7e6; color: #b32424; font: 0.88em/1.55 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.article-content :deep(.laup-cite a) { color: #3366cc; text-decoration: none; }
-.article-content :deep(.laup-cite a:hover) { text-decoration: underline; }
-.article-content :deep([id^="section-"]) { scroll-margin-top: 84px; }
+.article-content:not(.is-laup) :deep(.error-out) { margin: 12px 0; padding: 10px 12px; border: 1px solid #ffc7c2; border-radius: 4px; background: #fee7e6; color: #b32424; font: 0.88em/1.55 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-content:not(.is-laup) :deep(.laup-cite a) { color: #3366cc; text-decoration: none; }
+.article-content:not(.is-laup) :deep(.laup-cite a:hover) { text-decoration: underline; }
+.article-content:not(.is-laup) :deep([id^="section-"]) { scroll-margin-top: 84px; }
 /* \cite 的锚点目标（laup-citation-N）与文末文献列表的落点 */
-.article-content :deep([id^="laup-citation"]), .article-content :deep([id^="laup-references"]) { scroll-margin-top: 84px; }
-.article-content :deep(h1), .article-content :deep(h2), .article-content :deep(h3) { margin: 1.8em 0 .7em; padding-bottom: .25em; border-bottom: 1px solid #eaecf0; color: #202122; font-family: Georgia, "Noto Serif SC", serif; font-weight: 400; line-height: 1.35; }
-.article-content :deep(h2) { font-size: 28px; }.article-content :deep(h3) { font-size: 22px; }
-.article-content :deep(p), .article-content :deep(ul), .article-content :deep(ol) { margin: 0 0 1.2em; }
-.article-content :deep(a) { color: #3366cc; }.article-content :deep(a:hover) { text-decoration: underline; }
-.article-content :deep(img) { display: block; max-width: 100%; height: auto; margin: 24px auto; }
+.article-content:not(.is-laup) :deep([id^="laup-citation"]), .article-content:not(.is-laup) :deep([id^="laup-references"]) { scroll-margin-top: 84px; }
+.article-content:not(.is-laup) :deep(h1), .article-content:not(.is-laup) :deep(h2), .article-content:not(.is-laup) :deep(h3) { margin: 1.8em 0 .7em; padding-bottom: .25em; border-bottom: 1px solid #eaecf0; color: #202122; font-family: Georgia, "Noto Serif SC", serif; font-weight: 400; line-height: 1.35; }
+.article-content:not(.is-laup) :deep(h2) { font-size: 28px; }.article-content:not(.is-laup) :deep(h3) { font-size: 22px; }
+.article-content:not(.is-laup) :deep(p), .article-content:not(.is-laup) :deep(ul), .article-content:not(.is-laup) :deep(ol) { margin: 0 0 1.2em; }
+.article-content:not(.is-laup) :deep(a) { color: #3366cc; }.article-content:not(.is-laup) :deep(a:hover) { text-decoration: underline; }
+.article-content:not(.is-laup) :deep(img) { display: block; max-width: 100%; height: auto; margin: 24px auto; }
 /* blockquote / pre / 代码高亮 / 待办事项样式统一走全局 rich-content.css（与编辑器一致） */
-.article-content :deep(table) { max-width: 100%; border-collapse: collapse; }.article-content :deep(th), .article-content :deep(td) { padding: 8px; border: 1px solid #a2a9b1; }
+.article-content:not(.is-laup) :deep(table) { max-width: 100%; border-collapse: collapse; }.article-content:not(.is-laup) :deep(th), .article-content:not(.is-laup) :deep(td) { padding: 8px; border: 1px solid #a2a9b1; }
 .infobox { border: 1px solid #a2a9b1; background: #f8f9fa; font-size: 13px; line-height: 1.55; }.infobox-heading { padding: 8px; background: #eaecf0; color: #202122; font-weight: 700; text-align: center; }.infobox img { display: block; width: calc(100% - 20px); max-height: 210px; margin: 10px; object-fit: cover; }.infobox dl { margin: 0; padding: 0 10px 12px; }.infobox dl div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid #eaecf0; }.infobox dt { font-weight: 700; }.infobox dd { margin: 0; color: #3366cc; overflow-wrap: anywhere; }
 .state { display: grid; min-height: 360px; place-items: center; color: #54595d; }.state.error { color: #b32424; }
 /* 讨论区：圆形悬浮按钮 + 侧栏小卡片（与 life-tree.vue 同款），顶部避开固定导航栏 */

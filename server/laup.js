@@ -1,4 +1,4 @@
-// Laup 正文的服务端入口。
+﻿// Laup 正文的服务端入口。
 //
 // ── 为什么收源码，而不是收前端渲染好的 HTML
 //   收 HTML 的话，站点就得拿**自己的**清洗白名单去猜 Laup 的产物哪些能留 ——
@@ -17,16 +17,17 @@ import {
   defineExtension,
   listExtensions,
   render,
-} from "../src/laup/core/index.js";
-import { safeUrl } from "../src/laup/core/safeUrl.js";
-import { PACK_NAME, lifeElements } from "../src/laup/extensions/life.js";
-import { lifesequence, PACK_NAME as LIFETREE_PACK } from "../src/laup/extensions/lifetree.js";
+} from "../src/laup-v1/core/index.js";
+import { safeUrl } from "../src/laup-v1/core/safeUrl.js";
+import { PACK_NAME, lifeElements } from "../src/laup-v1/extensions/life.js";
+import { lifesequence, PACK_NAME as LIFETREE_PACK } from "../src/laup-v1/extensions/lifetree.js";
 // 变量（\varcell 块 + 正文里的 {{name}}）是宿主层的东西，客户端与服务端共用这一份口径
 import { extractVarScope, interpolateVars } from "../shared/notebookVars.js";
 // v1 / v2 两套内核独立：先判断文档是哪一套写的，再交给对应的解释器。
 // v1 的编辑器与解释器原样保留（存量文章继续按 v1 渲染）；v2 文档直接走 v2，不做翻译。
 import { detectLaupKernel } from "../shared/laupKernel.js";
-import { typesetCells } from "../src/laup2/index.js";
+import { compileLaup } from "../src/laupv2/index.js";
+import { renderHtml } from "../src/laupv2/render/html.js";
 
 const MAX_SOURCE_BYTES = 256 * 1024;
 const MAX_OUTPUT_BYTES = 512 * 1024;
@@ -117,25 +118,25 @@ export function renderLaupPost(source, options = {}) {
   };
 }
 
-/** v2 路径：原文直接交给 v2 的格层（变量格、[references] 都由 v2 自己解析）。 */
+/** v2 路径：原文交给 v2.1 内核（compileLaup → renderHtml）。 */
 function renderWithV2(raw) {
   if (!raw.trim()) {
     throw new ApiError(400, "文章正文不能为空", "EMPTY_CONTENT");
   }
-  const result = typesetCells(raw);
-  // 认不出的写法不再报错：内核会把它们原样当正文输出（v1 存量写法也能发）。
+  const compiled = compileLaup({ source: raw });
   // 只有真正的语法错误（诊断 level === error）才拦下。
-  const fatal = (result.diagnostics || []).find((item) => item.level === "error");
+  const fatal = (compiled.diagnostics || []).find((item) => item.level === "error");
   if (fatal) {
     throw new ApiError(400, `Laup 源码有错 —— ${fatal.message}`, "LAUP_COMPILE_FAILED");
   }
-  // 空文档（只有变量格 / 注释）同样拒收
-  if (!result.html.replace(/^<article class="laup2">\s*|<\/article>\s*$/g, "").trim()) {
+  const html = renderHtml(compiled.ast);
+  // 空文档（只有注释）同样拒收
+  if (!html.replace(/^<article class="laup-doc">\s*|<\/article>\s*$/g, "").trim()) {
     throw new ApiError(400, "文章正文不能为空", "EMPTY_CONTENT");
   }
   return {
-    html: result.html,
-    warnings: (result.diagnostics || []).map((item) => ({ line: null, message: item.message })),
+    html,
+    warnings: (compiled.diagnostics || []).map((item) => ({ line: null, message: item.message })),
   };
 }
 

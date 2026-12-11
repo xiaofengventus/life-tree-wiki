@@ -1,0 +1,76 @@
+# 新鸟亚纲 Neornithes
+
+> 来源：`电子书/思维导图/新鸟亚纲 Neornithes.xmind`（324 KB，原件 3 份重复）
+
+- 新鸟亚纲 Neornithes
+  - 古颚下纲 Palaeognathae
+    - ?†石板鸟目 Lithornithiformes
+    - 鸵鸟目 Struthioniformes
+    - 南方古颚类 Notopalaeognathae
+      - 美洲鸵鸟目 Rheiformes
+      - †恐鸟目 Dinornithiformes
+      - 䳍形目 Tinamiformes
+      - 新平胸类 Novaeratitae
+        - 鹤鸵目 Casuariiformes
+        - 无翼鸟目 Apterygiformes
+        - †隆鸟目 Aepyornithiformes
+  - 今颚下纲 Neognathae	
+（完整版）
+    - 鸡雁小纲 Galloanserae
+      - 鸡形目 Galliformes
+      - 雁形目 Anseriformes
+    - 新鸟小纲 Neoaves
+      - 夜鹰总目 Cypselomorphae
+      - 鸽鸨类 Columbaves
+        - 鸨形总目 Otidimorphae
+          - 蕉鹃目 Musophagiformes
+          - 鹃形目 Cuculiformes
+          - 鸨形目 Otidiformes
+        - 鸽形总目 Columbimorphae
+          - 鸽形目 Columbiformes
+          - 拟鹑目 Mesitornithiformes
+          - 沙鸡目 Pteroclidiformes
+      - 雀类 Passerea
+        - 鹤形目 Gruiformes
+        - 水滨鸟类 Aequorlitornithes
+          - 红鹳总目
+            - 奇迹鸟类 Mirandornithes
+              - 火烈鸟目 Phoenicopteriformes
+              - 鸊鷉目 Podicipediformes
+            - 鸻形目 Charadriiformes
+          - 鹭鸟类
+            - 日鳽总目 Eurypygimorphae
+              - 鹲形目 Phaethontiformes
+              - 日鳽目 Eurypygiformes
+            - 水鸟类 Aequornithes
+              - 潜鸟目 Gaviiformes
+              - 南极鸟类 Austrodyptornithes
+                - 鹱形目 Procellariiformes
+                - 企鹅目 Sphenisciformes
+              - 鹳形目 Ciconiiformes
+              - 鲣鸟目 Suliformes
+              - 鹈形目 Pelecaniformes
+        - 望外鸟类 Inopinaves
+          - 麝雉目 Opisthocomiformes
+          - 陆鸟类 Telluraves
+            - 非洲禽类 Afroaves
+              - 鹰形总目 Accipitrimorphae
+                - 美洲鹫目 Cathartiformes
+                - 鹰形目 Accipitriformes
+              - 鸮形目 Strigiformes
+              - 佛法僧总目 Coraciimorphae
+                - 鼠鸟目 Coliiformes
+                - 穴鸟类 Cavitaves
+                  - 鹃𫁡目 Leptosomatiformes
+                  - 真穴鸟类 Eucavitaves
+                    - 咬鹃目 Trogoniformes
+                    - 犀鸟目 Bucerotiformes
+                    - 䴕形目 Piciformes
+                    - 佛法僧目 Coraciiformes
+            - 南鸟类 Australaves
+              - 叫鹤目 Cariamiformes
+              - 真隼形类 Eufalconimorphae
+                - 隼形目 Falconiformes
+                - 鹦雀总目 Psittacopasserae
+                  - 鹦形目 Psittaciformes
+                  - 雀形目 Passeriformes

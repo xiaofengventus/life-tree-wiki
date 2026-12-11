@@ -14,7 +14,7 @@
 //   全部令牌见 lifeTreeChronoStyle.js：全局配置行控整图，节点行内覆盖沿子树继承。
 //   输出只用 SVG 表现属性（不用 style），Laup auditHtml 可逐项白名单核对。
 
-import { esc } from '../laup/core/escape.js';
+import { esc } from '../laup-v1/core/escape.js';
 import { clipGeoBands } from '../../shared/geoTimes.js';
 import { chronoColor, chronoNumber, normalizeChronoStyle } from './lifeTreeChronoStyle.js';
 

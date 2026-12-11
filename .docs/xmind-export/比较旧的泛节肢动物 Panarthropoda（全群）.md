@@ -1,0 +1,117 @@
+# 比较旧的泛节肢动物 Panarthropoda（全群）
+
+> 来源：`电子书/思维导图/比较旧的泛节肢动物 Panarthropoda（全群）.xmind`（423 KB，原件 1 份重复）
+
+- 中心主题
+  - 泛节肢动物 Panarthropoda（全群）
+    - 长梗.埃谢栉蚕（Ayeshaia pedunculata)Walcott 1911
+    - 凶猛.爪网虫（Onychodictyon ferox）
+    - 缓步动物门Tardigrada
+    - 纤细.爪网虫（Onychodictyon gracilis）
+    - 洪堡.温和行虫（Lenisambulatrix humboldti）
+    - 奥氏.异虫(Xenusion auerswaldae）
+    - 仙人掌.滇虫(Diania cactiformis)
+    - 无饰.贫腿虫(Paucipodia inermis)
+    - 海口.贫腿虫(Paucipodia haikouensis)
+    - 有爪纲 Udeonychophora
+      - 秀丽.触角棘足虫（Antennacanthopodia gracilis)
+      - 良肌.三爪虫tritonychus  phanerosarkus
+      - 爱穆勒奥斯坦小管虫Orstenotubulus   Maas et al. 2007
+      - 有爪目Ontonychophora
+      - 真有爪目 Euonychophora
+    - †始小贝科 Eoconchariidae  Hao and Shu  1987
+      - 微网虫属 Microdictyon Bengtson et al.=始小贝属 Eoconcharium
+      - 镇巴.方孔虫(quadratapora zhenbaensis）Hao and Shu  1987
+      - 细孔.方孔虫(quadratapora tenuiporatum)
+      - 典型.纺锤虫(fusuconcharium typicum)Hao and Shu  1987
+    - †心网虫科 Cardiodictyidae
+      - 链状.心网虫（Cardiodictyon catenulum）
+    - †怪诞虫科 Hallucigeniidae
+      - 强壮.怪诞虫（Hallucigenia fortis）
+      - 洪玫.怪诞虫（Hallucigenia hongmeia）
+      - 稀有.怪诞虫（Hallucigenia sparsa）
+      - 多杈.芙宁娜虫Thanahita distos
+      - 沃洛斯克.石炭小管虫Carbotubulus waloszeki Haug et al. 2012
+    - †啰哩山虫科 Luolishaniidae
+      - 长足.啰喱山虫(Luolishania longicruris)
+      - 海口.神奇啰喱山虫(Miraluolishania haikouensis)
+      - 云南.火把虫(Facivermis yunnanicus)
+      - 怪物.小柯林斯虫(collinsovermis monstruosus）
+      - 筛滤.欢呼虫(Ovatiovermis cribratus)
+      - 多毛.柯林斯虫(Collinsium ciliosum）
+      - 坚硬.刺环虫Acinocricus stichus
+    - 真节肢动物Euarthropoda（全群）
+      - Hadranax augustus Budd & Peel 1998 奥古斯都.粗壮帝王虫
+      - 勒拿.西伯利亚虫Siberion lenaicus Jerzy Dzik 2011
+      - 海口.大网虫Megadictyon haikouensis
+      - 海口.大网虫(亲近种)Megadictyon aff  haikouensis
+      - 始祖.小可爱虫Parvibellus_atavus  Liu et al. 2022
+      - 美丽.尖山叶足虫Jianshanopodia decora
+      - 节肢动物门 Arthropoda（下干群）
+        - Dinocaridida
+Collins, 1996恐虾纲
+          - Kerygmachelidae
+            - 克尔凯郭.宣传爪虫Kerygmachela kierkegaardi Budd, 1993
+            - 灼热.蝠鲼虫Mobulavermis adustus
+            - 瓦氏.犹他王虫Utahnax vannieri
+          - 惠廷顿.厌恶虫
+Pambdelurion whittingtoni Budd 1997
+          - 巨大.全齿虫（Omnidens ambush）
+          - 欧巴宾海蝎科Opabiniidae
+            - 不完美.肌节虾（Myoscolex ateles）
+            - 帝王欧巴宾海蝎Opabinia regalis
+            - 多尾叶 犹他州黎明女神蝎Utaurora comosa
+            - 邦氏.刺吻虫（Mieridduryn bonniae）
+            - 城堡滩真节肢动物A  Castle Bank Euarthropod A
+          - 弯曲.胡桃钳虫Caryosyntrips. camurus Pates & Daley, 2017
+          - 坚硬.胡桃钳虫Caryosyntrips. durus Pates & Daley, 2017
+          - 锯齿.胡桃钳虫Caryosyntrips.serratusDaley & Budd, 2010
+          - 射齿目 Radiodonta
+            - 筛虾科 （Tamisiocarididae）
+              - 北方筛虾 Tamisiocaris borealis）
+              - 布氏针鼹虾（Echidnacaris briggsi）
+            - 奇虾科 Anomalocarididae
+              - 戴氏奇虾 （Anomalocaris daleyae）
+              - 加拿大奇虾 （Anomalocaris canadensis）
+              - 加拿大奇虾亲近种（Anomalocaris aff canadensis）
+              - 狼牙光滑虾Lenisicaris lupata (未正式发表）
+              - 宾州光滑虾Lenisicaris pennsylvanica (未正式发表）
+＝宾州奇虾 Anomalocaris pennsylvanica
+              - 帽天山开拓虾 （Innovatiocarismaotianshanensis）
+              - 巨基侯氏虾 （Houcaris magnabasis）
+              - 抱怪虫科 （Amplectobeluidae）
+                - 昆明关山虾（Guanshancaris kummingensis）
+                - 奇美拉薄刃虾 （Laminacaris chimera）
+                - 扁刺兰氏虾 （Ramskoeldia platyacantha）
+                - 卷曲舒氏虾（Shucaris ankylosskelos）
+                - 多棘状开拓虾 （Innovatiocaris multispiniformis）
+                - 帚刺侯氏虾 （Houcaris saron）
+                - 似形兰氏虾 （Ramskoeldia consimilis）
+                - 双肢抱怪虫 （Amplectobelua symbrachiata）
+                - 斯蒂芬山抱怪虫 （Amplectobelua stephenensis）
+                - 三叶里拉虫（Lyrarapax trilobus）
+                - 刺钳里拉虫（Lyrarapax unguispinus）
+            - 赫德虾科 （Hurdiidae）
+              - 巴氏申德汉斯虾 （Schinderhannes bartelsi）
+              - 耙肢斯坦利冰河蟹 （Stanleycaris hirpex）
+              - 纳氏皮托虾 （Peytoia nathosti）
+              - 高跷小熊虾/双棘虾Ursulinacaris grallae
+              - 本莫拉海神盔虾 （Aegirocassis benmoulai）
+              - 寒武皮托虾Peytoia infercambriensis  Lendzion, 1975
+              - 双排刺.伪窄齿虾（Pseudoangustidontus duplospineus）
+              - 筛滤.伪窄齿虾（Pseudoangustidontus izdigua）
+              - 线纹心虾 （Cordaticaris striatus）
+              - 矛刺帕凡特虾 （Pahvantia hastata）
+              - 三角赫德虾 （Hurdia triangulata）
+              - 维多利亚赫德虾 （Hurdia victoria）
+              - 库氏.棘口虾Buccaspinea.cooper
+              - 山口郑和虾 （Zhenghecaris shankouensis）
+              - 盖氏巨盔虾（Titanokorys gainesi）
+              - 镰刺寒武耙虾（Cambroraster falcatus）
+          - 节肢动物门 Arthropoda（上干群）
+            - 次足类/中肢动物Deuteropoda
+              - 优美瓜肢虫Cucumericrus. decoratus  Hou, Bergstrom & Ahlberg, 1995
+              - 希望游走虾Erratus sperare
+              - 马明.风筝虫（Fengzhengia mamingae）
+              - 真节肢动物Euarthropoda（冠群）
+                - 章氏麒麟虾 Kylinxia zhangi Zeng et al., 2020

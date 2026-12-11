@@ -1,0 +1,19 @@
+# LIFE SEQUENCE v0.1 flat
+# 格式草案；现版安卓解析器尚不支持全部字段。纯结构示例，无生物学事实数据。
+node root {
+  uid: "demo-root",
+  kind: "taxon",
+  ChineseName: "示例根",
+  children: [a, b]
+}
+node a {
+  uid: "demo-a",
+  kind: "taxon",
+  ChineseName: "分支甲",
+  children: []
+}
+node b {
+  uid: "demo-b",
+  kind: "branch",
+  children: []
+}

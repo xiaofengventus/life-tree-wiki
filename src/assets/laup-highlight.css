@@ -1,0 +1,47 @@
+/* Laup 代码高亮的唯一配色来源（GitHub Light 系）。
+ *
+ * 三个渲染面共用这一份，不再各写一遍：
+ *   ① Notebook 格下输出（#notebook-page .output）
+ *   ② 文章阅读页（.laup-doc / .doc）
+ *   ③ 导出的 HTML（字符串里内联的也是这套值，见 printStyle.js 的 tokenColors）
+ *
+ * 只上颜色，不改字体与盒模型 —— 字体族由 laup2.1.css 的 --laup-font-mono 决定。
+ */
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata { color: #6e7781; }
+
+.token.punctuation { color: #57606a; }
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol { color: #0550ae; }
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted { color: #0a7b45; }
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string { color: #953800; }
+
+.token.atrule,
+.token.attr-value,
+.token.keyword { color: #cf222e; }
+
+.token.function,
+.token.class-name { color: #8250df; }
+
+.token.regex,
+.token.important,
+.token.variable { color: #116329; }

@@ -1,0 +1,1218 @@
+
+
+<!-- 
+设计理念
+我已经完成了单文件 DOM + SVG 思维导图原型 mindmap_prototype.html，点击右侧编辑器的 Preview 即可直接体验：
+四层解耦架构：扁平节点字典 + 快照栈撤销/重做（MindMapStore）、离屏测量 + 两遍遍历不重叠布局引擎（LayoutEngine）、DOM 节点 + SVG 三次贝塞尔连线混合渲染器（Renderer）与无限画布交互控制器（App）。
+完整交互：支持拖拽平移、鼠标指针中心滚轮缩放、一键居中、Tab/Enter/Delete/Space/方向键操作、分支折叠与后代计数徽章，以及带复制/下载功能的 JSON 导出弹窗。 -->
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极简 DOM+SVG 思维导图原型</title>
+  <!-- 引入 Tailwind CSS 与 Inter / 中文字体 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+
+    /* 点阵背景无限画布 */
+    #viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: grab;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.15px, transparent 1.15px);
+      background-size: 24px 24px;
+      touch-action: none;
+    }
+
+    #viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    /* 世界坐标系容器：通过 CSS transform 统一控制平移与缩放 */
+    #world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    /* SVG 连线层：位于节点下方，overflow: visible 使其坐标与世界坐标系 1:1 对齐 */
+    #edge-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .edge-path {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      transition: stroke 0.2s ease;
+    }
+
+    /* 节点通用样式 */
+    .mm-node {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    /* 根节点样式 */
+    .mm-node.level-0 {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
+      border-radius: 14px;
+    }
+
+    /* 一级分支节点样式 */
+    .mm-node.level-1 {
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #6366f1;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      border-radius: 10px;
+    }
+
+    /* 二级及更深节点样式 */
+    .mm-node.level-deep {
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border-radius: 8px;
+    }
+
+    .mm-node:hover {
+      border-color: #94a3b8;
+    }
+
+    /* 选中态高亮 */
+    .mm-node.selected {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35), 0 6px 16px -4px rgba(15, 23, 42, 0.12);
+      border-color: #4f46e5 !important;
+      z-index: 10;
+    }
+
+    .mm-node.level-0.selected {
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.4), 0 10px 24px -4px rgba(79, 70, 229, 0.45);
+      border-color: #c7d2fe !important;
+    }
+
+    /* 行内编辑输入框 */
+    .mm-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      margin: 0;
+      min-width: 64px;
+      user-select: text;
+    }
+
+    /* 折叠/展开小圆点按钮 */
+    .collapse-btn {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: all 0.15s ease;
+      z-index: 20;
+    }
+
+    .collapse-btn:hover {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .collapse-btn.is-collapsed {
+      background: #eef2ff;
+      border-color: #6366f1;
+      color: #4338ca;
+    }
+
+    .collapse-btn.is-expanded {
+      opacity: 0;
+    }
+
+    .mm-node:hover .collapse-btn.is-expanded,
+    .mm-node.selected .collapse-btn.is-expanded,
+    .collapse-btn.is-expanded:hover {
+      opacity: 1;
+    }
+
+    /* 离屏尺寸测量器（用于动态计算节点宽高，防止重叠） */
+    #measurer {
+      position: fixed;
+      visibility: hidden;
+      pointer-events: none;
+      top: -9999px;
+      left: -9999px;
+    }
+
+    /* 快捷键徽章 */
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= 顶部悬浮工具栏 ================= -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg shadow-slate-200/60 rounded-2xl px-3 py-2 max-w-[95vw]">
+    <div class="flex items-center gap-2 pr-2 mr-1 border-r border-slate-200">
+      <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+        树
+      </div>
+      <span class="text-sm font-semibold text-slate-800 hidden sm:inline">思维导图原型</span>
+    </div>
+
+    <!-- 节点操作 -->
+    <button id="btn-add-child" title="添加子节点 (Tab)" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition flex items-center gap-1">
+      <span>+ 子节点</span>
+    </button>
+    <button id="btn-add-sibling" title="添加同级节点 (Enter)" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition flex items-center gap-1">
+      <span>+ 同级</span>
+    </button>
+    <button id="btn-delete" title="删除选中节点 (Delete)" class="px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-lg transition">
+      删除
+    </button>
+
+    <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+
+    <!-- 撤销 / 重做 -->
+    <button id="btn-undo" title="撤销 (Ctrl+Z)" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none rounded-lg transition">
+      撤销
+    </button>
+    <button id="btn-redo" title="重做 (Ctrl+Y)" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none rounded-lg transition">
+      重做
+    </button>
+
+    <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+
+    <!-- 视图缩放 -->
+    <button id="btn-zoom-out" title="缩小" class="w-7 h-7 flex items-center justify-center text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition">
+      −
+    </button>
+    <span id="zoom-label" class="text-xs font-mono text-slate-600 w-11 text-center">100%</span>
+    <button id="btn-zoom-in" title="放大" class="w-7 h-7 flex items-center justify-center text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition">
+      +
+    </button>
+    <button id="btn-fit" title="重置视图并居中" class="px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition">
+      居中
+    </button>
+
+    <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+
+    <!-- 导出 JSON -->
+    <button id="btn-export" class="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] rounded-lg shadow-sm transition">
+      导出 JSON
+    </button>
+  </header>
+
+  <!-- ================= 无限画布视口 ================= -->
+  <main id="viewport">
+    <div id="world">
+      <!-- SVG 连线层（位于节点之下） -->
+      <svg id="edge-layer"></svg>
+      <!-- HTML DOM 节点层 -->
+      <div id="node-layer"></div>
+    </div>
+  </main>
+
+  <!-- 离屏文本测量容器 -->
+  <div id="measurer"></div>
+
+  <!-- ================= 左下角快捷键速查卡片 ================= -->
+  <aside id="shortcut-panel" class="fixed bottom-4 left-4 z-20 bg-white/92 backdrop-blur-md border border-slate-200 shadow-md rounded-xl p-3 text-xs text-slate-600 max-w-[240px] transition">
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-semibold text-slate-800">快捷键速查</span>
+      <button id="btn-toggle-help" class="text-slate-400 hover:text-slate-700 text-[11px] px-1">收起</button>
+    </div>
+    <ul id="shortcut-list" class="space-y-1.5 leading-relaxed">
+      <li class="flex justify-between gap-3"><span>新增子节点</span><kbd>Tab</kbd></li>
+      <li class="flex justify-between gap-3"><span>新增同级节点</span><kbd>Enter</kbd></li>
+      <li class="flex justify-between gap-3"><span>编辑文本</span><span><kbd>Space</kbd> / 双击</span></li>
+      <li class="flex justify-between gap-3"><span>删除分支</span><kbd>Del</kbd></li>
+      <li class="flex justify-between gap-3"><span>方向导航</span><kbd>↑ ↓ ← →</kbd></li>
+      <li class="flex justify-between gap-3"><span>撤销 / 重做</span><span><kbd>Ctrl+Z</kbd> / <kbd>Y</kbd></span></li>
+      <li class="flex justify-between gap-3"><span>平移 / 缩放</span><span>拖拽 / 滚轮</span></li>
+    </ul>
+  </aside>
+
+  <!-- ================= 导出 JSON 模态框 ================= -->
+  <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl flex flex-col max-h-[85vh] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
+        <div>
+          <h2 class="text-base font-semibold text-slate-800">导出思维导图 JSON</h2>
+          <p class="text-xs text-slate-500 mt-0.5">仅包含纯逻辑树结构（不含屏幕坐标），便于版本管理与二次解析</p>
+        </div>
+        <button id="btn-close-modal" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-lg">
+          ×
+        </button>
+      </div>
+      <div class="p-4 flex-1 overflow-auto bg-slate-50">
+        <pre id="json-preview" class="text-xs font-mono text-slate-700 leading-relaxed whitespace-pre select-all"></pre>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-slate-200 bg-white">
+        <button id="btn-copy-json" class="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          一键复制
+        </button>
+        <button id="btn-download-json" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition">
+          下载 .json 文件
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 轻提示 Toast（替代 alert） ================= -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    提示信息
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * LAYER 1: 数据层 (Data Layer & Snapshot Undo/Redo)
+     * - 采用扁平 HashMap 存储节点，查找/增删/改父节点均为 O(1)
+     * - 仅存储逻辑关系与折叠状态，不存储任何屏幕 (x, y) 坐标
+     * - 通过深拷贝快照栈实现撤销 (Undo) 与重做 (Redo)
+     * =========================================================================
+     */
+    const MindMapStore = (() => {
+      let idCounter = 100;
+      const genId = () => `n_${++idCounter}`;
+
+      // 预设古生物恐龙演化树示例数据
+      const initialNestedData = {
+        id: 'root',
+        text: '恐龙总目 Dinosauria',
+        collapsed: false,
+        children: [
+          {
+            id: 'n_1',
+            text: '鸟臀目 Ornithischia',
+            collapsed: false,
+            children: [
+              { id: 'n_2', text: '剑龙类 Stegosauria', collapsed: false, children: [] },
+              { id: 'n_3', text: '角龙类 Ceratopsia', collapsed: false, children: [] },
+              { id: 'n_4', text: '鸭嘴龙类 Hadrosauridae', collapsed: false, children: [] }
+            ]
+          },
+          {
+            id: 'n_5',
+            text: '蜥臀目 Saurischia',
+            collapsed: false,
+            children: [
+              { id: 'n_6', text: '蜥脚形亚目 Sauropodomorpha', collapsed: false, children: [] },
+              {
+                id: 'n_7',
+                text: '兽脚亚目 Theropoda',
+                collapsed: false,
+                children: [
+                  { id: 'n_8', text: '暴龙科 Tyrannosauridae', collapsed: false, children: [] },
+                  { id: 'n_9', text: '驰龙科 Dromaeosauridae', collapsed: false, children: [] },
+                  { id: 'n_10', text: '鸟翼类 Avialae', collapsed: false, children: [] }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+
+      // 将嵌套树扁平化为 HashMap
+      function flattenTree(nested, parentId = null, map = {}) {
+        map[nested.id] = {
+          id: nested.id,
+          parentId,
+          text: nested.text,
+          collapsed: Boolean(nested.collapsed),
+          children: (nested.children || []).map(c => c.id)
+        };
+        (nested.children || []).forEach(child => flattenTree(child, nested.id, map));
+        return map;
+      }
+
+      let state = {
+        rootId: 'root',
+        nodes: flattenTree(initialNestedData)
+      };
+
+      // 快照历史栈（Undo / Redo）
+      const MAX_HISTORY = 60;
+      let history = [JSON.stringify(state)];
+      let historyIndex = 0;
+
+      function commitSnapshot() {
+        history = history.slice(0, historyIndex + 1);
+        history.push(JSON.stringify(state));
+        if (history.length > MAX_HISTORY) {
+          history.shift();
+        } else {
+          historyIndex++;
+        }
+      }
+
+      return {
+        getState: () => state,
+        getNode: (id) => state.nodes[id],
+        canUndo: () => historyIndex > 0,
+        canRedo: () => historyIndex < history.length - 1,
+
+        // 统计某节点下所有后代总数（用于折叠徽章展示）
+        countDescendants(id) {
+          const node = state.nodes[id];
+          if (!node) return 0;
+          let count = node.children.length;
+          for (const cid of node.children) {
+            count += this.countDescendants(cid);
+          }
+          return count;
+        },
+
+        // 添加子节点
+        addChild(parentId, text = '新节点') {
+          const parent = state.nodes[parentId];
+          if (!parent) return null;
+          const newId = genId();
+          parent.collapsed = false; // 自动展开父节点
+          parent.children.push(newId);
+          state.nodes[newId] = {
+            id: newId,
+            parentId,
+            text,
+            collapsed: false,
+            children: []
+          };
+          commitSnapshot();
+          return newId;
+        },
+
+        // 添加同级节点（根节点不允许添加同级）
+        addSibling(nodeId, text = '新节点') {
+          const node = state.nodes[nodeId];
+          if (!node || !node.parentId) return null;
+          const parent = state.nodes[node.parentId];
+          const idx = parent.children.indexOf(nodeId);
+          const newId = genId();
+          parent.children.splice(idx + 1, 0, newId);
+          state.nodes[newId] = {
+            id: newId,
+            parentId: parent.id,
+            text,
+            collapsed: false,
+            children: []
+          };
+          commitSnapshot();
+          return newId;
+        },
+
+        // 更新节点文本
+        updateText(nodeId, newText) {
+          const node = state.nodes[nodeId];
+          const trimmed = newText.trim() || '未命名节点';
+          if (!node || node.text === trimmed) return false;
+          node.text = trimmed;
+          commitSnapshot();
+          return true;
+        },
+
+        // 递归删除节点及其子树
+        deleteNode(nodeId) {
+          const node = state.nodes[nodeId];
+          if (!node || nodeId === state.rootId) return null;
+          const parent = state.nodes[node.parentId];
+          const idx = parent.children.indexOf(nodeId);
+          parent.children.splice(idx, 1);
+
+          // 递归清理子树
+          const removeRecursive = (id) => {
+            const target = state.nodes[id];
+            if (!target) return;
+            target.children.forEach(removeRecursive);
+            delete state.nodes[id];
+          };
+          removeRecursive(nodeId);
+          commitSnapshot();
+
+          // 返回下一个应选中的节点（优先相邻兄弟，其次父节点）
+          const nextSelected = parent.children[idx] || parent.children[idx - 1] || parent.id;
+          return nextSelected;
+        },
+
+        // 切换折叠/展开状态
+        toggleCollapse(nodeId) {
+          const node = state.nodes[nodeId];
+          if (!node || node.children.length === 0) return false;
+          node.collapsed = !node.collapsed;
+          commitSnapshot();
+          return true;
+        },
+
+        undo() {
+          if (!this.canUndo()) return false;
+          historyIndex--;
+          state = JSON.parse(history[historyIndex]);
+          return true;
+        },
+
+        redo() {
+          if (!this.canRedo()) return false;
+          historyIndex++;
+          state = JSON.parse(history[historyIndex]);
+          return true;
+        },
+
+        // 导出为标准嵌套 JSON（便于阅读与交换）
+        toNestedJSON(id = state.rootId) {
+          const node = state.nodes[id];
+          if (!node) return null;
+          const result = {
+            id: node.id,
+            text: node.text
+          };
+          if (node.collapsed) result.collapsed = true;
+          if (node.children.length > 0) {
+            result.children = node.children.map(cid => this.toNestedJSON(cid));
+          }
+          return result;
+        }
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * LAYER 2: 布局引擎 (Two-Pass Tree Layout Engine)
+     * - 动态测量每个节点的实际渲染宽高，彻底杜绝文本长短不一导致的重叠
+     * - 第一遍（自底向上后序遍历）：计算每棵可见子树的占据高度 subtreeHeight
+     * - 第二遍（自顶向下前序遍历）：分配每个节点的精确 (x, y) 坐标并居中对齐
+     * =========================================================================
+     */
+    const LayoutEngine = (() => {
+      const H_GAP = 64; // 父子节点水平间距
+      const V_GAP = 16; // 同级子树垂直间距
+      const measurer = document.getElementById('measurer');
+
+      function getLevelClass(depth) {
+        if (depth === 0) return 'level-0';
+        if (depth === 1) return 'level-1';
+        return 'level-deep';
+      }
+
+      // 动态测量节点在当前样式下的实际像素宽高
+      function measureNode(text, depth) {
+        const div = document.createElement('div');
+        div.className = `mm-node ${getLevelClass(depth)}`;
+        div.style.position = 'static';
+        div.textContent = text || '未命名节点';
+        measurer.innerHTML = '';
+        measurer.appendChild(div);
+        const rect = div.getBoundingClientRect();
+        return {
+          width: Math.ceil(rect.width),
+          height: Math.ceil(rect.height)
+        };
+      }
+
+      function compute(store) {
+        const { rootId, nodes } = store.getState();
+        const layoutMap = {}; // id -> { id, depth, width, height, subtreeHeight, x, y, branchIndex }
+
+        // Pass 1: 后序遍历（自底向上），计算每个节点尺寸与子树总高度
+        function measureSubtree(id, depth, branchIndex) {
+          const node = nodes[id];
+          const { width, height } = measureNode(node.text, depth);
+          const visibleChildren = node.collapsed ? [] : node.children;
+
+          let childrenTotalHeight = 0;
+          visibleChildren.forEach((cid, idx) => {
+            const childBranch = depth === 0 ? idx : branchIndex;
+            const childLayout = measureSubtree(cid, depth + 1, childBranch);
+            childrenTotalHeight += childLayout.subtreeHeight;
+          });
+
+          if (visibleChildren.length > 1) {
+            childrenTotalHeight += (visibleChildren.length - 1) * V_GAP;
+          }
+
+          const subtreeHeight = Math.max(height, childrenTotalHeight);
+          layoutMap[id] = {
+            id,
+            depth,
+            branchIndex,
+            width,
+            height,
+            subtreeHeight,
+            x: 0,
+            y: 0
+          };
+          return layoutMap[id];
+        }
+
+        // Pass 2: 前序遍历（自顶向下），根据 subtreeHeight 分配精确 (x, y)
+        function placeSubtree(id, x, topY) {
+          const item = layoutMap[id];
+          const node = nodes[id];
+          item.x = x;
+          // 父节点在其子树垂直区间内居中
+          item.y = topY + (item.subtreeHeight - item.height) / 2;
+
+          const visibleChildren = node.collapsed ? [] : node.children;
+          if (visibleChildren.length === 0) return;
+
+          // 计算所有子节点的实际总高度，使其在父节点子树区间内居中分布
+          let childrenTotalHeight = visibleChildren.reduce((sum, cid) => sum + layoutMap[cid].subtreeHeight, 0);
+          childrenTotalHeight += (visibleChildren.length - 1) * V_GAP;
+
+          let cursorY = topY + (item.subtreeHeight - childrenTotalHeight) / 2;
+          const childX = x + item.width + H_GAP;
+
+          visibleChildren.forEach((cid) => {
+            placeSubtree(cid, childX, cursorY);
+            cursorY += layoutMap[cid].subtreeHeight + V_GAP;
+          });
+        }
+
+        measureSubtree(rootId, 0, -1);
+        placeSubtree(rootId, 0, 0);
+        return layoutMap;
+      }
+
+      return { compute, getLevelClass };
+    })();
+
+    /**
+     * =========================================================================
+     * LAYER 3: 渲染层 (DOM + SVG Hybrid Renderer)
+     * - HTML DIV 渲染节点：天然支持清晰的文字排版、CSS 阴影与原生输入框编辑
+     * - SVG Path 渲染三次贝塞尔曲线连接线：矢量抗锯齿、平滑优雅
+     * =========================================================================
+     */
+    const Renderer = (() => {
+      const edgeLayer = document.getElementById('edge-layer');
+      const nodeLayer = document.getElementById('node-layer');
+      const BRANCH_COLORS = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+
+      function getBranchColor(branchIndex) {
+        if (branchIndex < 0) return '#6366f1';
+        return BRANCH_COLORS[branchIndex % BRANCH_COLORS.length];
+      }
+
+      function render({ store, layoutMap, selectedId, editingId, callbacks }) {
+        const { nodes } = store.getState();
+
+        // 1. 渲染 SVG 三次贝塞尔曲线连线
+        const svgNS = 'http://www.w3.org/2000/svg';
+        edgeLayer.innerHTML = '';
+        const edgeFrag = document.createDocumentFragment();
+
+        Object.values(layoutMap).forEach((item) => {
+          const node = nodes[item.id];
+          if (node.collapsed || node.children.length === 0) return;
+
+          const x1 = item.x + item.width;
+          const y1 = item.y + item.height / 2;
+
+          node.children.forEach((cid) => {
+            const childItem = layoutMap[cid];
+            if (!childItem) return;
+
+            const x2 = childItem.x;
+            const y2 = childItem.y + childItem.height / 2;
+            const dx = (x2 - x1) * 0.52;
+
+            const path = document.createElementNS(svgNS, 'path');
+            path.setAttribute('class', 'edge-path');
+            path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+            path.setAttribute('stroke', getBranchColor(childItem.branchIndex));
+            path.setAttribute('stroke-opacity', childItem.depth === 1 ? '0.85' : '0.55');
+            edgeFrag.appendChild(path);
+          });
+        });
+        edgeLayer.appendChild(edgeFrag);
+
+        // 2. 渲染 DOM 节点
+        nodeLayer.innerHTML = '';
+        const nodeFrag = document.createDocumentFragment();
+
+        Object.values(layoutMap).forEach((item) => {
+          const node = nodes[item.id];
+          const el = document.createElement('div');
+          const levelCls = LayoutEngine.getLevelClass(item.depth);
+
+          el.className = `mm-node ${levelCls}${item.id === selectedId ? ' selected' : ''}`;
+          el.dataset.id = item.id;
+          el.style.left = `${item.x}px`;
+          el.style.top = `${item.y}px`;
+
+          // 一级分支左侧彩色装饰条与分支线条同色
+          if (item.depth === 1) {
+            el.style.borderLeftColor = getBranchColor(item.branchIndex);
+          }
+
+          if (item.id === editingId) {
+            // 行内编辑态：使用原生 input，Enter/失焦保存，Esc 取消
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'mm-input';
+            input.value = node.text;
+            input.style.width = `${Math.max(item.width - 28, 72)}px`;
+
+            let settled = false;
+            const finishEdit = (save) => {
+              if (settled) return;
+              settled = true;
+              callbacks.onFinishEdit(item.id, save ? input.value : null);
+            };
+
+            input.addEventListener('input', () => {
+              input.style.width = `${Math.max(input.value.length * 14 + 24, 72)}px`;
+            });
+            input.addEventListener('keydown', (e) => {
+              e.stopPropagation();
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                finishEdit(true);
+              } else if (e.key === 'Escape') {
+                e.preventDefault();
+                finishEdit(false);
+              }
+            });
+            input.addEventListener('blur', () => finishEdit(true));
+            input.addEventListener('mousedown', (e) => e.stopPropagation());
+
+            el.appendChild(input);
+            requestAnimationFrame(() => {
+              input.focus();
+              input.select();
+            });
+          } else {
+            // 展示态文本
+            const span = document.createElement('span');
+            span.textContent = node.text;
+            el.appendChild(span);
+
+            el.addEventListener('mousedown', (e) => {
+              e.stopPropagation();
+              callbacks.onSelect(item.id);
+            });
+            el.addEventListener('dblclick', (e) => {
+              e.stopPropagation();
+              callbacks.onStartEdit(item.id);
+            });
+          }
+
+          // 折叠 / 展开按钮（仅在有子节点时显示）
+          if (node.children.length > 0) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `collapse-btn ${node.collapsed ? 'is-collapsed' : 'is-expanded'}`;
+            btn.title = node.collapsed ? '展开分支' : '折叠分支';
+            btn.textContent = node.collapsed ? `${store.countDescendants(item.id)}` : '−';
+            btn.addEventListener('mousedown', (e) => e.stopPropagation());
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              callbacks.onToggleCollapse(item.id);
+            });
+            el.appendChild(btn);
+          }
+
+          nodeFrag.appendChild(el);
+        });
+
+        nodeLayer.appendChild(nodeFrag);
+      }
+
+      return { render };
+    })();
+
+    /**
+     * =========================================================================
+     * LAYER 4: 交互控制层 (Infinite Canvas, Keyboard, Toolbar & Modal)
+     * - 无限画布：背景拖拽平移、以鼠标指针为中心的平滑滚轮缩放、一键居中适配
+     * - 键盘流：Tab / Enter / Delete / 方向键 / Space / Ctrl+Z / Ctrl+Y
+     * - 导出 JSON 弹窗（含一键复制与下载文件）
+     * =========================================================================
+     */
+    const App = (() => {
+      const viewport = document.getElementById('viewport');
+      const world = document.getElementById('world');
+      const zoomLabel = document.getElementById('zoom-label');
+      const btnUndo = document.getElementById('btn-undo');
+      const btnRedo = document.getElementById('btn-redo');
+      const btnDelete = document.getElementById('btn-delete');
+      const btnAddSibling = document.getElementById('btn-add-sibling');
+      const toastEl = document.getElementById('toast');
+
+      // 弹窗元素
+      const modal = document.getElementById('export-modal');
+      const jsonPreview = document.getElementById('json-preview');
+
+      // 视图与交互状态
+      let selectedId = 'root';
+      let editingId = null;
+      let layoutMap = {};
+      let transform = { tx: 100, ty: 200, scale: 1 };
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 1800);
+      }
+
+      // 应用画布平移与缩放，同时同步背景点阵偏移
+      function applyTransform() {
+        world.style.transform = `translate(${transform.tx}px, ${transform.ty}px) scale(${transform.scale})`;
+        viewport.style.backgroundPosition = `${transform.tx}px ${transform.ty}px`;
+        viewport.style.backgroundSize = `${24 * transform.scale}px ${24 * transform.scale}px`;
+        zoomLabel.textContent = `${Math.round(transform.scale * 100)}%`;
+      }
+
+      // 刷新工具栏按钮可用状态
+      function updateToolbarState() {
+        btnUndo.disabled = !MindMapStore.canUndo();
+        btnRedo.disabled = !MindMapStore.canRedo();
+        const isRoot = selectedId === MindMapStore.getState().rootId;
+        btnDelete.disabled = isRoot || !selectedId;
+        btnAddSibling.disabled = isRoot || !selectedId;
+        btnDelete.classList.toggle('opacity-35', btnDelete.disabled);
+        btnAddSibling.classList.toggle('opacity-35', btnAddSibling.disabled);
+      }
+
+      // 核心重绘入口：重新计算布局 -> 渲染 DOM+SVG -> 更新工具栏
+      function refresh() {
+        if (!MindMapStore.getNode(selectedId)) {
+          selectedId = MindMapStore.getState().rootId;
+        }
+        layoutMap = LayoutEngine.compute(MindMapStore);
+        Renderer.render({
+          store: MindMapStore,
+          layoutMap,
+          selectedId,
+          editingId,
+          callbacks: {
+            onSelect: (id) => {
+              selectedId = id;
+              editingId = null;
+              refresh();
+            },
+            onStartEdit: (id) => {
+              selectedId = id;
+              editingId = id;
+              refresh();
+            },
+            onFinishEdit: (id, newText) => {
+              editingId = null;
+              if (newText !== null) {
+                MindMapStore.updateText(id, newText);
+              }
+              refresh();
+            },
+            onToggleCollapse: (id) => {
+              MindMapStore.toggleCollapse(id);
+              // 若当前选中节点被折叠隐藏了，将焦点回退到折叠节点
+              if (selectedId !== id) {
+                let curr = MindMapStore.getNode(selectedId);
+                while (curr && curr.parentId) {
+                  if (curr.parentId === id) {
+                    selectedId = id;
+                    break;
+                  }
+                  curr = MindMapStore.getNode(curr.parentId);
+                }
+              }
+              refresh();
+            }
+          }
+        });
+        updateToolbarState();
+      }
+
+      // 计算所有可见节点的包围盒，并自动缩放居中适配视口
+      function fitToCenter() {
+        const items = Object.values(layoutMap);
+        if (items.length === 0) return;
+
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        items.forEach((it) => {
+          minX = Math.min(minX, it.x);
+          minY = Math.min(minY, it.y);
+          maxX = Math.max(maxX, it.x + it.width);
+          maxY = Math.max(maxY, it.y + it.height);
+        });
+
+        const contentW = maxX - minX;
+        const contentH = maxY - minY;
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const padX = 80;
+        const padY = 110;
+
+        const scaleX = (vw - padX * 2) / Math.max(contentW, 1);
+        const scaleY = (vh - padY * 2) / Math.max(contentH, 1);
+        const nextScale = Math.min(Math.max(Math.min(scaleX, scaleY), 0.35), 1.15);
+
+        transform.scale = nextScale;
+        transform.tx = (vw - contentW * nextScale) / 2 - minX * nextScale;
+        transform.ty = (vh - contentH * nextScale) / 2 - minY * nextScale + 18;
+        applyTransform();
+      }
+
+      // 以指定屏幕坐标为中心进行缩放
+      function zoomAt(clientX, clientY, factor) {
+        const rect = viewport.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        const nextScale = Math.min(Math.max(transform.scale * factor, 0.25), 2.5);
+        const ratio = nextScale / transform.scale;
+
+        transform.tx = mx - (mx - transform.tx) * ratio;
+        transform.ty = my - (my - transform.ty) * ratio;
+        transform.scale = nextScale;
+        applyTransform();
+      }
+
+      // ================= 画布鼠标 & 触摸平移与滚轮缩放 =================
+      let isPanning = false;
+      let panStart = { x: 0, y: 0, tx: 0, ty: 0 };
+
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isPanning = true;
+        viewport.classList.add('grabbing');
+        panStart = { x: e.clientX, y: e.clientY, tx: transform.tx, ty: transform.ty };
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isPanning) return;
+        transform.tx = panStart.tx + (e.clientX - panStart.x);
+        transform.ty = panStart.ty + (e.clientY - panStart.y);
+        applyTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isPanning) return;
+        isPanning = false;
+        viewport.classList.remove('grabbing');
+      });
+
+      // 移动端单指触摸平移支持
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || e.target.closest('.mm-node')) return;
+        isPanning = true;
+        const t = e.touches[0];
+        panStart = { x: t.clientX, y: t.clientY, tx: transform.tx, ty: transform.ty };
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (!isPanning || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        transform.tx = panStart.tx + (t.clientX - panStart.x);
+        transform.ty = panStart.ty + (t.clientY - panStart.y);
+        applyTransform();
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => { isPanning = false; });
+
+      // 鼠标滚轮以指针为中心平滑缩放
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        zoomAt(e.clientX, e.clientY, factor);
+      }, { passive: false });
+
+      // ================= 节点操作动作封装 =================
+      function actionAddChild() {
+        if (!selectedId) return;
+        const newId = MindMapStore.addChild(selectedId, '新分支');
+        if (newId) {
+          selectedId = newId;
+          editingId = newId;
+          refresh();
+        }
+      }
+
+      function actionAddSibling() {
+        if (!selectedId || selectedId === MindMapStore.getState().rootId) {
+          showToast('根节点无法添加同级节点');
+          return;
+        }
+        const newId = MindMapStore.addSibling(selectedId, '新节点');
+        if (newId) {
+          selectedId = newId;
+          editingId = newId;
+          refresh();
+        }
+      }
+
+      function actionDelete() {
+        if (!selectedId || selectedId === MindMapStore.getState().rootId) {
+          showToast('根节点不可删除');
+          return;
+        }
+        const nextId = MindMapStore.deleteNode(selectedId);
+        if (nextId) {
+          selectedId = nextId;
+          editingId = null;
+          refresh();
+        }
+      }
+
+      function actionUndo() {
+        if (MindMapStore.undo()) {
+          editingId = null;
+          refresh();
+          showToast('已撤销');
+        }
+      }
+
+      function actionRedo() {
+        if (MindMapStore.redo()) {
+          editingId = null;
+          refresh();
+          showToast('已重做');
+        }
+      }
+
+      // ================= 键盘流快捷键绑定 =================
+      window.addEventListener('keydown', (e) => {
+        // 弹窗打开时，按 Esc 关闭弹窗
+        if (!modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        // 正在编辑文本时，交由 input 自身处理
+        if (editingId) return;
+
+        // 撤销 / 重做
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          if (e.shiftKey) actionRedo();
+          else actionUndo();
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          actionRedo();
+          return;
+        }
+
+        const current = MindMapStore.getNode(selectedId);
+        if (!current) return;
+
+        switch (e.key) {
+          case 'Tab':
+            e.preventDefault();
+            actionAddChild();
+            break;
+          case 'Enter':
+            e.preventDefault();
+            actionAddSibling();
+            break;
+          case 'Delete':
+          case 'Backspace':
+            e.preventDefault();
+            actionDelete();
+            break;
+          case ' ':
+            e.preventDefault();
+            editingId = selectedId;
+            refresh();
+            break;
+          case 'ArrowLeft':
+            e.preventDefault();
+            if (current.parentId) {
+              selectedId = current.parentId;
+              refresh();
+            }
+            break;
+          case 'ArrowRight':
+            e.preventDefault();
+            if (current.children.length > 0) {
+              if (current.collapsed) MindMapStore.toggleCollapse(current.id);
+              selectedId = current.children[0];
+              refresh();
+            }
+            break;
+          case 'ArrowUp':
+          case 'ArrowDown': {
+            e.preventDefault();
+            if (!current.parentId) break;
+            const siblings = MindMapStore.getNode(current.parentId).children;
+            const idx = siblings.indexOf(current.id);
+            const nextIdx = e.key === 'ArrowUp' ? idx - 1 : idx + 1;
+            if (nextIdx >= 0 && nextIdx < siblings.length) {
+              selectedId = siblings[nextIdx];
+              refresh();
+            }
+            break;
+          }
+        }
+      });
+
+      // ================= 顶部工具栏按钮绑定 =================
+      document.getElementById('btn-add-child').addEventListener('click', actionAddChild);
+      document.getElementById('btn-add-sibling').addEventListener('click', actionAddSibling);
+      document.getElementById('btn-delete').addEventListener('click', actionDelete);
+      document.getElementById('btn-undo').addEventListener('click', actionUndo);
+      document.getElementById('btn-redo').addEventListener('click', actionRedo);
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1.18);
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 0.85);
+      });
+      document.getElementById('btn-fit').addEventListener('click', () => {
+        fitToCenter();
+        showToast('视图已居中');
+      });
+
+      // 折叠/展开左下角快捷键面板
+      const btnToggleHelp = document.getElementById('btn-toggle-help');
+      const shortcutList = document.getElementById('shortcut-list');
+      btnToggleHelp.addEventListener('click', () => {
+        const isHidden = shortcutList.classList.toggle('hidden');
+        btnToggleHelp.textContent = isHidden ? '展开' : '收起';
+      });
+
+      // ================= 导出 JSON 弹窗交互 =================
+      function openModal() {
+        const formatted = JSON.stringify(MindMapStore.toNestedJSON(), null, 2);
+        jsonPreview.textContent = formatted;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('btn-export').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // 一键复制（使用 execCommand 兼容 iframe 环境）
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        const text = jsonPreview.textContent;
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('JSON 已复制到剪贴板');
+        } catch (err) {
+          showToast('复制失败，请手动选中复制');
+        }
+        document.body.removeChild(textarea);
+      });
+
+      // 下载 .json 文件
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        const blob = new Blob([jsonPreview.textContent], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dinosauria-mindmap.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已开始下载 dinosauria-mindmap.json');
+      });
+
+      // 初始化渲染并自动居中
+      window.addEventListener('load', () => {
+        refresh();
+        fitToCenter();
+      });
+
+      // 窗口尺寸变化时保持良好适配
+      window.addEventListener('resize', () => {
+        applyTransform();
+      });
+    })();
+  </script>
+</body>
+</html>

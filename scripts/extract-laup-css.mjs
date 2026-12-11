@@ -1,4 +1,4 @@
-// 从 Laup 仓库的 editor/index.html 抽出样式，改造成站点可用的 laup.css。
+﻿// 从 Laup 仓库的 editor/index.html 抽出样式，改造成站点可用的 laup.css。
 //
 // 为什么要脚本而不是手抄：那份样式是 Laup 的"编辑面与阅读面同一视角"的载体，
 // 手抄一遍必然会漂。以后 Laup 上游改了样式，重跑这个脚本即可。
@@ -20,7 +20,7 @@ import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const srcPath = resolve(here, "../../Laup/editor/index.html");
-const outPath = resolve(here, "../src/laup/laup.css");
+const outPath = resolve(here, "../src/laup-v1/laup.css");
 
 const html = readFileSync(srcPath, "utf8");
 const match = html.match(/<style>([\s\S]*?)<\/style>/);

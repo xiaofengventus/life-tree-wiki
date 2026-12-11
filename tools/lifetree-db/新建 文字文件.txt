@@ -1,0 +1,329 @@
+# 1) 本地数据库服务（只监听 127.0.0.1:8765）
+python tools/lifetree-db/server.py
+
+# 2) 站点
+npm.cmd run dev
+# 打开 http://localhost:517  /life-tree-db
+
+
+
+
+python tools/lifetree-db/import_xmind.py --file "tools/lifetree-db/xmind/现生生命门级分类Life (1).xmind" --parent n_root_life
+
+python tools/lifetree-db/import_xmind.py --file "..." --parent n_root_life --clear
+
+python tools/lifetree-db/enrich_from_ref.py --dry-run
+python tools/lifetree-db/enrich_from_ref.py
+
+python tools/lifetree-db/server.py --db "E:\database\html\lifetree_v2.db"
+
+
+
+
+这是什么：`uncultured` 237 个、`Family Incertae Sedis` 43 个、`Incertae Sedis` 20 个——这些是外部名录里的“未定”占位符，不是用户建的。
+
+我们一定要搞好底层数据才能进行下面的活动了？
+
+（一），关于数据
+
+我认为：节点名字一定要唯一？作为检查！！！（等会跑一遍，来检查一下异物同名）
+
+节点路径是不是一定要存？？只存parent可以吗？
+
+怎么支持多个树（我认为节点 唯一了，应该好办一些）
+
+uncultured -> xxx
+->我建议都删了，只保留有学名的！然后做一次异物同名检查
+
+
+
+模式	entities	说明
+% sp.	1,113,453	“某属未定种”，占全部 23.8%
+%bacterium%	123,529	细菌类未定名
+uncultured%	26,037	未培养
+%Incertae Sedis%	1,110	位置未定
+environmental%	13	环境样本
+
+
+
+
+截图里这些不是“Family Incertae Sedis”，是另一类东西，两者容易混：
+
+## 截图里是什么
+`uncultured Haemophilus sp.` 读作「 未培养的嗜血杆菌属某物种 」：
+
+- uncultured = 环境样品里用 16S rRNA 测序测到的、还没人工培养出来的微生物
+- 属名 = 只能鉴定到属（如 Haemophilus 嗜血杆菌属）
+- sp. = 种未定
+
+
+
+（三）
+异物同名：
+给一个标签
+Aquificae 门与纲并存、Erysipelotrichaceae 科与目并存：
+
+这应该是一样的，保留高一级就可以了。
+
+我知道 Vertebrata（红藻）是同名异物：有什么办法区分“同名异物”吗？在处理完之后，能不能给一个标签（会不会太占内存）
+
+
+
+'''
+①`life` 下面不止 4 个分支 ，还有一堆直接挂的杂物：
+
+life → Vesicophycus、Fusilabellum、Tyrasotaenia、Palaeorubus…  （散落的化石/未归类）
+life → cellular organisms（其下 11 个是 metagenome：seagrass / starfish / lichen / bovine gut…）
+
+②`cellular organisms` 本身不干净 ：12 个子级里 11 个是环境宏基因组样本，只有 1 个是 Archaea。
+
+
+### myans；
+ 
+ 都删了。除了：Archaea。目前我们只做有学名的？或者说说：杂物是什么？环境宏基因组样肯定全删
+'''
+
+#### tip3:
+把不是根本不是分类单元全部删了
+#### tip4
+VACUUM 是 SQLite 的“碎片整理”：删除行只是把页标记
+为空闲，文件不会变小；VACUUM 会重建整个数据库文件，把空洞挤掉。代价是运行期间独占锁、需要约等于库大小的临时空间。
+
+#### tip5
+Eucarya你打算怎么合并？
+
+### tip6
+为什么所以合并时要保留它们，不能当“壳”删掉？
+->
+
+### tip7
+- 后端：节点查询时带上`synonyms` （按需截断，比如最多 10 条）
+   我想 加入 其他名称/俗名，结果没有入口？
+
+- 前端：在`LifeTreeDom` 的 label 里加一个小徽章，和`⌚` 并排
+
+    为什么要保存label?
+- 交互：点击展开小浮层列出异名；悬浮显示前 3 条
+- 数据侧：展示前先过滤“异名 == 某下级类群名”的脏数据（`Bacteria` 那种）
+
+
+
+
+
+
+
+（五）
+我想 加入 其他名称/俗名，结果没有入口？
+
+
+处理：`Bacteria` 那种“异名其实是科名”的脏数据还在，现在点开能看到。要不要我按“异名是否等于某个下级类群名”扫一遍，把这类记录单独标出来（只标记、不删）？ 
+ 
+ 
+ 
+ 我搞错了抱歉：我的意思是只给 不同物种相同名字的徽章。一个物种不同名字也可以编辑。 
+ 然后保存名单，以后都不能出现相同名字，除非显示给出：异物同名。 
+ 
+ 现在同名的情况？
+
+
+
+
+
+
+
+（二）部署到cloudfare
+
+(四)svg编辑器
+# 1：目前只考虑一个人编辑
+点击 编辑，从当前 根节点->进入svg画布（只把画布和功能抄过来）,返回->页面销毁还是不销毁，考虑一下，
+按照 拓扑结构，del节点，新建节点->dom,sqlite3
+
+自动拆分：中文+拉丁+分类阶级  ->taxonomyRanks.js
+也是懒加载（能不能多加载一点，一次打开两个真的很烦QAQ)
+
+类型	组数	判断
+含“未标阶元”条目	4,966	基本是同一条目被两套体系重复导入，可安全合并
+纯跨阶元并存（门/纲、科/目）	370	需要人工判断，典型如 Aquificae 门与纲并存、Erysipelotrichaceae 科与目并存
+
+
+
+按照相同名字（学名）合并:内容等等
+
+
+
+
+蒸馏名单：
+真核生物门级演化树（不包括灭绝支系）https://life-tree-wiki.pages.dev/life-tree/T000005
+
+地球生命门级演化树https://life-tree-wiki.pages.dev/life-tree/T000010
+
+
+
+
+### tip8
+
+问题太多了：
+（1）为什么不用dom页面的编辑面板？
+
+（2）svg->确实是以当前根节点打开了，不错。
+不过：速度比dom慢很多？错觉吗？是不是：首屏 3 层 / 每层 200 · 点开节点再补 500
+
+（3）我认为的工作流程是这样的：svg相当于一个临时空间：里面可以独立创建节点，删除dom过去的节点，改变拓扑结构等等？
+
+甚至可以删除从svg过去的节点，然后自己做全新的结构
+
+最后保存的时候->信息按 “全局唯一的名字”写回原来的节点，删除，新加信息等。
+
+突然发现不能拖拽节点？也不能框选？ 不能粘贴。新建节点：提示不存。原来画布的功能都没有了吗？
+
+我的意思是 用户可以会删除 已经有的 节点，然后自己新建节点。这种情况怎么处理？
+比如：A-(B+C),用户全删了：自己复制粘贴（AB)(CD)
+
+
+未展开的节点能不能当成一个虚拟节点？然后可以快速移动+拼接，这样可以保留uid
+
+折叠系统冲突——首先折叠 虚拟节点的父节点？然后展开：所有都会渲染？
+
+复制文本进入 只有保留5个字？我的粘贴是“草稿保存时，删除和改名怎么写回库？”是“,"的问题吗？
+
+能复制一段有缩进的文本吗？
+
+新建节点又删除会写入库吗？
+
+虚拟节点的父节点上复制 好像会覆盖 虚拟节点？（我好像覆盖了，但系统没有保存）
+
+能不能按照文件系统给一个 保存，保存退出啊？
+
+
+
+我发现问题了：没折叠一次，枝条就会向下面伸长
+
+如果是 删ABC 再新建ABCD会认领ABC吗？
+面板的值修改的值怎么处理？
+
+还是说uid不重要？以后再跑一次ott/ncbi的值？
+
+
+不需要了？目前是什么情况？用户删就删吧？能按学名（只看拉丁）认领就认领，其他就算了
+
+认领只看拉丁学名，中文名一律新建：这是什么意思？是忽略中文的意思吗（我的意思是这个） 
+ del节点不能多个一起删除
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$ @'
+import sqlite3
+db = sqlite3.connect(r"E:\database\html\lifetree_v2.db")
+db.row_factory = sqlite3.Row
+names = [r["name"] for r in db.execute("SELECT DISTINCT name FROM homonym_tags ORDER BY name")]
+for name in names:
+    rows = db.execute("""
+      SELECT e.uid, e.rank_label, e.zh_name,
+             (SELECT pe.scientific_name FROM tree_nodes n
+                JOIN tree_nodes p ON p.node_id = n.parent_id
+                LEFT JOIN entities pe ON pe.uid = p.entity_uid
+               WHERE n.entity_uid = e.uid LIMIT 1) AS parent_name,
+             (SELECT COUNT(*) FROM tree_nodes n WHERE n.entity_uid = e.uid) AS nodes
+      FROM entities e JOIN homonym_tags h ON h.uid = e.uid
+      WHERE h.name = ?
+    """, (name,)).fetchall()
+    parts = []
+    for r in rows:
+        parts.append(f'{r["rank_label"] or "?"}@{r["parent_name"] or "?"}{"(" + r["zh_name"] + ")" if r["zh_name"] else ""}')
+    print(f'- `{name}`：' + " ｜ ".join(parts))
+db.close()
+'@ | Out-File -Encoding utf8 "$env:TEMP\list66.py"; python "$env:TEMP\list66.py"
+
+- `Acantharia`：genus@Reticularea ｜ class@Retaria(等辐骨虫纲)
+- `Aegle`：genus@Aurantioideae(木橘属) ｜ subgenus@Cancer
+- `Anisoptera`：genus@Dipterocarpoideae(差翅亚目) ｜ infraorder@Epiprocta(差翅亚目)
+- `Anisopus`：genus@Apocynaceae ｜ subgenus@Anisopodinae
+- `Appendicularia`：genus@Melastomataceae(尾海鞘纲) ｜ class@Tunicata(尾海鞘纲)
+- `Archaea`：domain@cellular organisms(古菌域) ｜ genus@Prokaryota
+- `Brenesia`：subgenus@Acianthera ｜ genus@Lecithodendriidae
+- `Charybdis`：genus@Urgineoideae(𫊻属) ｜ subgenus@Portunus
+- `Christianella`：genus@Malpighiaceae ｜ subgenus@Christianiidae
+- `Cleistostoma`：genus@Calymperaceae(网藓属) ｜ subgenus@Ocypode
+- `Ctenophora`：genus@Fragilariales(栉水母动物门) ｜ phylum@Eumetazoa(栉水母动物门)
+- `Cynoglossinae`：subtribe@Cynoglosseae(琉璃草亚族) ｜ subfamily@Cynoglossidae
+- `Dicera`：genus@Coccolithophoridae ｜ subgenus@Tipulidae
+- `Digenea`：genus@Rhodymeniophycidae(复殖亚纲) ｜ subclass@Trematoda
+- `Dione`：genus@Bangiaceae(银纹袖蝶属) ｜ subgenus@Maja
+- `Diplura`：genus@Scytosiphonaceae(双尾目) ｜ order@Hexapoda
+- `Echinacea`：genus@Heliantheae(松果菊属) ｜ superorder@Euechinoidea(松果菊属)
+- `Electra`：subgenus@Delphinidae(琥珀苔虫属) ｜ genus@Electridae(琥珀苔虫属)
+- `Filosa`：subphylum@Cercozoa(缕虫门) ｜ genus@Clausiliidae
+- `Galene`：genus@Rhodymeniophycidae(静蟹属) ｜ subgenus@Cancer
+- `Glomera`：genus@Coelogyninae(球序兰属) ｜ subgenus@Cylindera
+- `Glomerinae`：subtribe@Orchidaceae ｜ subfamily@Glomeridae
+- `Heteromorpha`：genus@Heteromorpha clade ｜ subgenus@Heteropodarke
+- `Hexasterias`：genus@Prorodontida ｜ subgenus@Leptasterias
+- `Histrio`：subgenus@Oxytricha ｜ genus@Antennariidae
+- `Hololepis`：genus@Lychnophorinae ｜ subgenus@Etheostoma
+- `Hypnidae`：subclass@homocostate pleurocarps ｜ family@Torpediniformes
+- `Hypotrichia`：subclass@Spirotrichea(少毛亚纲) ｜ genus@Melolonthinae
+- `Johnstonella`：genus@Amsinckiinae ｜ subgenus@Tomopteris
+- `Lycoris`：genus@Amaryllidoideae(秀丽石蒜) ｜ subgenus@Nereis
+- `Macleaya`：genus@Papaveroideae(博落回属) ｜ subgenus@Aedes
+- `Mauritiella`：genus@Mauritiinae(南美棕属) ｜ subgenus@Sarcophaga
+- `Mila`：genus@Trichocereeae(小槌球属) ｜ subgenus@Stolidotidae(小槌球属)
+- `Monista`：infraphylum@Stramenopiles ｜ genus@Staphylinidae
+- `Muelleriella`：genus@Orthotrichaceae ｜ subgenus@Neomuelleriella
+- `Neja`：genus@North American clade ｜ subgenus@Hydrium subgenus complex
+- `Nematophora`：genus@Rhodymeniophycidae(绩马陆总目) ｜ superorder@Helminthomorpha
+- `Oligochaeta`：genus@Centaureinae(寡毛亚纲) ｜ subclass@Clitellata
+- `Oxygyne`：genus@Burmanniaceae(水玉针属) ｜ subgenus@Crematogaster
+- `Paludicola`：genus@Ruminococcaceae ｜ infraorder@Tricladida
+- `Peritrichia`：subclass@Oligohymenophorea(缘毛亚纲) ｜ genus@Melolonthinae
+- `Phaneroglossa`：genus@Senecioninae ｜ order@Amphibia
+- `Pholidota`：genus@Coelogyninae(鳞甲目) ｜ order@Laurasiatheria
+- `Phyla`：genus@Lantaneae(过江藤属) ｜ subgenus@Bembidion
+- `Phyllacantha`：genus@Sargassaceae ｜ suborder@Arthracanthida
+- `Polystemma`：genus@Gonolobinae(多星草属) ｜ subgenus@Cribrina
+- `Ponerinae`：subtribe@Epidendreae(猛蚁亚科) ｜ subfamily@Poneria
+- `Potosia`：genus@Orchidaceae(曲萼肉舌兰属) ｜ subgenus@Protaetia
+- `Proboscidea`：genus@Bacillariophyceae(长鼻目) ｜ order@Afrotheria
+- `Pterygota`：genus@Sterculioideae(有翅亚纲) ｜ subclass@Paranotalia
+- `Rhodonema`：subgenus@Dasya ｜ genus@Bunonematidae
+- `Rhynchodia`：subclass@Phyllopharyngea(尖子藤属) ｜ genus@Noctuidae
+- `Rodriguezia`：genus@Oncidiinae(凹萼兰属) ｜ subgenus@Trichodactylus
+- `Ruteria`：genus@Fabaceae ｜ subgenus@Echinodera
+- `Sagenista`：subphylum@Stramenopiles(网黏菌门) ｜ genus@Crabronidae
+- `Spirillum`：genus@Spirillaceae(螺菌属) ｜ subgenus@Spirorbis
+- `Spirulina`：genus@FamilyI(螺旋藻属) ｜ suborder@Spirulida
+- `Syrinx`：genus@Bacillariophyceae ｜ subgenus@Turbinellinae
+- `Taenidia`：genus@Perennial Endemic North American clade ｜ subgenus@Cephalota
+- `Tridentinae`：subtribe@Cynodonteae(三齿稃亚族) ｜ subfamily@Trichomycteridae
+- `Tristemma`：genus@Melastomataceae ｜ subgenus@Cribrina
+- `Valdivia`：genus@Escalloniaceae ｜ subgenus@Trichodactylus
+- `Vertebrata`：genus@Rhodymeniophycidae(脊椎动物亚门) ｜ subphylum@Craniata(脊椎动物亚门)
+- `Vexillaria`：subgenus@Oikopleura ｜ genus@Fabaceae
+- `Xantho`：subgenus@Cancer ｜ genus@Asteraceae
+- `Yvesia`：genus@Melinidinae ｜ subgenus@Crella
+
+
+
+现在我不打算利用数据库了。我打算自己做一棵树，然后去跑数据库里面的author，年代之类的？我自己做一个数据库可以吗？
+
+emm，以后一次性跑？不要每次都跑。而且是从我的表里面挑没有信息的去跑。现在为我新建一个数据库？从0开始做？草高层面板的权限能不能给完整
+
+我大概知道哪里出问题了，有空白节点啊？而且现在 画布也建不了空白节点！！
+
+
+
+python tools/lifetree-db/enrich_from_ref.py --dry-run
+python tools/lifetree-db/enrich_from_ref.py
+
+python tools/lifetree-db/import_xmind.py --file "..." --parent n_root_life --clear

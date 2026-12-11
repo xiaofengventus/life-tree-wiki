@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Laup v2 内核的「发布壳」工具。
  *
- * 仓库里只有一份源码：src/laup2。发布包不做常驻副本 ——
+ * 仓库里只有一份源码：src/laupv2。发布包不做常驻副本 ——
  * 只有 `npm pack` / `npm publish` 的 prepack 阶段才复制到 packages/laup2/src，
  * 避免两份代码漂移。
  *

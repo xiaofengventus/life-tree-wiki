@@ -182,6 +182,11 @@ export function computeLifeTreeLayout(root, options = {}) {
       hasImage,
       contentLinks,
       citationNumbers,
+      synonymCount: Number(data.synonymCount) || 0,
+      isHomonym: Boolean(data.isHomonym),
+      isBlank:
+        Boolean(data.isBlank) ||
+        (segments.length === 0 && !age && citationNumbers.length === 0),
       isRoot,
       hasChildren,
       collapsed: isCollapsed,

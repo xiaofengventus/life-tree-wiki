@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Laup v2.1 默认主题样式表 (laup2.1.css)
+   ========================================================================== */
+
+.laup-doc {
+  --laup-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --laup-font-serif: "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --laup-font-mono: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+
+  --laup-text: #1e293b;
+  --laup-text-muted: #64748b;
+  --laup-bg: #ffffff;
+  --laup-surface: #f8fafc;
+  --laup-border: #e2e8f0;
+  --laup-accent: #2563eb;
+  --laup-accent-soft: #eff6ff;
+  --laup-radius: 8px;
+
+  font-family: var(--laup-font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--laup-text);
+  background: var(--laup-bg);
+  word-wrap: break-word;
+}
+
+/* ── 标题与分隔线 ────────────────────────────────────────────────────────── */
+.laup-heading {
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.4em 0 0.6em;
+  color: #0f172a;
+}
+.laup-h1 { font-size: 1.85em; border-bottom: 1px solid var(--laup-border); padding-bottom: 0.3em; }
+.laup-h2 { font-size: 1.45em; }
+.laup-h3 { font-size: 1.2em; }
+.laup-h4 { font-size: 1.05em; }
+.laup-h5, .laup-h6 { font-size: 0.95em; color: var(--laup-text-muted); }
+
+.laup-hr {
+  border: none;
+  border-top: 1px solid var(--laup-border);
+  margin: 1.5em 0;
+}
+
+/* ── 段落、列表、引用、居中 ──────────────────────────────────────────────── */
+.laup-para {
+  margin: 0.75em 0;
+}
+
+.laup-list {
+  margin: 0.6em 0;
+  padding-left: 1.6em;
+}
+.laup-list-item {
+  margin: 0.25em 0;
+}
+
+.laup-quote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid var(--laup-accent);
+  background: var(--laup-surface);
+  color: #334155;
+  border-radius: 0 var(--laup-radius) var(--laup-radius) 0;
+}
+
+.laup-center {
+  text-align: center;
+  margin: 1em 0;
+}
+
+/* ── 提示环境 (note / warning / stay) ────────────────────────────────────── */
+.laup-env {
+  margin: 1em 0;
+  padding: 0.85em 1.1em;
+  border-radius: var(--laup-radius);
+  border: 1px solid var(--laup-border);
+  background: var(--laup-surface);
+}
+.laup-env-note {
+  border-left: 4px solid #0284c7;
+  background: #f0f9ff;
+}
+.laup-env-warning {
+  border-left: 4px solid #d97706;
+  background: #fffbeb;
+}
+.laup-env-raw {
+  font-family: var(--laup-font-mono);
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* ── 代码块：区分 可执行 [code] 与 静态展示 [cpp] / ``` ──────────────────── */
+.laup-code-inline {
+  font-family: var(--laup-font-mono);
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #be185d;
+}
+
+.laup-code-block {
+  position: relative;
+  margin: 1em 0;
+  border: 1px solid var(--laup-border);
+  border-radius: var(--laup-radius);
+  /* 浅色代码框：与编辑器源码区同一观感，语法高亮用 GitHub Light 配色 */
+  background: #f8fafc;
+  color: #1e293b;
+  overflow: hidden;
+}
+
+.laup-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--laup-border);
+  font-size: 12px;
+}
+
+.laup-code-lang {
+  font-family: var(--laup-font-mono);
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.laup-run-btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #16a34a;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.laup-run-btn:hover {
+  background: #15803d;
+}
+
+.laup-code-badge {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-family: var(--laup-font-mono);
+  font-size: 11px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.laup-pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--laup-font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+/* ── 执行输出回填格 ([code . output]) ─────────────────────────────────────── */
+.laup-exec-output {
+  margin: -0.5em 0 1em;
+  border: 1px solid #cbd5e1;
+  border-top: 2px solid #16a34a;
+  border-radius: 0 0 var(--laup-radius) var(--laup-radius);
+  background: #f8fafc;
+}
+.laup-exec-output-header {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--laup-text-muted);
+  border-bottom: 1px solid var(--laup-border);
+}
+.laup-exec-output-body {
+  padding: 10px 14px;
+}
+
+/* ── OJ 输入/输出样例卡 ([input] + [output]) ─────────────────────────────── */
+.laup-sample {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 1em 0;
+}
+.laup-sample-pane {
+  border: 1px solid var(--laup-border);
+  border-radius: var(--laup-radius);
+  background: var(--laup-surface);
+  overflow-x: auto;
+}
+.laup-sample-label {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--laup-text-muted);
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--laup-border);
+}
+.laup-sample-pre {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: var(--laup-font-mono);
+  font-size: 13px;
+  /* 样例数据（OJ 输入输出、pandas 文本表）靠空格对齐：保留原始列宽，超宽时横向滚动 */
+  white-space: pre;
+}
+
+/* ── 公式与编号公式环境 ──────────────────────────────────────────────────── */
+.laup-math-display {
+  margin: 1em 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.laup-equation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1em 0;
+  gap: 12px;
+}
+.laup-equation-body {
+  flex: 1;
+  text-align: center;
+  overflow-x: auto;
+}
+.laup-equation-number {
+  flex-shrink: 0;
+  color: var(--laup-text-muted);
+  font-family: var(--laup-font-serif);
+}
+
+/* ── 表格与图片 ──────────────────────────────────────────────────────────── */
+.laup-table-wrap {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+.laup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.laup-table th,
+.laup-table td {
+  padding: 8px 12px;
+  border: 1px solid var(--laup-border);
+}
+.laup-table thead th {
+  background: var(--laup-surface);
+  font-weight: 600;
+}
+
+.laup-figure {
+  margin: 1.2em 0;
+  text-align: center;
+}
+.laup-img {
+  max-width: 100%;
+  border-radius: var(--laup-radius);
+}
+.laup-figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--laup-text-muted);
+}
+
+/* ── 目录、待办、分类信息卡、研究树 ──────────────────────────────────────── */
+.laup-toc {
+  margin: 1em 0;
+  padding: 12px 16px;
+  border: 1px solid var(--laup-border);
+  border-radius: var(--laup-radius);
+  background: var(--laup-surface);
+}
+.laup-toc-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.laup-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.laup-toc-l2 { padding-left: 1.2em; }
+.laup-toc-l3 { padding-left: 2.4em; }
+.laup-toc-l4 { padding-left: 3.6em; }
+
+.laup-todo {
+  list-style: none;
+  padding-left: 0;
+  margin: 1em 0;
+}
+.laup-todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0.35em 0;
+}
+.laup-todo-item.is-done span {
+  text-decoration: line-through;
+  color: var(--laup-text-muted);
+}
+
+.laup-card {
+  --card-accent: #0284c7;
+  margin: 1em 0;
+  border: 1px solid var(--card-accent);
+  border-radius: var(--laup-radius);
+  overflow: hidden;
+  background: #ffffff;
+}
+.laup-card-header {
+  padding: 8px 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--card-accent);
+}
+.laup-card-row {
+  display: flex;
+  padding: 7px 14px;
+  border-top: 1px solid var(--laup-border);
+  font-size: 14px;
+}
+.laup-card-label {
+  width: 110px;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--laup-text-muted);
+}
+
+.laup-tree-embed {
+  margin: 1em 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--laup-accent);
+  border-radius: var(--laup-radius);
+  background: var(--laup-accent-soft);
+}
+
+/* ── 链接、引用、脚注与错误提示 ──────────────────────────────────────────── */
+.laup-link,
+.laup-eqref,
+.laup-cite a,
+.laup-footnote-ref a {
+  color: var(--laup-accent);
+  text-decoration: none;
+}
+.laup-link:hover {
+  text-decoration: underline;
+}
+
+.laup-broken {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+}
+
+.laup-footnotes,
+.laup-references {
+  margin-top: 2em;
+  font-size: 13.5px;
+  color: #475569;
+}
+.laup-references-title {
+  font-size: 1.15em;
+  margin-bottom: 0.5em;
+  color: var(--laup-text);
+}

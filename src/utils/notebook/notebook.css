@@ -1,0 +1,640 @@
+/* laup Notebook（站内版）—— Jupyter 经典界面。
+   全部规则收在 #notebook-page 下：既不污染站点全局样式，
+   也屏蔽站点级 body/h1 等默认样式对 Notebook 的渗入。 */
+#notebook-page {
+  --sel-blue: #4b9fe1;
+  --border: #e3e3e3;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #fff;
+  color: #333;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  text-align: left;
+  /* 窄容器（工作台里被挤窄时）不许把行内文字挤成竖排 */
+  writing-mode: horizontal-tb;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+#notebook-page *, #notebook-page *::before, #notebook-page *::after { box-sizing: border-box; }
+
+/* ---------- 菜单栏 ---------- */
+/* 站点导航 + Notebook 工具栏合成一个吸顶块：两者不再各自 sticky，
+   避免出现「导航在顶、工具栏被顶到下面一段」的分离感。 */
+#notebook-page .nb-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  flex: none;
+}
+#notebook-page #menubar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  top: auto;
+  background: #fff;
+  z-index: auto;
+}
+/* 两行结构：上面是菜单 / 工程身份，下面是工具栏（分组 + 分隔线） */
+#notebook-page #menubar .mb-menu,
+#notebook-page #menubar .mb-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding: 5px max(24px, calc((100% - 1240px) / 2));
+}
+#notebook-page #menubar .mb-tools {
+  border-top: 1px solid #f1f1f1;
+  background: #fbfbfc;
+}
+#notebook-page #menubar .mb-group { display: inline-flex; align-items: center; gap: 6px; }
+#notebook-page #menubar .mb-sep { width: 1px; height: 18px; background: #e2e2e2; }
+#notebook-page #menubar .mb-grow { flex: 1 1 auto; }
+#notebook-page #menubar .brand { font-weight: bold; color: #e25303; font-size: 15px; }
+#notebook-page #menubar .brand-sub { color: #888; margin-right: 14px; font-size: 14px; }
+#notebook-page #menubar button {
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  border-radius: 3px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  color: #333;
+}
+#notebook-page #menubar button:hover { background: #ececec; }
+#notebook-page #menubar .saved { margin-left: auto; color: #999; font-size: 12px; }
+
+/* ---------- Notebook ---------- */
+/* 右侧预览撤掉后不再限宽居中：整页宽度都给正文，只留左右留白 */
+#notebook-page #notebook {
+  max-width: none;
+  margin: 0;
+  /* 左右留白与导航 / 工具栏同一条竖线 */
+  padding: 12px max(24px, calc((100% - 1240px) / 2)) 220px;
+}
+
+/* ---------- VSCode 式工作区：活动栏 + 资源管理器抽屉 + 正文 ---------- */
+/* --nb-head = 顶栏（站点导航 + 两行菜单）的实际高度，由 NotebookView 测量后写到 :root；
+   这里不给 #notebook-page 声明同名变量，否则会把测量值盖掉。 */
+#notebook-page .nb-work {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+#notebook-page .nb-activity {
+  flex: none;
+  width: 44px;
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #f7f7f8;
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: var(--nb-head);
+  height: calc(100vh - var(--nb-head));
+}
+#notebook-page .nb-act {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  color: #6b7280;
+  cursor: pointer;
+  text-decoration: none;
+}
+#notebook-page .nb-act:hover { background: #ececee; color: #1f2328; }
+#notebook-page .nb-act.active { color: #1f6feb; background: #e8f0fe; }
+#notebook-page .nb-drawer {
+  flex: none;
+  width: 236px;
+  position: sticky;
+  top: var(--nb-head);
+  height: calc(100vh - var(--nb-head));
+  overflow: auto;
+  border-right: 1px solid var(--border);
+  background: #fbfbfc;
+  font-size: 12.5px;
+}
+#notebook-page .nb-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 6px;
+  color: #6b7280;
+  font-size: 11.5px;
+  letter-spacing: .05em;
+}
+#notebook-page .nb-drawer-head button {
+  border: none;
+  background: none;
+  color: #9aa0a6;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+#notebook-page .nb-tree { padding: 0 6px 8px; }
+#notebook-page .nb-tree-root {
+  padding: 3px 6px;
+  font-weight: 600;
+  color: #3b4046;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#notebook-page .nb-tree-file {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 18px;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #3b4046;
+  font-size: 12.5px;
+  text-align: left;
+}
+#notebook-page .nb-tree-file:hover { background: #eef1f5; }
+#notebook-page .nb-tree-file.active { background: #e8f0fe; color: #1a56c4; }
+#notebook-page .nb-tree-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 12px;
+}
+#notebook-page .nb-tree-meta { flex: none; color: #98a2b3; font-size: 11px; }
+#notebook-page .nb-tree-file.active .nb-tree-meta { color: #4d7fd6; }
+#notebook-page .nb-drawer-tip {
+  margin: 8px 12px 14px;
+  color: #9aa0a6;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+#notebook-page .nb-main { flex: 1 1 auto; min-width: 0; }
+
+/* 资源文件编辑器：占住正文区，和单元格区一样高 */
+#notebook-page .nb-file-editor {
+  height: calc(100vh - var(--nb-head));
+  display: flex;
+  flex-direction: column;
+  padding: 14px max(24px, calc((100% - 1240px) / 2)) 16px;
+}
+#notebook-page .nb-fe-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ececec;
+}
+#notebook-page .nb-fe-back {
+  border: 1px solid #d5d8dc;
+  background: #fff;
+  border-radius: 5px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+}
+#notebook-page .nb-fe-back:hover { border-color: #1f6feb; color: #1f6feb; }
+#notebook-page .nb-fe-title b { font-family: Consolas, Menlo, monospace; font-size: 13px; }
+#notebook-page .nb-fe-title span { color: #8a919a; margin-left: 8px; font-size: 12px; }
+#notebook-page .nb-fe-state { margin-left: auto; font-size: 12px; color: #8a919a; }
+#notebook-page .nb-fe-hint {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border: 1px solid #dce8f2;
+  border-radius: 4px;
+  background: #f6f9fc;
+  color: #4d6072;
+  font-size: 12px;
+}
+#notebook-page .nb-fe-warn {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid #f0d9b5;
+  border-radius: 4px;
+  background: #fdf6e7;
+  color: #8a5a12;
+  font-size: 12px;
+}
+#notebook-page .nb-fe-text {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  padding: 10px 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2328;
+  font: 12.8px/1.7 Consolas, Menlo, "Courier New", monospace;
+  tab-size: 2;
+}
+#notebook-page .nb-fe-text:focus {
+  outline: none;
+  border-color: #1f6feb;
+  box-shadow: 0 0 0 2px rgba(31, 111, 235, .10);
+}
+#notebook-page .nb-fe-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: #98a2b3;
+  font-size: 11.5px;
+}
+
+@media (max-width: 860px) {
+  #notebook-page .nb-drawer {
+    position: fixed;
+    left: 44px;
+    top: 0;
+    height: 100vh;
+    z-index: 60;
+    box-shadow: 6px 0 24px rgba(15, 23, 42, .16);
+  }
+}
+
+/* 嵌入工作台时：外层已经限高手，这里整块变成可滚动的编辑区，不再给底部留大空白 */
+#notebook-page.notebook-embedded { min-height: 0; height: 100%; display: flex; flex-direction: column; }
+#notebook-page.notebook-embedded #notebook {
+  flex: 1; min-height: 0; overflow: auto; max-width: none; margin: 0; padding: 6px 12px 120px;
+}
+#notebook-page #menubar button { white-space: nowrap; flex: none; }
+
+/* 窄屏（含工作台里被挤到 400px 左右的情形）：提示符收窄，正文按词换行而不是逐字竖排 */
+@media (max-width: 720px) {
+  #notebook-page .prompt { flex-basis: 56px; padding-right: 8px; }
+  #notebook-page .output, #notebook-page .input-area { min-width: 0; overflow-wrap: anywhere; }
+}
+
+#notebook-page .cell { display: flex; margin: 2px 0; }
+
+#notebook-page .prompt {
+  flex: 0 0 92px;
+  text-align: right;
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-size: 13px;
+  padding: 7px 12px 0 0;
+  color: #333;
+  user-select: none;
+  cursor: pointer;
+  white-space: pre;
+}
+
+#notebook-page .body { flex: 1; min-width: 0; }
+
+/* ---------- 单元格壳：工具栏的锚点 ----------
+   工具栏原来挂在 .input-area 里。「原地」档下不编辑时编辑区会被结果替换掉，
+   工具栏就会跟着消失（删格 / 上移就点不到了），所以挂到壳子上 —— 三种档位都在。 */
+#notebook-page .cell-shell { position: relative; }
+
+/* 编辑区被结果顶掉时的选中圈：画在壳子上，且用 outline（不占位、不挤动排版）。
+   编辑区在场时仍旧由下面那条 .input-area 的规则画，两者不会同时出现。 */
+#notebook-page .cell.src-hidden.selected .cell-shell {
+  outline: 1px solid var(--sel-blue);
+  outline-offset: 0;
+  border-radius: 2px;
+}
+
+/* ---------- 「原地」档：结果就是本格本体 ---------- */
+/* 给个最小高度 —— 没有这一条，渲染为空的格子会塌成 0 高，连点都点不到 */
+#notebook-page .cell.inplace .output { min-height: 24px; }
+
+/* ---------- 「折叠源码」档：源码收成一行摘要条，在结果**之上** ----------
+   位置不能挪到结果下面：点开它长出来的是编辑区，而编辑区在结果之前 ——
+   摘条在下面的话，点开的瞬间那一行会从下跳到上。 */
+#notebook-page .source-fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  padding: 3px 8px;
+  border: 1px dashed #dcdcdc;
+  border-radius: 2px;
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 12px;
+  color: #8a8a8a;
+  overflow: hidden;
+}
+#notebook-page .source-fold:hover { border-color: var(--sel-blue); color: #555; }
+#notebook-page .source-fold-type {
+  flex: none;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 11px;
+  color: #2b6cb0;
+  border: 1px solid #d7e7f5;
+  background: #f2f7fc;
+  border-radius: 3px;
+  padding: 0 5px;
+}
+#notebook-page .source-fold-text {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#notebook-page .source-fold-meta { flex: none; margin-left: auto; color: #b8b8b8; }
+
+#notebook-page .input-area {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: #fff;
+}
+#notebook-page .cell.selected .input-area {
+  border-color: var(--sel-blue);
+  box-shadow: 0 0 0 1px rgba(75, 159, 225, 0.3);
+}
+
+/* ---------- 右上角工具栏（悬停浮现） ---------- */
+/* 只在独立页面（未嵌入）时挂在单元格右上角；嵌入工作台时改挂到左侧提示符列，
+   否则窄编辑区里它会盖住源码 —— 也就是「没地方输入」的那个样子。 */
+#notebook-page:not(.notebook-embedded) .toolbar {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  display: flex;
+  gap: 1px;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.12s;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 3px;
+  padding: 1px;
+}
+#notebook-page .cell:hover .toolbar, #notebook-page .cell.selected .toolbar { opacity: 1; }
+#notebook-page .toolbar button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+#notebook-page .toolbar button:hover { background: #e8e8e8; color: #111; }
+#notebook-page .toolbar .type-switch {
+  width: auto;
+  height: 22px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-family: Consolas, Menlo, monospace;
+  color: #2b6cb0;
+  background: #fff;
+  border: 1px solid #d8d8d8;
+  border-radius: 3px;
+  cursor: pointer;
+}
+#notebook-page .toolbar .type-switch:hover { background: #f2f2f2; }
+#notebook-page .toolbar .type-switch:focus { outline: none; border-color: var(--sel-blue, #4c8bf5); }
+
+#notebook-page.notebook-embedded .cell { align-items: flex-start; }
+#notebook-page.notebook-embedded .prompt { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+#notebook-page.notebook-embedded .toolbar {
+  position: static;
+  order: 2;
+  opacity: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 92px;
+  background: none;
+}
+#notebook-page.notebook-embedded .toolbar button { width: 20px; height: 20px; }
+#notebook-page.notebook-embedded .toolbar .type-switch { height: 20px; padding: 0 2px; font-size: 10px; }
+
+/* ---------- 输出区 ---------- */
+/* 格下预览也做成「纸」：宽度跟随编辑列（不做 A4 定宽），高度随内容长短变化；
+   底色由菜单栏的「纸张」选择控制（--nb-paper-bg），右侧纸面同步。 */
+#notebook-page .output {
+  width: auto;
+  margin: 8px 0;
+  padding: 14px 16px;
+  background: #ffffff;
+  box-sizing: border-box;
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .08);
+}
+#notebook-page .output:empty { display: none; }
+
+/* ── 原地渲染 + 不分块 ────────────────────────────────────────────────
+   左栏只画结果：不再有提示符列，也不再一格一张「纸」。
+   格与格之间没有外边距、背景和阴影，整栏读起来是一篇连续文档；
+   需要编辑时双击/回车回到源码，编辑区自己带一层浅框，不会和正文混在一起。 */
+#notebook-page .prompt { display: none; }
+#notebook-page .cell { margin: 0; }
+#notebook-page .cell.inplace .output {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 与 laup2.1 独立工作台对齐的两处差异：
+   ① 站点全局 a { padding: 3px } 会渗进文档，把链接撑出额外空白；
+   ② 每格是独立盒子，格与格之间「上一格下边距 + 下一格上边距」不会折叠，
+      连续排版时会变成双倍行距 —— 跨格只保留上一格的下边距。 */
+#notebook-page .output.laup-doc a { padding: 0; }
+#notebook-page .cell + .cell .output.laup-doc > :first-child { margin-top: 0; }
+
+/* 输出过长不截断：
+   宽表格 / 内核运行输出允许横向滚动，样例栏的纯文本允许任意断行。 */
+#notebook-page .output { overflow-x: auto; }
+#notebook-page .output .laup-table-wrap,
+#notebook-page .output .rt-html { overflow-x: auto; max-width: 100%; }
+#notebook-page .output .laup-sample-pane { overflow-x: auto; }
+/* 样例里的文本按原样保留列宽（pandas/OJ 数据靠空格对齐），超宽就横向滚，不折行 */
+#notebook-page .output .laup-sample-pre { white-space: pre; }
+
+/* 正文排版（标题 / 段落 / 列表 / 代码 / 表格 / 引用 / 图片）不在这里写：
+   格下预览、右侧纸面、离屏测量、导出 PDF 共用 printStyle.js 的 DOC_CSS，
+   同一份规则换作用域，避免四处各写一遍后越改越不像。 */
+/* 高亮器逐行包成 .ln：block 才能换行，也才能让 PDF 分页断在行间。
+   （不写成 .output 后代：渲染面板的纸面在 #notebook 之外，同样要有这条。） */
+.nb-ln { display: block; }
+
+/* `\begin{stay}` 原样块：逐行换行 */
+#notebook-page .output [data-life-stay] {
+  margin: 6px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* Laup 里的 stay / stay-line（Notebook 单元格走 Laup 渲染） */
+#notebook-page .output .laup-stay {
+  margin: 6px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+#notebook-page .output .laup-stay-line { line-height: 1.8; }
+
+/* 表格 / 引用 / 图片 / 分割线 / 链接同样走 DOC_CSS（见上）。 */
+
+/* 代码格：还没写首行类型声明时的提示（把所有可用类型摆出来） */
+#notebook-page .code-decl-hint {
+  margin: 6px 0;
+  padding: 5px 10px;
+  border: 1px dashed #d5d5d5;
+  border-radius: 3px;
+  background: #fafafa;
+  color: #7b8794;
+  font-size: 12px;
+}
+#notebook-page .code-decl-hint code {
+  font-family: Consolas, Menlo, monospace;
+  background: none;
+  padding: 0;
+  color: #2b6cb0;
+}
+
+/* 已并入上一格对照卡的输出格：本身不渲染内容，只留一句说明 */
+#notebook-page .code-pane-merged {
+  color: #9aa4ad;
+  font-size: 12px;
+  padding: 2px 0 6px;
+}
+
+/* 对照卡栏内出现独占一行的分隔符：服务端会切错位置，提前告诉作者 */
+#notebook-page .code-pane-warn {
+  margin: 6px 10px 0;
+  padding: 4px 8px;
+  border: 1px solid #faebcc;
+  border-radius: 3px;
+  background: #fcf8e3;
+  color: #8a6d3b;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* var 格变量卡片 */
+#notebook-page .var-chip {
+  display: inline-block;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 12px;
+  background: #f2f7fc;
+  border: 1px solid #d7e7f5;
+  border-radius: 3px;
+  padding: 1px 8px;
+  margin: 2px 6px 2px 0;
+  color: #2b6cb0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* 编译告警 / 错误 */
+#notebook-page .laup-warn {
+  color: #8a6d3b;
+  background: #fcf8e3;
+  border: 1px solid #faebcc;
+  border-radius: 2px;
+  font-size: 12px;
+  padding: 3px 8px;
+  margin-top: 4px;
+}
+#notebook-page .error-out { color: #c00; background: #fdf3f3; border: 1px solid #eec7c7; }
+
+/* ---------- 本机内核的真实输出 ----------
+   样式本体在 printStyle 的 DOC_CSS 里（预览 / 纸面 / PDF / 导出 HTML 共用一套），
+   这里只留一条显示差异：纸面不出现「运行中…」占位（那是编辑时的临时反馈）。 */
+#notebook-page .nb-paper .rt-out-running { display: none; }
+
+/* ---------- 末尾新建格 ---------- */
+#notebook-page .ghost-add {
+  max-width: none;
+  margin: 4px 0 0;
+  border: 1px dashed #d5d5d5;
+  border-radius: 3px;
+  color: #aaa;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 12.5px;
+  cursor: pointer;
+  user-select: none;
+}
+#notebook-page .ghost-add:hover { color: #666; border-color: var(--sel-blue); }
+
+/* ---------- 代码高亮（Prism 宿主层，src/utils/codeLang.js 驱动） ---------- */
+/* sample 卡 body：notebook 页没有 .doc 父级，这里补齐排版
+   （特异性 1 id + 2 class，需压过上面的 #notebook-page .output pre） */
+#notebook-page .output .life-code-sample-body {
+  margin: 0; padding: 10px 14px; background: transparent; border: 0; border-radius: 0;
+  font-family: Consolas, Menlo, monospace; font-size: 13px; line-height: 1.65;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+/* 语言徽标：与 App 端 jupyter.css 同款（右上角大写） */
+#notebook-page .output pre[data-code-language] {
+  position: relative;
+  padding-top: 20px;
+}
+#notebook-page .output pre[data-code-language]::before {
+  content: attr(data-code-language);
+  position: absolute;
+  top: 3px;
+  right: 10px;
+  font: 700 10px/1.2 "Inter", "Segoe UI", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7b8794;
+  user-select: none;
+}
+
+/* token 配色已抽到 src/assets/laup-highlight.css（全局唯一一份），
+   这里不再重复定义，避免 Notebook / 阅读页 / 导出三处各飘各的。 */
+
+/* ---------- [lifetree] 分类树格：/life-tree 同款矩形分支 DOM ---------- */
+/* 与 LifeTreeDom.vue 同一套 class 与视觉（那边是 scoped，这里作用域限定在 notebook）。 */
+#notebook-page .life-tree-dom { overflow-x: auto; padding: 6px 2px; }
+#notebook-page .life-tree-canvas { position: relative; flex: none; }
+#notebook-page .tree-branch { position: absolute; background: #555; }
+#notebook-page .tree-branch.is-horizontal { height: 1.5px; }
+#notebook-page .tree-branch.is-vertical { width: 1.5px; }
+#notebook-page .tree-label { position: absolute; font-size: 14px; line-height: 22px; white-space: nowrap; color: #1f2328; }
+#notebook-page .tree-label.is-root { font-size: 16px; font-weight: 700; }
+#notebook-page .label-plain { color: inherit; text-decoration: none; }
+#notebook-page .label-plain .chinese { font-style: normal; }
+#notebook-page .latin { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+#notebook-page .age { margin-left: 7px; color: #8a919c; font-size: 11px; }
+#notebook-page .tree-label .extinct-mark { color: #176a8b; font-weight: 700; }
+
+/* ---------- [lifetree] 格编辑器：VSCode 风格缩进参考线 ---------- */
+/* 每一级缩进列一条竖直虚线，由 lifetreeDecor.js 以内联 background 注入（按实测字符宽
+   算像素，不用 ch，避免字体回退/缩放错位）。这里只需给行建立定位上下文：
+   .cm-line padding 为 0，故 background-position: 0 = 文本起点。 */
+#notebook-page .cm-editor .cm-line.lt-guide { position: relative; }
+
+/* ---------- laup v2 内核产物（/laup-v2 公测页 + v2 预览） ----------
+   .laup2-* 的版式（对照卡 / 目录 / 公式编号 / 文献 / 脚注 / 待办 / 树 / 分类卡）
+   与正文一起写在 printStyle.js 的 DOC_CSS 里：格下预览、纸面、测量、PDF 共用，
+   这样同一个卡片在左边、右边和导出的 PDF 上完全一样。 */
